@@ -11,6 +11,7 @@
   const me = document.currentScript;
   const scripts = ((me && me.getAttribute("data-load")) || "").split(/\s+/).filter(Boolean);
   const base = me && me.src ? me.src.replace(/[^/?#]*([?#].*)?$/, "") : "assets/js/";
+  const ver = me && me.src ? (me.src.match(/[?&]v=([\w.-]+)/) || [])[1] : "";   // the page scripts get boot.js's ?v=, so a new release is not served from an old cache
   const F = window.HX_FIREBASE || {};
   const KEY = "hx_content_v1", FRESH = 10 * 60000, WAIT = 1500;
   let started = false;
@@ -36,8 +37,22 @@
         }
         // a new phone number in config.js (contactVersion) replaces the older one saved from the admin panel
         if (built.contactVersion && conf.contactVersion !== built.contactVersion) ["whatsapp", "phoneDisplay", "contactVersion"].forEach(k => { conf[k] = built[k]; });
+        // new wording for the option lists (labels / notes) in config.js (textVersion): prices saved from the admin panel stay
+        if (built.textVersion && conf.textVersion !== built.textVersion) {
+          ["types", "sizes", "features", "design", "extras", "creative", "urgency"].forEach(k => {
+            const b = built[k], c = conf[k];
+            if (b && c) Object.keys(b).forEach(id => { if (c[id]) ["label", "note"].forEach(f => { if (b[id][f] !== undefined) c[id][f] = b[id][f]; }); });
+          });
+          conf.textVersion = built.textVersion;
+        }
         fillMissing(conf.packages, built.packages); fillMissing(conf.addons, built.addons);
         window.HEXORA = Object.assign({}, built, conf);
+      }
+      // new wording for the work steps and the shared FAQ in services.js (textv) replaces an older saved copy of them
+      if (svc && window.HX_SERVICES && window.HX_SERVICES.textv && svc.textv !== window.HX_SERVICES.textv) {
+        delete svc.categories; delete svc.commonFaq;
+        if (svc.home) { const bh = window.HX_SERVICES.home || {}; svc.home = Object.assign({}, svc.home, { steps: bh.steps, faq: bh.faq }); }   // "අපේ වැඩ" / reviews saved from the admin panel stay
+        svc.textv = window.HX_SERVICES.textv;
       }
       if (svc && Array.isArray(svc.list)) {
         // a service whose built-in text is versioned (pkgv, the Mobile Apps page) replaces an older saved copy of itself
@@ -55,7 +70,7 @@
     apply(c);
     scripts.forEach(src => {
       const s = document.createElement("script");
-      s.src = base + src; s.async = false;   // run in the listed order
+      s.src = base + src + (ver && src.indexOf("?") < 0 ? "?v=" + ver : ""); s.async = false;   // run in the listed order
       document.body.appendChild(s);
     });
   }
