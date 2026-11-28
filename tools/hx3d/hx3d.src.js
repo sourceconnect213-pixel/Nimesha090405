@@ -111,7 +111,9 @@ export function mount(el, opts) {
   const draw = t => {
     const s = (t - t0) / 1000;
     px += (tx - px) * .06; py += (ty - py) * .06;
-    obj.rotation.y = (reduce ? -.42 : -.5 + Math.sin(s * .45) * .3) + px * .3 + sy * .5;   // sy: the logo turns a little as the page scrolls past it
+    // --turn (0 → 1, set by the page's scroll story on the holder) turns the logo half way round; --lift raises it
+    const turn = parseFloat(el.style.getPropertyValue("--turn")) || 0;
+    obj.rotation.y = (reduce ? -.42 : -.5 + Math.sin(s * .45) * .3 * (1 - turn)) + px * .3 + (turn ? 0 : sy * .5) + turn * Math.PI * .9;   // sy: the logo turns a little as the page scrolls past it
     obj.rotation.x = -.24 + (reduce ? 0 : Math.sin(s * .5) * .05) + py * .18;
     obj.position.y = reduce ? 0 : Math.sin(s * .8) * .045;
     const k = Math.min(1, s / .9), e = 1 - Math.pow(1 - k, 3);   // entrance: scale .94 → 1 with a strong ease-out

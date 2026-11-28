@@ -558,3 +558,26 @@ details.ad-req > summary.ad-req-head > div { flex: 1; }
 .input:focus { border-color: var(--pro-acc) !important; box-shadow: 0 0 0 3px rgba(47, 107, 255, .2) !important; }
 .ad-badge { background: #E5484D !important; }
 .ad-install { background: var(--pro-s1) !important; border-color: var(--pro-line2) !important; border-radius: 12px !important; }
+
+/* =====================================================================================================
+   v11 — the admin in the site's glass world: off-white pill for the main action, frosted panes, the same light
+   ===================================================================================================== */
+:root { --lx-fg: #F3F3F3; --lx-edge: rgba(255, 255, 255, .1); --lx-edge-2: rgba(255, 255, 255, .18); }
+.ad-shell { background: radial-gradient(40vmax 30vmax at 85% 0%, rgba(0, 216, 253, .1), transparent 70%), radial-gradient(40vmax 30vmax at 0% 60%, rgba(47, 107, 255, .09), transparent 70%), #050608 !important; }
+.btn { border-radius: 999px !important; }
+.btn-primary { background: var(--lx-fg) !important; border-color: var(--lx-fg) !important; color: #07080B !important; }
+@media (hover: hover) { .btn-primary:hover { background: #fff !important; } }
+.btn:not(.btn-primary):not(.btn-wa):not(.ad-danger) { background: rgba(255, 255, 255, .045) !important; border-color: var(--lx-edge-2) !important; }
+.ad-card, .ad-fold, .ad-gate-card { background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)) !important; border-color: var(--lx-edge) !important; border-radius: 20px !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 60px -30px rgba(0, 0, 0, .9) !important; -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.ad-sub button[aria-selected="true"], .ad-tabs button[aria-selected="true"] { background: var(--lx-fg) !important; color: #07080B !important; }
+.ad-tabs button[aria-selected="true"] .ad-ico { stroke: #07080B !important; }
+.ad-sub, .ad-ctabs { border-radius: 999px !important; background: rgba(255, 255, 255, .04) !important; border-color: var(--lx-edge) !important; }
+.ad-sub button, .ad-ctabs button { border-radius: 999px !important; }
+.ad-ctabs button[aria-selected="true"] { background: rgba(255, 255, 255, .12) !important; border-color: var(--lx-edge-2) !important; }
+@media (max-width: 1100px) { .ad-sub, .ad-ctabs { border-radius: 18px !important; } }
+.ad-todo-i b { background: var(--lx-fg) !important; color: #07080B !important; }
+.ad-stat b { color: #9FE6FF !important; }
+.input { border-radius: 14px !important; }
+.input:focus { border-color: #9FE6FF !important; box-shadow: 0 0 0 3px rgba(0, 216, 253, .18) !important; }
+@media (max-width: 959px) { .ad-tabs { background: rgba(14, 16, 24, .7) !important; -webkit-backdrop-filter: blur(22px) saturate(160%) !important; backdrop-filter: blur(22px) saturate(160%) !important; } .ad-tabs button[aria-selected="true"] { background: var(--lx-fg) !important; color: #07080B !important; } }
