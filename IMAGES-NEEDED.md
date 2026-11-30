@@ -17,8 +17,9 @@ Upload කළාට පස්සේ පහළ **Save කරන්න** එබු
 | 1 | **Work / project images** — ඔයා හදපු apps, websites, logos වල screenshots හරි designs | Home page → "අපි හදපු දේවල්" | **1200 × 900** (4:3) | Website → Home page → අපේ වැඩ → Project image |
 | 2 | **Service images** (service එකකට එකක්, 12ක් දක්වා) — ඒ service එකේ හොඳම වැඩක screenshot / mockup එකක් | Service page එකේ උඩ, නමට දකුණු පැත්තේ | **1200 × 900** (4:3) | Website → Services → service එක තෝරලා → Service image |
 
-Service image එකක් නැත්නම් ඒ page එකේ දැන් තියෙන 3D animation එක පේනවා — ඒ නිසා service images optional.
-හැබැයි real work පෙන්නන එක customers ලාට විශ්වාසයක් දෙනවා.
+**Service images 12ම දැන් site එකේ තියෙනවා** (`assets/img/services/` — Higgsfield එකෙන් හදපු, service එකකට එකක්).
+ඒවා service page එකේ උඩ සහ Shop එකේ products වල පේනවා. Admin එකෙන් service එකකට image එකක් දැම්මොත් ඒ service page එකේ ඒක පේනවා (AI image එක වෙනුවට).
+ඔයාගේ ඇත්තම වැඩක screenshot එකක් දාන එක customers ලාට තවත් විශ්වාසයක් දෙනවා.
 
 Service image ඕන වෙන්න පුළුවන් services 12:
 Mobile Apps · Websites · Business Systems · Backend & Admin Panel · AI Features & Automation · Maintenance & Hosting ·

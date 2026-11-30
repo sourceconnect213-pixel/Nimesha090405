@@ -125,14 +125,20 @@
 
   /* ---------- the picture next to the service name ---------- */
   function stageHtml(s) {
-    if (window.HXMedia && window.HXMedia.ok(s.image)) return '<div class="an an-img" data-media-box><img data-media="' + esc(s.image) + '" alt="' + esc(s.name) + '" decoding="async"></div>';
+    let from = "";
+    if (showPk(s)) { const v = Object.values(P.packagesOf(C, pkCat(s), s.pkgKeys)).map(p => P.packageLKR(C, p.lkr, C.fallbackRate)); if (v.length) from = P.formatLKR(Math.min.apply(null, v)) + (pkCat(s) === "maint" ? " / මාසයට" : ""); }
+    // the service's own picture: the one set in the admin panel, else the picture made for this service (assets/img/services)
+    const own = window.HXMedia && window.HXMedia.ok(s.image), def = !own && !s.video && window.HXShop && window.HXShop.img ? window.HXShop.img(s.slug) : "";
+    if (own || def) {
+      return '<div class="an an-img" data-media-box><img data-media="' + esc(own ? s.image : def) + '" alt="' + (own ? esc(s.name) : "") + '" width="1200" height="900" decoding="async" fetchpriority="high">' +
+        '<div class="an-cap"><span class="an-cap-ic">' + icon(s.icon) + "</span><span><b>" + esc(s.name) + "</b>" +
+        (from ? "<small>පටන් ගන්නේ " + from + "</small>" : "<small>" + esc(((S.categories[s.cat] || {}).label) || "") + "</small>") + "</span></div></div>";
+    }
     if (s.video) {
       return '<div class="an an-video"><video autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' example">' +
         '<source src="' + esc(s.video) + '" type="video/mp4"></video></div>';
     }
     // no picture: a plain spec sheet of the service (what is included, the starting price) — the real offer, not a decoration
-    let from = "";
-    if (showPk(s)) { const v = Object.values(P.packagesOf(C, pkCat(s), s.pkgKeys)).map(p => P.packageLKR(C, p.lkr, C.fallbackRate)); if (v.length) from = P.formatLKR(Math.min.apply(null, v)) + (pkCat(s) === "maint" ? " / මාසයට" : ""); }
     return '<div class="an an-spec" aria-hidden="true"><div class="sp-head"><span class="sp-ic">' + icon(s.icon) + "</span><div><b>" + esc(s.name) + "</b><small>" + esc(((S.categories[s.cat] || {}).label) || "") + "</small></div></div>" +
       (from ? '<div class="sp-price"><small>පටන් ගන්නේ</small><b>' + from + "</b></div>" : "") +
       '<ul class="sp-list">' + (s.includes || []).slice(0, 4).map(x => "<li>" + fill(x) + "</li>").join("") + "</ul>" +

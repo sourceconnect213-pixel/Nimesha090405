@@ -22,6 +22,8 @@
   const CAT_TINT = { "mobile-apps": ["#2563EB", "#00B4E6"], websites: ["#1D4ED8", "#7C3AED"], "business-systems": ["#0E7490", "#2563EB"], "backend-admin": ["#3730A3", "#0EA5E9"],
     "ai-features": ["#7C3AED", "#DB2777"], "maintenance-hosting": ["#0F766E", "#22C55E"], "logo-branding": ["#9333EA", "#2563EB"], "social-print": ["#DB2777", "#F59E0B"],
     "photo-editing": ["#EA580C", "#DB2777"], "video-editing": ["#DC2626", "#7C3AED"], "motion-graphics": ["#0891B2", "#7C3AED"], "ui-ux-design": ["#4F46E5", "#06B6D4"] };
+  // the picture of each service (assets/img/services/<slug>.webp, a 600 px copy as <slug>-s.webp): made for this site, one per category
+  const img = (slug, small) => CAT_ORDER.indexOf(slug) >= 0 ? "assets/img/services/" + slug + (small ? "-s" : "") + ".webp" : "";
   const svc = slug => (S.list || []).find(s => s.slug === slug) || null;
   const cats = CAT_ORDER.map(slug => { const s = svc(slug); return s ? { slug: slug, name: CAT_SHORT[slug] || s.name, full: s.name, icon: s.icon, short: s.short || s.summary || "", tint: CAT_TINT[slug] || ["#2563EB", "#7C3AED"] } : null; }).filter(Boolean);
   const catOf = slug => cats.find(c => c.slug === slug) || null;
@@ -134,10 +136,11 @@
   /* ---------- small pieces of HTML shared by the shop pages ---------- */
   const money = n => P.formatLKR(n);
   const priceHtml = p => (p.from ? '<small>ඉඳන්</small> ' : "") + "<b>" + money(p.price) + "</b>" + (p.monthly ? "<small> / මාසෙට</small>" : p.kind === "cr" && p.unit ? "<small> / " + esc(p.unit) + "</small>" : "");
-  // the picture of a product: its category's colours, the service icon and the name; no stock photos, nothing made up
+  // the picture of a product: its category's picture (or, without one, the category colours with the service icon) and the name
   function tile(p, big) {
-    const c = catOf(p.cat) || { tint: ["#2563EB", "#7C3AED"], icon: "", name: "" };
-    return '<span class="sp-tile' + (big ? " big" : "") + '" style="--t1:' + c.tint[0] + ";--t2:" + c.tint[1] + '" aria-hidden="true">' +
+    const c = catOf(p.cat) || { tint: ["#2563EB", "#7C3AED"], icon: "", name: "" }, pic = img(p.cat, !big);
+    return '<span class="sp-tile' + (big ? " big" : "") + (pic ? " has-photo" : "") + '" style="--t1:' + c.tint[0] + ";--t2:" + c.tint[1] + '" aria-hidden="true">' +
+      (pic ? '<img class="sp-photo" src="' + pic + '" alt="" width="' + (big ? 1200 : 600) + '" height="' + (big ? 900 : 450) + '" loading="lazy" decoding="async">' : "") +
       '<svg class="sp-hex" viewBox="0 0 100 100"><path d="M50 4 89 27v46L50 96 11 73V27z"/></svg>' +
       '<svg class="sp-ico" viewBox="0 0 24 24">' + c.icon + "</svg>" +
       '<span class="sp-tcat">' + esc(c.name) + "</span></span>";
@@ -164,7 +167,7 @@
   const api = {
     cats: cats, catOf: catOf, products: () => products, byId: byId, search: search, ready: ready, rate: () => rate,
     cart: { lines: lines, count: count, add: add, setQty: setQty, remove: remove, clear: clear, has: has, totals: totals },
-    html: { card: card, catTile: catTile, tile: tile, price: priceHtml, money: money, esc: esc }
+    html: { card: card, catTile: catTile, tile: tile, price: priceHtml, money: money, esc: esc }, img: img
   };
   root.HXShop = api;
 })(window);
