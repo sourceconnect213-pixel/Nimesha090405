@@ -1,8 +1,6 @@
-/* HEXORA — exchange rate + price maths (no page code here, so it is easy to test) */
+/* HEXORA — price maths (no page code here, so it is easy to test) */
 (function (root) {
   "use strict";
-
-  const KEY = "hexora_usd_lkr_v1";
 
   function roundLKR(lkr, step) {
     step = step || 500;
@@ -13,39 +11,10 @@
     return "LKR " + Math.round(lkr).toLocaleString("en-US");
   }
 
-  function readCache(maxHours) {
-    try {
-      const c = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (c && c.rate > 0 && Date.now() - c.at < maxHours * 3600e3) return c;
-    } catch (e) { /* storage blocked */ }
-    return null;
-  }
-
-  function writeCache(obj) {
-    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) { /* ignore */ }
-  }
-
-  /* Resolves { rate, date, live } — never rejects. */
+  /* Resolves { rate, date, live }. Prices are set prices: the LKR for 1 USD comes from the settings
+     (admin panel → Prices), never from a live exchange rate, so a price does not move from day to day. */
   function getRate(cfg) {
-    const fallback = { rate: cfg.fallbackRate, date: null, live: false };
-    const cached = readCache(cfg.rateCacheHours || 12);
-    if (cached) return Promise.resolve({ rate: cached.rate, date: cached.date, live: true });
-    if (!root.fetch) return Promise.resolve(fallback);
-
-    const ctrl = "AbortController" in root ? new AbortController() : null;
-    const timer = setTimeout(() => ctrl && ctrl.abort(), 6000);
-    return fetch(cfg.rateApi, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(j => {
-        const rate = j && j.rates && Number(j.rates.LKR);
-        if (!rate || rate < 50 || rate > 5000) return fallback;
-        const date = j.time_last_update_utc ? new Date(j.time_last_update_utc).toISOString() : new Date().toISOString();
-        const out = { rate: Math.round(rate * 100) / 100, date: date, live: true };
-        writeCache({ rate: out.rate, date: out.date, at: Date.now() });
-        return out;
-      })
-      .catch(() => fallback)
-      .finally(() => clearTimeout(timer));
+    return Promise.resolve({ rate: Number(cfg && cfg.fallbackRate) || 331, date: null, live: false });
   }
 
   /*

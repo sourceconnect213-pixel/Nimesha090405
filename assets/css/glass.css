@@ -56,8 +56,10 @@ option { background: #0E1426; color: #ECEEF4; }
 /* the white pill under the current / hovered link (positioned by nav.js) */
 .hx-ind { position: absolute; z-index: 0; top: 4px; left: 0; height: calc(100% - 8px); width: 0; border-radius: 12px; pointer-events: none;
   background: linear-gradient(180deg, #fff, #E9EDF7); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6), inset 0 -1px 0 rgba(0, 0, 0, .06);
-  opacity: 0; transition: transform .42s var(--gl-ease), width .42s var(--gl-ease), opacity .25s ease; }
+  opacity: 0; transform-origin: center; transition: transform .34s cubic-bezier(.3, 1.25, .45, 1), width .34s cubic-bezier(.3, 1.25, .45, 1), opacity .2s ease; }
 .hx-ind.on { opacity: 1; }
+.hx-ind.go { animation: hx-ind-go .34s ease; }
+@keyframes hx-ind-go { 40% { scale: 1.06 .9; } }
 .hx-links[data-pill="1"] > li > a:not(.pill-on), .hx-links[data-pill="1"] .nav-svc-btn:not(.pill-on) { color: rgba(236, 238, 244, .78) !important; }
 .hx-links[data-pill="1"] .pill-on { color: #0B1020 !important; }
 .hx-search { background: rgba(255, 255, 255, .06) !important; border-color: rgba(255, 255, 255, .1) !important; border-radius: 14px !important; }

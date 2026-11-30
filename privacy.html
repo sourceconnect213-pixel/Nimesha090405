@@ -2,7 +2,7 @@
 <html lang="si-LK">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/bFp5E/JDiiXpJ0xjUN8Pv6TxJPZfW1lzHOKwNS4XKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://open.er-api.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/bFp5E/JDiiXpJ0xjUN8Pv6TxJPZfW1lzHOKwNS4XKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://hexoraworks.com/privacy.html">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,9 +20,10 @@
   <link rel="stylesheet" href="assets/css/hx.css?v=20261120a">
   <link rel="stylesheet" href="assets/css/pro.css?v=20261120a">
   <link rel="stylesheet" href="assets/css/shop.css?v=20261128a">
-  <link rel="stylesheet" href="assets/css/glass.css?v=20261128a">
+  <link rel="stylesheet" href="assets/css/glass.css?v=20261130b">
   <link rel="stylesheet" href="assets/css/iconfx.css?v=20261128c">
   <link rel="stylesheet" href="assets/css/launch.css?v=20261121b">
+  <link rel="stylesheet" href="assets/css/extras.css?v=20261130b">
   <script src="assets/js/launch.js?v=20261121c"></script>
   <script>document.documentElement.classList.add("js");try{var c=JSON.parse(localStorage.getItem("hx_customer_v1"));if(c&&c.uid)document.documentElement.classList.add("auth-in");if(sessionStorage.getItem("hx_seen"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
 </head>
@@ -69,15 +70,15 @@
       <h2>අපි ගන්න data</h2>
       <ul>
         <li><b>Project request form එක:</b> ඔයාගේ නම, WhatsApp number එක, email (optional), business නම (optional), project එකේ විස්තර සහ estimate එක.</li>
-        <li><b>Account එකක් හදනවා නම්:</b> නම, phone number එක සහ ඔයා තෝරගත්ත PIN එක. PIN එක login password එක විදියට Google Firebase Authentication එකේ තියෙනවා. PIN එක අමතක උනොත් ආයෙත් පෙන්නන්න පුළුවන් වෙන්න PIN එකේ copy එකකුත් අපේ database එකේ තියෙනවා (Hexora admin ට විතරයි පේන්නේ).</li>
+        <li><b>Account එකක් හදනවා නම්:</b> නම, phone number එක සහ ඔයා තෝරගත්ත PIN එක. PIN එක login password එක විදියට Google Firebase Authentication එකේ තියෙනවා. PIN එක අමතක වුණොත් ආයෙත් පෙන්නන්න පුළුවන් වෙන්න PIN එකේ copy එකකුත් අපේ database එකේ තියෙනවා (Hexora admin ට විතරයි පේන්නේ).</li>
         <li><b>Chat:</b> Project chat එකේ සහ site එකේ green chat button එකේ ඔයා යවන messages, photos, voice messages. Login නැතුව chat කරනවා නම් නම සහ phone number එකත්, ඔයා chat කරපු page එකේ නමයි device එකේ වර්ගයයි (උදා: Android · Chrome) සේව් වෙනවා.</li>
-        <li><b>ඔයාගේ browser එකේ:</b> login එක, project form එකේ draft එක, chat එකේ "කියවලා" තත්වය, dollar rate එකේ copy එකක්. මේවා තියෙන්නේ ඔයාගේ phone / computer එකේ විතරයි. Logout වුණාම හරි browser data clear කළාම හරි මැකෙනවා.</li>
+        <li><b>ඔයාගේ browser එකේ:</b> login එක, project form එකේ draft එක, chat එකේ "කියවලා" තත්වය, cart එක, page ඉක්මනට load වෙන්න site එකේ content එකේ copy එකක්. මේවා තියෙන්නේ ඔයාගේ phone / computer එකේ විතරයි. Logout වුණාම හරි browser data clear කළාම හරි මැකෙනවා.</li>
       </ul>
     </section>
 
     <section class="legal-sec">
       <h2>Data තියෙන්නේ කොහෙද</h2>
-      <p>Google Firebase (Firestore database සහ Authentication) එකේ. ඒක Google ගේ servers වල. Site එකේ analytics හරි ads හරි tracking cookies හරි නෑ. Fonts (Manrope, JetBrains Mono, Noto Sans Sinhala, SIL Open Font License, නොමිලේ පාවිච්චි කරන්න අවසර ඇති) site එකෙන්ම load වෙනවා (Google ට request එකක් යන්නේ නෑ), dollar rate එක open.er-api.com එකෙන් ගන්නවා (මේ දෙකටම ඔයාගේ personal data යන්නේ නෑ, සාමාන්‍ය browser request එක විතරයි).</p>
+      <p>Google Firebase (Firestore database සහ Authentication) එකේ. ඒක Google ගේ servers වල. Site එකේ analytics හරි ads හරි tracking cookies හරි නෑ. Fonts (Manrope, JetBrains Mono, Noto Sans Sinhala, SIL Open Font License, නොමිලේ පාවිච්චි කරන්න අවසර ඇති) site එකෙන්ම load වෙනවා (Google ට request එකක් යන්නේ නෑ).</p>
     </section>
 
     <section class="legal-sec">
@@ -115,7 +116,7 @@
       <p class="muted">⚠ Account PIN එක බැංකු / phone PIN එකක් වෙන්න එපා. මේ site එකට විතරක් අලුතෙන් හදපු එකක් use කරන්න.</p>
     </section>
 
-    <p class="muted legal-date">අන්තිමට update කළේ: 2026 ඔක්තෝබර්.</p>
+    <p class="muted legal-date">අන්තිමට update කළේ: 2026 නොවැම්බර්.</p>
   </div>
 </main>
 
@@ -197,10 +198,10 @@
 </div>
 
 <script defer src="assets/js/firebase-config.js?v=20261125a"></script>
-<script defer src="assets/js/config.js?v=20261124a"></script>
-<script defer src="assets/js/services.js?v=20261124a"></script>
-<script defer src="assets/js/nav.js?v=20261128a"></script>
+<script defer src="assets/js/config.js?v=20261130b"></script>
+<script defer src="assets/js/services.js?v=20261130b"></script>
+<script defer src="assets/js/nav.js?v=20261130b"></script>
 <script defer src="assets/js/iconfx.js?v=20261128c"></script>
-<script defer src="assets/js/boot.js?v=20261130a" data-load="pricing.js catalog.js main.js sitetext.js"></script>
+<script defer src="assets/js/boot.js?v=20261130b" data-load="pricing.js catalog.js main.js fx.js sitetext.js"></script>
 </body>
 </html>

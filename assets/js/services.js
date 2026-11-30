@@ -19,16 +19,16 @@
    ========================================================================== */
 
 window.HX_SERVICES = {
-  textv: 2,   // raise when the wording of categories / commonFaq / home changes: replaces an older copy saved from the admin panel
+  textv: 3,   // raise when the wording of categories / commonFaq / home changes: replaces an older copy saved from the admin panel
   categories: {
     dev: {
       label: "Development",
       note: "Apps, websites, business systems",
       steps: [
         { t: "Idea එක කියන්න", d: "Form එක fill කරන්න. ඒ වෙලාවෙම estimate එකයි, කොච්චර කල් යයිද කියලයි පේනවා." },
-        { t: "Free call & quote", d: "අපි call කරලා විස්තර අහගන්නවා. ඊට පස්සේ fixed quote එකයි, ඉවර වෙන දවසයි එවනවා." },
+        { t: "Free call & quote", d: "අපි call කරලා විස්තර අහගන්නවා. ඊට පස්සේ නියමිත මිලයි, ඉවර වෙන දවසයි ලිඛිතව එවනවා." },
         { t: "හදනවා, ඔයා බලනවා", d: "ටික ටික හදලා test version එවනවා. වෙනස් කරන්න ඕන දේවල් ඒ වෙලාවෙම කියන්න." },
-        { t: "Launch & support", d: "App එක Play Store එකට, site එක ඔයාගේ domain එකට දානවා. ඊට පස්සේ {support} එකක් bugs free එකේ හදලා දෙනවා." }
+        { t: "Launch & support", d: "App එක Play Store එකට, site එක ඔයාගේ domain එකට දානවා. ඊට පස්සේ {support} free bug-fix support එකක් දෙනවා." }
       ]
     },
     creative: {
@@ -60,11 +60,11 @@ window.HX_SERVICES = {
     reviews: [],
     steps: [
       { time: "විනාඩි 2", t: "Idea එක කියන්න", d: "Form එක fill කරන්න. ඒ වෙලාවෙම estimate එකයි, කොච්චර කල් යයිද කියලයි පේනවා." },
-      { time: "දවස් 1 – 2", t: "Free call & quote", d: "අපි call කරලා විස්තර අහගන්නවා. ඊට පස්සේ fixed quote එකයි, ඉවර වෙන දවසයි එවනවා." },
+      { time: "දවස් 1 – 2", t: "Free call & quote", d: "අපි call කරලා විස්තර අහගන්නවා. ඊට පස්සේ නියමිත මිලයි, ඉවර වෙන දවසයි ලිඛිතව එවනවා." },
       { time: "දවස් 1 – 7", t: "Design එක බලන්න", d: "හදන්න පටන් ගන්න කලින් design එක පෙන්නනවා. කැමති නැති දේවල් එතනදීම වෙනස් කරගමු." },
       { time: "Project එක අනුව", t: "හදනවා", d: "App එකක් නම් ටික ටික හදලා test version එවනවා. Design, video නම් revisions කරලා දෙනවා." },
       { time: "Delivery", t: "Launch", d: "App එක Play Store එකට, site එක ඔයාගේ domain එකට. Logo, design, video files full quality එකෙන්ම ඔයාට." },
-      { time: "ඊට පස්සේ", t: "Support", d: "{support} එකක් bugs free එකේ හදලා දෙනවා. ඊට පස්සෙත් අපි බලාගන්න ඕන නම් මාසික plan එකක් ගන්න පුළුවන්." }
+      { time: "ඊට පස්සේ", t: "Support", d: "Launch එකෙන් පස්සේ {support} free bug-fix support. අපි හදපු දේවල වැරදි free එකේ හදලා දෙනවා. ඊට පස්සෙත් අපි බලාගන්න ඕන නම් මාසික plan එකක් ගන්න පුළුවන්." }
     ],
     faq: [
       { q: "Project එකක් ඉවර කරන්න කොච්චර කල් යනවද?", a: "වැඩේ අනුව වෙනස් වෙනවා. Logo එකකට දවස් 3ක් විතර, reel එකකට දවස් 1 – 2ක්. Landing page එකකට දවස් 3 – 5ක්, WordPress site එකකට සති 3 – 4ක්. Basic Android app එකකට දවස් 5 – 7ක්, Firebase app එකකට සති 3 – 5ක්. ලොකු systems වලට මාස 2 – 3ක් විතර යනවා. හැම package එකකම කාලය ලියලා තියෙනවා." },
@@ -82,7 +82,7 @@ window.HX_SERVICES = {
   list: [
     /* ---------------- Development ---------------- */
     {
-      slug: "mobile-apps", cat: "dev", name: "Mobile Apps", anim: "phone", pkgv: 4,   // pkgv: this text goes with the approved package list (config.js packagesVersion); an older saved copy is replaced
+      slug: "mobile-apps", cat: "dev", name: "Mobile Apps", anim: "phone", pkgv: 5,   // pkgv: this text goes with the approved package list (config.js packagesVersion); an older saved copy is replaced
       icon: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
       short: "Android apps · LKR 14,000 ඉඳන්",
       summary: "ඔයාගේ business එකට Android app එකක්. Packages 5ක් LKR 14,000 ඉඳන්. iPhone එකටත් ඕන නම්, නැත්නම් ලොකු project එකක් නම් වෙනම quote එකක් දෙනවා.",
@@ -90,7 +90,7 @@ window.HX_SERVICES = {
       tags: ["Flutter", "Android", "Firebase"],
       packages: true,
       includes: [
-        "මිල රුපියල් වලින්. Dollar rate එක උඩ ගියත් වෙනස් වෙන්නේ නෑ",
+        "නියමිත මිලක්. වැඩේ අතරමැද මිල වැඩි වෙන්නේ නෑ",
         "Package එකේ ලියලා තියෙන screens, features ටික හදනවා. ඊට වැඩිය ඕන නම් ඒකට වෙනම මිලක් කලින්ම කියනවා",
         "Packages Android වලට. iPhone එකට ඕන නම් Custom package එක",
         "Phone එකට දාලා බලන්න test version (APK), revisions, දවස් 30ක් free bug fixes",
@@ -110,7 +110,7 @@ window.HX_SERVICES = {
       ]
     },
     {
-      slug: "websites", cat: "dev", name: "Websites", anim: "browser", pkgv: 5,   // pkgv: this text goes with the approved website package list
+      slug: "websites", cat: "dev", name: "Websites", anim: "browser", pkgv: 6,   // pkgv: this text goes with the approved website package list
       icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
       short: "Landing page, business site, online shop · LKR 10,000 ඉඳන්",
       summary: "එක page එකේ landing site එකක ඉඳන් WordPress site, online shop දක්වා. Packages LKR 10,000 ඉඳන්. Phone එකේ ලස්සනට පේනවා, Google එකේ හොයාගන්නත් පුළුවන්.",
@@ -118,7 +118,7 @@ window.HX_SERVICES = {
       tags: ["Static", "WordPress", "WooCommerce"],
       packages: true, pkgCat: "web", pkgKeys: ["web-basic", "web-standard", "web-professional", "web-ecommerce"],
       includes: [
-        "මිල රුපියල් වලින්. Dollar rate එක උඩ ගියත් වෙනස් වෙන්නේ නෑ",
+        "නියමිත මිලක්. වැඩේ අතරමැද මිල වැඩි වෙන්නේ නෑ",
         "Phone එකේ, tablet එකේ, computer එකේ හැම එකකම ලස්සනට පේනවා",
         "Google එකේ හොයාගන්න පුළුවන් විදියට basic SEO, HTTPS එක්ක",
         "Domain, hosting setup කරලා දෙනවා. ඒවයේ ගාස්තු ඔයාගේ accounts වලින්",
@@ -134,11 +134,11 @@ window.HX_SERVICES = {
       ]
     },
     {
-      slug: "business-systems", cat: "dev", name: "Business Systems", anim: "dashboard", pkgv: 5,
+      slug: "business-systems", cat: "dev", name: "Business Systems", anim: "dashboard", pkgv: 6,
       icon: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
       short: "Class, stock, appointment systems",
       summary: "Staff ලට login වෙලා වැඩ කරන්න පුළුවන් web system එකක්. Class records, stock, appointments, customer requests වගේ දේවල් එක තැනකින් බලාගන්න. ලොකු portals වලට වෙනම quote එකක්.",
-      intro: "Excel sheets, පොත් වල ලියන එක නවත්තලා ඔයාගේ business එකේ වැඩ එක තැනකට ගන්න web system එකක්. Computer එකෙන් හරි phone එකෙන් හරි ඕන තැනක ඉඳන් වැඩ කරන්න පුළුවන්. Admin, staff ලට වෙන වෙනම login, dashboard, reports. Advanced Business Web System package එකේ මිල fixed. ලොකු portals වලට ඔයාගේ වැඩේ බලලා quote එකක් දෙනවා.",
+      intro: "Excel sheets, පොත් වල ලියන එක නවත්තලා ඔයාගේ business එකේ වැඩ එක තැනකට ගන්න web system එකක්. Computer එකෙන් හරි phone එකෙන් හරි ඕන තැනක ඉඳන් වැඩ කරන්න පුළුවන්. Admin, staff ලට වෙන වෙනම login, dashboard, reports. Advanced Business Web System package එක නියමිත මිලකට. ලොකු portals වලට ඔයාගේ වැඩේ බලලා quote එකක් දෙනවා.",
       tags: ["Dashboards", "User roles", "Supabase"],
       packages: true, pkgCat: "web", pkgKeys: ["web-advanced", "web-custom"],
       includes: [
@@ -158,7 +158,7 @@ window.HX_SERVICES = {
       ]
     },
     {
-      slug: "backend-admin", cat: "dev", name: "Backend & Admin Panel", anim: "backend", pkgv: 6,   // pkgv: this text goes with the approved backend package list
+      slug: "backend-admin", cat: "dev", name: "Backend & Admin Panel", anim: "backend", pkgv: 7,   // pkgv: this text goes with the approved backend package list
       icon: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
       short: "දැනට තියෙන app එකට, site එකට login, database, admin panel",
       summary: "ඔයාට දැනටමත් app එකක් හරි site එකක් හරි තියෙනවා නම්, ඒකට login එකක්, database එකක්, ඔයාටම data manage කරන්න admin panel එකක්. Packages 4ක් LKR 29,000 ඉඳන්.",
@@ -166,7 +166,7 @@ window.HX_SERVICES = {
       tags: ["Firebase", "Firestore", "Admin panel"],
       packages: true, pkgCat: "backend",
       includes: [
-        "මිල රුපියල් වලින්. Dollar rate එක උඩ ගියත් වෙනස් වෙන්නේ නෑ",
+        "නියමිත මිලක්. වැඩේ අතරමැද මිල වැඩි වෙන්නේ නෑ",
         "Email, password එකෙන් login, Firebase database, data ආරක්ෂිතව තියාගන්න rules",
         "Admin panel එක (package එක අනුව pages 4 – 10ක්, user වර්ග 2 – 4ක්)",
         "ඔයාගේ දැනට තියෙන app එකට හරි site එකට හරි සම්බන්ධ කරලා දෙනවා",

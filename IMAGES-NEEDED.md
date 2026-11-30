@@ -57,6 +57,7 @@ image එක එවන්න — repo එකේ file එක මාරු කර�
 | 6 | **Share image** — WhatsApp / Facebook එකේ link එක share කරද්දී පේන එක | `assets/brand/hexora-og.jpg` | **1200 × 630** |
 | 7 | **Logo** | `assets/brand/hexora-logo.png` | Transparent PNG, අඩුම 1200 px පළල |
 | 8 | **Browser tab icon / app icon** | `assets/brand/` icons | **512 × 512** transparent PNG (logo mark එක විතරක්) |
+| 9 | **Home page එකේ glass H එක** (Higgsfield එකෙන් හැදුවේ; mouse එකට ඇලෙනවා, drag කරන්න පුළුවන්) | `assets/img/hero/h-mark.webp`, `h-mark-s.webp` | **1000 × 1000** සහ **560 × 560**, transparent |
 
 දැන් තියෙන share image, logo සහ icons Hexora brand එකට හදලා තියෙන්නේ. අලුත් ඒවා ඕන නම් විතරක් එවන්න.
 

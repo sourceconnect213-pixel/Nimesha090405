@@ -33,3 +33,62 @@
 .fv-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
 .fv-bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, #7EE8FF, #8A5BFF); }
 .fv.wait .fv-t::after { content: "…"; }
+
+/* ---------- home: the glass H (picture made with Higgsfield), moved by hmark.js ---------- */
+.lx-obj.hm { perspective: 1100px; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.lx-obj.hm.hm-grab { cursor: grabbing; }
+.hm-float { position: absolute; inset: 0; animation: hm-float 6.5s ease-in-out infinite; }
+.hm-tilt { position: absolute; inset: 4%; transform-style: preserve-3d; will-change: transform;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); }
+.hm-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; border-radius: 0 !important;
+  filter: drop-shadow(0 30px 60px rgba(30, 60, 200, .35)) brightness(calc(1 + var(--pop, 0) * .25)); }
+/* the light on the glass: it follows the pointer and only lights the letter (the picture is its own mask) */
+.hm-glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
+  background: radial-gradient(38% 38% at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .55), rgba(170, 235, 255, .16) 45%, transparent 70%);
+  -webkit-mask: url("../img/hero/h-mark-s.webp") center / contain no-repeat; mask: url("../img/hero/h-mark-s.webp") center / contain no-repeat; }
+.hm-glow { position: absolute; inset: 14%; border-radius: 50%; pointer-events: none; transform: translateZ(-60px);
+  background: radial-gradient(closest-side, rgba(56, 189, 248, .42), rgba(124, 58, 237, .26) 55%, transparent);
+  filter: blur(36px); opacity: calc(.75 + var(--pop, 0) * .6); }
+.hm-shadow { position: absolute; left: 24%; right: 24%; bottom: -2%; height: 9%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(40, 90, 255, .45), transparent); filter: blur(10px); animation: hm-shadow 6.5s ease-in-out infinite; }
+/* a tap: a ring of light goes out from the letter */
+.lx-obj.hm::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 2px solid rgba(126, 232, 255, .7); opacity: 0; pointer-events: none; }
+.lx-obj.hm.hm-ring::after { animation: hm-ring .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes hm-float { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
+@keyframes hm-shadow { 0%, 100% { transform: scaleX(.92); opacity: .75; } 50% { transform: scaleX(1.06); opacity: .5; } }
+@keyframes hm-ring { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.55); } }
+@media (prefers-reduced-motion: reduce) { .hm-float, .hm-shadow { animation: none; } .lx-obj.hm { cursor: default; } }
+/* the headline's wrapper spans the stage: clicks go through its empty part to the H (its own text and buttons still take them) */
+.lx-story .lx-copy { pointer-events: none; }
+.lx-story .lx-copy > * { pointer-events: auto; }
+
+/* ---------- every page: small interactions (fx.js) ---------- */
+.fx-rel { position: relative; }
+/* a soft light that follows the mouse over a card */
+.fx-sheen { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; mix-blend-mode: screen;
+  background: radial-gradient(320px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(120, 190, 255, .13), rgba(140, 110, 255, .06) 40%, transparent 70%); }
+.fx-lit > .fx-sheen { opacity: 1; }
+.fx-lit { border-color: rgba(140, 180, 255, .32) !important; }
+/* magnetic buttons: "translate" adds to the button's own transform (hover lift stays) */
+.fx-mag { translate: var(--fx-tx, 0) var(--fx-ty, 0); transition: translate .18s ease-out, transform .35s var(--spring, ease), box-shadow .35s ease, border-color .25s ease, filter .2s ease, background .25s ease; }
+.btn, .lx-chip, .wa-float, .hx-cart, .hx-acc { translate: 0 0; }
+/* the ripple of a press */
+.fx-rip-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-rip { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 255, 255, .34), rgba(255, 255, 255, .12) 60%, transparent);
+  transform: scale(0); animation: fx-rip .6s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes fx-rip { to { transform: scale(1); opacity: 0; } }
+/* how far down the page */
+.fx-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 2147482000; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
+  background: linear-gradient(90deg, #38BDF8, #6366F1, #A855F7); box-shadow: 0 0 10px rgba(99, 102, 241, .6); transition: opacity .3s ease; }
+.fx-progress.on { opacity: 1; }
+/* shop pictures come a little closer on hover */
+@media (hover: hover) and (pointer: fine) {
+  .sp-tile .sp-photo { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  a:hover .sp-tile .sp-photo, .sp-tile:hover .sp-photo, .sp-card:hover .sp-photo { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .fx-mag { translate: none; } .sp-tile .sp-photo { transition: none; } }
+/* the estimate box has no "≈ USD" line any more: an empty line takes no room */
+.est-usd:empty { display: none; }
+/* the scroll story's promise cards and estimate card are only pictures of information (no links): while they are faded
+   out over the headline they must not catch the clicks meant for the buttons under them */
+.lx-story.is-pinned .lx-specs, .lx-story.is-pinned .lx-specs li, .lx-story.is-pinned .lx-quote, .lx-story.is-pinned .lx-quote * { pointer-events: none; }

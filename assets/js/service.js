@@ -81,44 +81,44 @@
     const amt = usd => '<div class="price-amt' + (hot ? " grad-text" : "") + '" data-price-usd="' + usd + '">' + lkrText(usd) + "</div>";
     let title = it.label, from = "පටන් ගන්නේ", price, sub, points = [], href = "start-project.html";
     if (r.kind === "type") {
-      price = amt(it.usd); sub = "≈ USD " + it.usd;
+      price = amt(it.usd); sub = "";
       points = [it.note, weeksText(it.weeks) + " විතර (small)", it.includesAdmin ? "Admin panel include" : ""];
       href = "start-project.html?type=" + r.key;
     } else if (r.kind === "creative") {
-      price = amt(it.usd); sub = "≈ USD " + it.usd + " · " + it.unit + " එකක්";
+      price = amt(it.usd); sub = it.unit ? it.unit + " එකක්" : "";
       points = [it.note, daysText(it.days) + " විතර"];
       href = "start-project.html?track=creative&item=" + r.key;
     } else if (r.kind === "package") {
       const pu = P.packageUSD(C, it.lkr, C.fallbackRate);
-      from = it.from ? "පටන් ගන්නේ · quote එකට" : "Package · fixed price";
-      // a fixed LKR price is written as it is (no data-price-usd, so main.js never rescales it)
+      from = it.from ? "පටන් ගන්නේ · quote එකට" : "Package · නියමිත මිල";
+      // a package price is written as it is in LKR (no data-price-usd, so main.js never rescales it)
       price = C.packagesFixedLkr
         ? '<div class="price-amt' + (hot ? " grad-text" : "") + '">' + (it.from ? '<small class="price-pre">From</small> ' : "") + P.formatLKR(P.packageLKR(C, it.lkr, C.fallbackRate)) + (it.from ? "+" : "") + "</div>"
         : amt(pu);
-      sub = "≈ USD " + Math.round(pu) + (it.time ? " · " + it.time : "");
+      sub = it.time || "";
       points = [it.platform, it.screens].filter(Boolean).concat(it.includes || []); href = "start-project.html?package=" + r.key;
     } else if (r.kind === "feature") {
-      from = "Add-on feature"; price = amt(it.usd); sub = "≈ USD " + it.usd;
-      points = ["App / website / system එකකට එකතු කරන්න", "කාලයට සති " + it.weeks + " ක් එකතු වෙනවා"];
+      from = "Add-on feature"; price = amt(it.usd); sub = "";
+      points = ["App / website / system එකකට එකතු කරන්න", "කාලයට සති " + it.weeks + "ක් එකතු වෙනවා"];
     } else if (r.kind === "extra") {
-      from = "Launch extra"; price = amt(it.usd); sub = "≈ USD " + it.usd;
+      from = "Launch extra"; price = amt(it.usd); sub = "";
       points = [it.note];
     } else if (r.kind === "maint") {
       title = "Maintenance · " + it.label; from = "මාසයට";
-      price = amt(it.maintenanceUsd); sub = "≈ USD " + it.maintenanceUsd + " · මාසයට";
+      price = amt(it.maintenanceUsd); sub = "මාසයට";
       points = [it.note, "Updates, bug fixes, server checks"];
     } else if (r.kind === "design") {
       from = "Design";
       if (it.percent) {
         price = '<div class="price-amt' + (hot ? " grad-text" : "") + '">+' + it.percent + "%</div>";
         sub = "Project price එකට" + (it.usd ? " + " + money(it.usd) : "");
-      } else if (it.usd) { price = amt(it.usd); sub = "≈ USD " + it.usd; }
+      } else if (it.usd) { price = amt(it.usd); sub = ""; }
       else { price = '<div class="price-amt">Free</div>'; sub = "Design charge එකක් නෑ"; }
       points = [it.note];
     }
     return '<article class="price-card spot rv' + (hot ? " featured" : "") + '" style="--rd:' + (i % 4) + '">' +
       "<h3>" + esc(title) + '</h3><span class="price-from">' + esc(from) + "</span>" +
-      "<div>" + price + '<div class="price-usd">' + sub + "</div></div>" +
+      "<div>" + price + (sub ? '<div class="price-usd">' + sub + "</div>" : "") + "</div>" +
       "<ul>" + points.filter(Boolean).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
       '<a class="btn' + (hot ? " btn-primary" : "") + '" href="' + esc(href) + '">Estimate ගන්න</a></article>';
   }
@@ -152,7 +152,7 @@
   function ctaBand(s) {
     const wa = s ? "Hi Hexora! මට " + s.name + " ගැන කතා කරන්න ඕන." : "Hi Hexora! මට project එකක් ගැන කතා කරන්න ඕන.";
     return '<section><div class="wrap"><div class="cta-band rv"><div>' +
-      '<h2 class="display">' + (s ? esc(s.name) + " ඕන ද?" : "Project එකක් තියෙනවද?") + "</h2>" +
+      '<h2 class="display">' + (s ? esc(s.name) + " ඕනද?" : "Project එකක් තියෙනවද?") + "</h2>" +
       '<p class="lead">ප්‍රශ්න ටිකකට උත්තර දීලා විනාඩි 2කින් estimate එකක් ගන්න. Quote එකට ගාස්තුවක් නෑ, ඊට පස්සේ තීරණය ඔයාගේ.</p></div>' +
       '<div class="cta-actions"><a class="btn btn-primary" href="' + esc(s ? ctaHref(s) : "start-project.html") + '">Estimate ගන්න</a>' +
       '<a class="btn btn-wa" data-wa-link="' + esc(wa) + '" href="https://wa.me/' + esc((C.whatsapp || "").replace(/\D/g, "")) + '" target="_blank" rel="noopener">WhatsApp කරන්න</a></div>' +
@@ -163,7 +163,9 @@
   function detailHtml(s) {
     const cat = S.categories[s.cat];
     const others = inCat(s.cat).filter(x => x !== s);
-    const faq = (s.faq || []).concat(S.commonFaq || []);
+    // a package price has no urgent surcharge and a monthly plan is prepaid: the shared FAQ lines that say otherwise are left out there
+    const pk = showPk(s) && C.packagesFixedLkr, monthly = pk && pkCat(s) === "maint";
+    const faq = (s.faq || []).concat((S.commonFaq || []).filter(f => !(pk && /\{urgent\}/.test(f.a)) && !(monthly && /\{advance\}/.test(f.a))));
     return '<section class="svc-hero"><div class="wrap svc-hero-grid">' +
         '<div class="svc-hero-copy">' +
           '<ol class="crumbs fade-up" style="--d:80ms"><li><a href="index.html">Home</a></li><li><a href="service.html">Services</a></li><li>' + esc(cat.label) + "</li></ol>" +
@@ -177,25 +179,24 @@
       "</div></section>" +
 
       '<section id="svc-details" class="svc-section" data-tab="ලැබෙන දේවල්"><div class="wrap"><div class="svc-detail">' +
-        '<div class="svc-box rv"><span class="eyebrow">මොකද ලැබෙන්නේ</span><h2 class="display">' + esc(s.name) + " එකේ තියෙන දේවල්</h2>" +
+        '<div class="svc-box rv"><span class="eyebrow">මොකද ලැබෙන්නේ</span><h2 class="display">' + "ඔයාට ලැබෙන දේවල්</h2>" +
           '<ul class="inc-list">' + (s.includes || []).map(x => "<li>" + fill(x) + "</li>").join("") + "</ul></div>" +
         '<div class="svc-box rv" style="--rd:1"><span class="eyebrow">වැඩ කරන විදිය</span>' +
           '<ol class="mini-steps">' + (cat.steps || []).map((st, i) => '<li><span class="n">0' + (i + 1) + "</span><div><b>" + esc(st.t) + "</b><p>" + fill(st.d) + "</p></div></li>").join("") + "</ol></div>" +
       "</div></div></section>" +
 
       '<section id="svc-pricing" class="band" data-tab="Prices"><div class="wrap">' +
-        '<div class="section-head rv"><span class="eyebrow">Pricing</span><h2 class="display">' + esc(s.name) + " ගණන්</h2>" +
+        '<div class="section-head rv"><span class="eyebrow">Pricing</span><h2 class="display">' + esc(s.name) + " මිල ගණන්</h2>" +
           (showPk(s) && C.packagesFixedLkr
-            ? '<p class="lead">Package මිල රුපියල් වලින් fixed, dollar rate එකත් එක්ක වෙනස් වෙන්නේ නෑ. Package එකේ ලියලා තියෙන දේට වඩා දෙයක් ඕන නම් ඒකට වෙනම මිලක් කියනවා.</p></div>'
-            : '<p class="lead">මේ පටන් ගන්න මිල. අද dollar rate එකට රුපියල් වලට හරවලා තියෙන්නේ. අවසාන මිල ඔයාට ඕන දේවල්, items ගාණ අනුව වෙනස් වෙනවා.</p>' +
-              '<span class="rate-pill" data-rate-pill><span class="live"></span><span data-rate-text>1 USD = LKR ' + Number(C.fallbackRate).toFixed(2) + " · approx.</span></span></div>") +
+            ? '<p class="lead">හැම package එකක්ම නියමිත මිලකට. Package එකේ ලියලා තියෙන දේවල් ඒ මිලටම හදලා දෙනවා. ඊට වඩා දෙයක් ඕන නම්, ඒකේ මිල වැඩේ පටන් ගන්න කලින්ම කියනවා.</p></div>'
+            : '<p class="lead">මේ පටන් ගන්න මිල. ඔයාට ඕන දේවල් සහ items ගාණ අනුව අවසාන මිල වැඩේ පටන් ගන්න කලින්ම කියනවා.</p></div>') +
         (pricesOf(s).length ? '<div class="prices svc-prices">' + pricesOf(s).map(priceCard).join("") + "</div>" : "") +
         (showPk(s) && window.HXPkg ? '<div class="rv">' + window.HXPkg.html(C, P, pkCat(s), s.pkgKeys) + "</div>" : "") +
       "</div></section>" +
 
       '<section id="svc-faq" data-tab="FAQ"><div class="wrap faq-wrap">' +
         '<div class="faq-left"><div class="section-head rv"><span class="eyebrow">FAQ</span><h2 class="display">' + esc(s.name) + " ගැන ප්‍රශ්න</h2>" +
-          '<p class="lead">උත්තරයක් හම්බුනේ නැත්නම් කෙලින්ම අහන්න, Developer කෙනෙක් ඉක්මනට reply කරනවා.</p></div>' +
+          '<p class="lead">උත්තරයක් හම්බුණේ නැත්නම් කෙලින්ම අහන්න, අපේ team එකේ කෙනෙක් ඉක්මනට reply කරනවා.</p></div>' +
           '<div class="faq-side"><button class="btn btn-primary" type="button" data-open-chat>Chat කරන්න</button><a class="btn" href="' + esc(ctaHref(s)) + '">Estimate ගන්න</a></div></div>' +
         '<div class="faq rv">' + faq.map((f, i) => "<details" + (i ? "" : " open") + "><summary>" + esc(f.q) + '</summary><div class="ans"><div><p>' + fill(f.a) + "</p></div></div></details>").join("") + "</div>" +
       "</div></section>" +
@@ -212,7 +213,7 @@
   function hubHtml(missing) {
     return '<section class="svc-hero svc-hub"><div class="wrap">' +
       '<div class="section-head">' +
-        (missing ? '<div class="form-alert" role="alert">මේ service එක හම්බුනේ නෑ. පහළ list එකෙන් service එකක් තෝරගන්න.</div>' : "") +
+        (missing ? '<div class="form-alert" role="alert">මේ service එක හම්බුණේ නෑ. පහළ list එකෙන් service එකක් තෝරගන්න.</div>' : "") +
         '<ol class="crumbs fade-up" style="--d:80ms"><li><a href="index.html">Home</a></li><li>Services</li></ol>' +
         '<h1 class="display" data-split style="--d:150ms">සියලුම services</h1>' +
         '<p class="lead fade-up" style="--d:450ms">Service එකක් තෝරගන්න. හැම එකකම මොනවද ලැබෙන්නේ, මිල, ගොඩක් අය අහන ප්‍රශ්න තියෙනවා.</p>' +

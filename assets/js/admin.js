@@ -938,7 +938,7 @@
   VIEWS.prices = () => {
     const c = S.data.config;
     return foldCard("general", "General", null, grid(
-        field("config.fallbackRate", "Fallback rate (LKR for 1 USD)", { type: "num", hint: "Live rate එක load නොවුණොත් use කරනවා." }) +
+        field("config.fallbackRate", "Design / video rate (LKR for 1 USD)", { type: "num", hint: "Design, video items සහ estimate options USD වලින් ලියලා තියෙන්නේ. Site එකේ පේන මිල = USD × මේ rate එක (round කරලා). Live rate එකක් ගන්නේ නෑ, ඒ නිසා මිල දවසින් දවස වෙනස් වෙන්නේ නෑ." }) +
         field("config.packagesFixedLkr", "Packages fixed LKR", { type: "bool", hint: "ටික් = package prices ලියලා තියෙන LKR එකමයි (approved price list). ටික් නැත්නම් පරණ විදියට: 1 USD = package price list rate එකට ලියලා, අද rate එකට වෙනස් වෙනවා." }) +
         field("config.packageBaseRate", "Package price list rate", { type: "num", hint: "Fixed LKR නැති විට විතරයි: packages / add-ons වල LKR prices ලියලා තියෙන්නේ 1 USD = මේ rate එකට." }) +
         field("config.packageNote", "Package note (site එකේ packages යටින්)", { type: "area", rows: 2, wide: true, hint: "Hosting, Firebase usage, store fees වෙනම කියන note එක." }) +
@@ -947,9 +947,8 @@
         field("config.advancePercent", "Advance %", { type: "num" }) +
         field("config.freeSupportMonths", "Free support (months)", { type: "num", hint: "Approved: 1 (දවස් 30). Site එකේ \"1 month free fixes\" කියලා පේනවා." }) +
         field("config.rangeSpread", "Estimate range ×", { type: "num", hint: "Estimate එකේ උපරිම = අවම × මේක." }) +
-        field("config.rateCacheHours", "Rate cache (hours)", { type: "num" }) +
-        field("config.rateApi", "Exchange rate API", { wide: true })),
-      "Packages (app, website, backend, AI, maintenance) fixed LKR — ලියන ගණනමයි site එකේ පේන්නේ. Design & Video items USD; site එක ඒවා අද rate එකෙන් LKR වලට හරවනවා.", false) +
+        ""),
+      "Packages (app, website, backend, AI, maintenance) fixed LKR — ලියන ගණනමයි site එකේ පේන්නේ. Design & Video items USD වලින් ලියලා, උඩ තියෙන rate එකෙන් LKR වලට හරවලා නියමිත මිලක් විදියට පෙන්නනවා.", false) +
     GROUPS.map(g => foldCard(g.key, g.title, Object.keys(c[g.key] || {}).length,
       (g.key === "packages" ? pkgItems(g, c) : '<div class="ad-items">' + Object.keys(c[g.key] || {}).map(k =>
         '<div class="ad-item"><div class="ad-item-head"><code class="ad-key">' + esc(k) + "</code>" +
@@ -1334,8 +1333,7 @@
     if (!(c.roundTo > 0)) out.push("Prices: LKR round to එක 0ට වඩා වැඩි වෙන්න ඕන.");
     if (!(c.advancePercent >= 0 && c.advancePercent <= 100)) out.push("Prices: Advance % එක 0 – 100 අතර වෙන්න ඕන.");
     if (!(c.rangeSpread >= 1)) out.push("Prices: Estimate range × එක 1 හරි ඊට වැඩි වෙන්න ඕන.");
-    if (!(c.freeSupportMonths >= 0) || !(c.rateCacheHours >= 0)) out.push("Prices: Free support / Rate cache වල ඍණ අගයන් බෑ.");
-    if (c.rateApi && !/^https:\/\//.test(c.rateApi)) out.push("Prices: Exchange rate API එක https:// වලින් පටන් ගන්න ඕන.");
+    if (!(c.freeSupportMonths >= 0)) out.push("Prices: Free support වල ඍණ අගයන් බෑ.");
     GROUPS.forEach(g => Object.keys(c[g.key] || {}).forEach(k => {
       const it = c[g.key][k], at = g.title + " › " + k;
       if (!String(it.label || "").trim()) out.push("Prices: " + at + " — නමක් දාන්න.");

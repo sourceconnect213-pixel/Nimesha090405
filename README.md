@@ -114,7 +114,7 @@ tools/hx3d/               source of assets/js/hx3d.js: `cd tools/hx3d && npm ci 
 - **Badges on packages**: each package has an optional `badge` (Firebase App: "ගොඩක් අය තෝරන්නේ", Complete App: "Business වලට හොඳයි"). Change or clear them in the admin panel → Prices → Mobile app packages. A package with a badge gets a ★ / pill in the package list and a clickable badge in its details (it opens the project form with that package chosen).
 - **Other prices** (websites, web systems, design & video): every price is in **USD**. Change the `usd:` numbers. The site converts to LKR automatically.
 - **Design & video prices**: the `creative` list (logo, branding kit, posts, photo editing, video editing, motion…). Each has `usd` per item, a `unit` name, and `days` / `extraDays` for the delivery time.
-- **Exchange rate**: loaded live from `open.er-api.com` and saved for 12 hours. If it fails, `fallbackRate` (369) is used.
+- **Set prices, no exchange rate**: packages are LKR as written. Design / video items and the estimate options are written in USD and shown as LKR = USD × `fallbackRate` (the set rate, admin panel → Prices → "Design / video rate"), rounded. No live rate is fetched, so a price never changes from day to day.
 - **Rounding**: LKR prices round to the nearest `roundTo` (500).
 - **Contact**: `whatsapp` (94706305377), `phoneDisplay`, `email`.
 - **Facebook / YouTube**: paste your page links into `facebook` and `youtube`. Empty = hidden.

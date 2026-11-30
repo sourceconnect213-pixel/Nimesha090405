@@ -2,7 +2,7 @@
    Products are not written twice: they come from the price list the site already has.
      • every package in config.js (apps, websites, backend, AI, maintenance)  → id "p-<key>"
      • every design / video item in config.js → creative                       → id "c-<key>"
-   Prices: packages are fixed LKR; design / video items are USD × today's rate (pricing.js).
+   Prices: packages are set LKR prices; design / video items are USD × the set rate from the settings (pricing.js).
    "From" packages (Custom …) cannot go in the cart: they open the quote form instead.
    The cart is kept in this browser (localStorage hx_cart_v1: [{ id, qty }]). The header badge listens to "hx:cart". */
 (function (root) {
@@ -83,7 +83,7 @@
   }
   let products = build();
   const byId = id => products.find(p => p.id === id) || null;
-  // today's dollar rate changes only the design / video prices
+  // the set rate (settings) gives the design / video prices
   const ready = P.getRate(C).then(r => { if (r && r.rate) { rate = r.rate; products = build(); } return api; });
 
   /* ---------- search: every word must appear in the name, the category or the description ---------- */
@@ -135,7 +135,7 @@
 
   /* ---------- small pieces of HTML shared by the shop pages ---------- */
   const money = n => P.formatLKR(n);
-  const priceHtml = p => (p.from ? '<small>ඉඳන්</small> ' : "") + "<b>" + money(p.price) + "</b>" + (p.monthly ? "<small> / මාසෙට</small>" : p.kind === "cr" && p.unit ? "<small> / " + esc(p.unit) + "</small>" : "");
+  const priceHtml = p => (p.from ? '<small>ඉඳන්</small> ' : "") + "<b>" + money(p.price) + "</b>" + (p.monthly ? "<small> / මාසයට</small>" : p.kind === "cr" && p.unit ? "<small> / " + esc(p.unit) + "</small>" : "");
   // the picture of a product: its category's picture (or, without one, the category colours with the service icon) and the name
   function tile(p, big) {
     const c = catOf(p.cat) || { tint: ["#2563EB", "#7C3AED"], icon: "", name: "" }, pic = img(p.cat, !big);
@@ -149,7 +149,7 @@
     return '<a class="sp-card" href="product.html?id=' + encodeURIComponent(p.id) + '">' + tile(p) +
       (p.badge ? '<span class="sp-badge">' + esc(p.badge) + "</span>" : "") +
       '<span class="sp-body"><span class="sp-name">' + esc(p.name) + '</span><span class="sp-price">' + priceHtml(p) + "</span>" +
-      '<span class="sp-meta">' + esc(p.time || "") + (p.monthly ? " · මාසික plan" : p.from ? " · Quote එකට" : "") + "</span></span></a>";
+      '<span class="sp-meta">' + (p.monthly ? "මාසික plan" + (p.from ? " · Quote එකට" : "") : esc(p.time || "") + (p.from ? " · Quote එකට" : "")) + "</span></span></a>";
   }
   function catTile(c) {
     return '<a class="sp-cat" href="shop.html?c=' + encodeURIComponent(c.slug) + '"><span class="sp-cat-ic" style="--t1:' + c.tint[0] + ";--t2:" + c.tint[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + c.icon + "</svg></span><span>" + esc(c.name) + "</span></a>";

@@ -43,7 +43,7 @@
     // one radio group for every package; a label is shown only on its category's track (data-track, see applyTrack)
     $("#opt-pkg").innerHTML = Object.entries(C.packages || {}).map(([k, p]) =>
       '<label class="opt pkg" data-track="' + trackOfCat(p.cat) + '"><input type="radio" name="pkg" value="' + k + '"><span class="opt-box"><span class="tick"></span><span class="t">' + esc(p.label) + '</span>' +
-      '<span class="p" data-p="pkg:' + k + '"></span><span class="s">' + esc([p.platform, p.screens, p.time].filter(Boolean).join(" · ") || ((p.includes || []).length + " features")) + ' · ඔබලා විස්තර බලන්න</span><ul class="pkg-inc">' +
+      '<span class="p" data-p="pkg:' + k + '"></span><span class="s">' + esc([p.platform, p.screens, p.time].filter(Boolean).join(" · ") || ((p.includes || []).length + " features")) + ' · විස්තර බලන්න</span><ul class="pkg-inc">' +
       [p.platform, p.screens].filter(Boolean).map(x => '<li class="meta">' + esc(x) + "</li>").join("") + (p.includes || []).map(x => "<li>" + esc(x) + "</li>").join("") +
       (p.excludes || []).map(x => '<li class="no">' + esc(x) + "</li>").join("") + "</ul></span>" + (p.badge ? '<span class="pkg-badge">' + esc(p.badge) + "</span>" : "") + "</label>").join("");   // the badge comes after .opt-box so "input:checked + .opt-box" still matches
     const adds = Object.entries(C.addons || {});
@@ -116,11 +116,11 @@
     const mb = $("#est-maint-box"); if (mb) mb.hidden = t !== "dev";
     const note = $(".estimate .est-note");
     if (note) note.textContent = t === "dev"
-      ? "මේක estimate එකක් විතරයි. Free call එකෙන් පස්සේ අවසාන මිල fixed quote එකක් විදියට එවනවා. Google, Apple, domain ගාස්තු වෙනම."
+      ? "මේක estimate එකක් විතරයි. Free call එකෙන් පස්සේ නියමිත මිලක් ලිඛිතව එවනවා, වැඩේ පටන් ගන්නේ ඔයා ඒකට එකඟ වුණාට පස්සේ. Google, Apple, domain ගාස්තු වෙනම."
       : isPkg(t)
         ? (C.packagesFixedLkr
           ? "මේ package එකේ මිල. Package එකේ නැති දෙයක් ඕන නම් Idea එකේ ලියන්න, ඒකට වෙනම මිලක් කියනවා. ඉක්මනට ඕන නම් call එකෙන් කතා කරගමු. " + (C.packageNote || "")
-          : "Package එකයි ඔයා තෝරපු දේවලුයි එකතු කරපු මිල. අද dollar rate එක අනුව පොඩ්ඩක් වෙනස් වෙන්න පුළුවන්. අවසාන මිල call එකෙන් පස්සේ කියනවා. Google, Apple ගාස්තු වෙනම.")
+          : "Package එකයි ඔයා තෝරපු දේවලුයි එකතු කරපු මිල. අවසාන මිල call එකෙන් පස්සේ ලිඛිතව කියනවා. Google, Apple ගාස්තු වෙනම.")
         : "මේක estimate එකක්. Revisions ඇතුළත්. අවසාන මිල chat එකෙන් කතා කරලා, ඊට පස්සේ වැඩ පටන් ගන්නවා.";
   }
 
@@ -166,18 +166,18 @@
     if (track() === "creative") {
       const e = P.estimateCreative(C, creativeItems(), val("urgency") || "normal", rate.rate);
       if (!e) return null;
-      return { kind: "creative", lo: e.totalLKR, hi: null, usdText: "≈ USD " + e.usd, time: "දවස් " + e.daysLow + " – " + e.daysHigh,
+      return { kind: "creative", lo: e.totalLKR, hi: null, usdText: "", time: "දවස් " + e.daysLow + " – " + e.daysHigh,
         advance: e.advanceLKR, lines: e.lines, raw: e };
     }
     if (isPkg(track())) {
       const e = P.estimatePackage(C, pkgSel(), rate.rate);
       if (!e) return null;
-      return { kind: "pkg", lo: e.totalLKR, hi: null, usdText: "≈ USD " + e.usd.toLocaleString("en-US") + (e.monthly ? " / මාසයට" : ""), time: e.time || ("සති " + e.weeksLow + " – " + e.weeksHigh),
+      return { kind: "pkg", lo: e.totalLKR, hi: null, usdText: "", time: e.time || ("සති " + e.weeksLow + " – " + e.weeksHigh),
         advance: e.advanceLKR, advancePercent: e.advancePercent, monthly: e.monthly, lines: e.lines, from: e.from, raw: e };
     }
     const e = P.estimate(C, selection(), rate.rate);
     if (!e) return null;
-    return { kind: "dev", lo: e.lowLKR, hi: e.highLKR, usdText: "≈ USD " + e.usd.toLocaleString("en-US") + " – " + e.usdHigh.toLocaleString("en-US"),
+    return { kind: "dev", lo: e.lowLKR, hi: e.highLKR, usdText: "",
       time: "සති " + e.weeksLow + " – " + e.weeksHigh, advance: e.advanceLKR, lines: e.lines, maintenance: e.maintenanceLKR, raw: e };
   }
 
@@ -231,7 +231,7 @@
       return;
     }
     const prev = last && last.kind === e.kind ? last : null;
-    const sub = e.kind === "pkg" ? (e.monthly ? (e.from ? "/ මාසයට ඉඳන් · quote එකෙන්" : "/ මාසයට · fixed service fee") : (e.from ? "ඉඳන් · final price එක quote එකෙන්" : "Fixed package price")) : "Estimate · revisions include";
+    const sub = e.kind === "pkg" ? (e.monthly ? (e.from ? "/ මාසයට ඉඳන් · quote එකෙන්" : "/ මාසයට · නියමිත මිල") : (e.from ? "ඉඳන් · අවසාන මිල quote එකෙන්" : "Package එකේ නියමිත මිල")) : "Estimate · revisions ඇතුළත්";
     // the advance box: a monthly plan is prepaid in full, a project pays the advance %
     const advLabel = $("#est-adv-label"); if (advLabel) advLabel.textContent = e.monthly ? "පළවෙනි මාසය (100% prepaid)" : "Advance (" + (e.advancePercent || C.advancePercent || 50) + "%)";
     const weeksLabel = $("#est-weeks-label"); if (weeksLabel) weeksLabel.textContent = e.monthly ? "Billing" : "කල් යන වෙලාව";
@@ -258,12 +258,8 @@
     updateStepper();
   }
 
-  function showRate() {
-    const box = $("#est-rate");
-    box.classList.toggle("offline", !rate.live);
-    const d = rate.date ? new Date(rate.date) : null;
-    $("#est-rate-text").textContent = "1 USD = LKR " + rate.rate.toFixed(2) + (rate.live && d ? " · update කළේ " + fmtDate(d) : " · ආසන්න rate එක");
-  }
+  // the old exchange-rate line under the estimate is not shown: prices are set prices
+  function showRate() { const box = $("#est-rate"); if (box) box.hidden = true; }
 
   /* ---------- stepper / completed sections ---------- */
   function stepDone(n) {
@@ -361,7 +357,6 @@
     const v = id => ($("#" + id).value || "").trim();
     const est = currentEstimate();
     const dl = v("f-deadline") ? fmtDate(new Date(v("f-deadline") + "T00:00:00")) : "-";
-    const rd = rate.live && rate.date ? fmtDate(new Date(rate.date)) : "approx.";
     const urg = C.urgency[val("urgency") || "normal"];
     const L = [];
     L.push("*HEXORA – New Project Request*");
@@ -408,12 +403,11 @@
     L.push("Budget: " + (v("f-budget") || "-"));
     L.push("");
     L.push("*Estimate*");
-    if (est.kind === "dev") L.push(P.formatLKR(est.lo) + " – " + P.formatLKR(est.hi) + " (" + est.usdText + ")");
-    else L.push(P.formatLKR(est.lo) + " (" + est.usdText + ")");
+    if (est.kind === "dev") L.push(P.formatLKR(est.lo) + " – " + P.formatLKR(est.hi));
+    else L.push(P.formatLKR(est.lo));
     L.push("Time: " + est.time);
     L.push(est.monthly ? "First month (100% prepaid): " + P.formatLKR(est.advance) : "Advance (" + (est.advancePercent || C.advancePercent) + "%): " + P.formatLKR(est.advance));
     if (est.kind === "dev") L.push("Maintenance: " + P.formatLKR(est.maintenance) + " / මාසයට (optional)");
-    L.push("Rate: 1 USD = LKR " + rate.rate.toFixed(2) + " (" + rd + ")");
     return L.join("\n");
   }
 

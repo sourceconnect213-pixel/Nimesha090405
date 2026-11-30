@@ -90,7 +90,7 @@
       '<section class="acc-card acc-gate acc-one">' +
         '<div class="acc-mark" aria-hidden="true"><span class="logo-part lp-mark"></span></div>' +
         (up ? '<h1 class="display">අලුත් <span class="grad-text">account</span> එකක්</h1>' +
-              '<p class="muted">' + esc(draft.phoneLabel || "") + ' number එකට account එකක් හම්බුනේ නෑ. නම දාලා account එක හදන්න. තත්පර 10යි.</p>'
+              '<p class="muted">' + esc(draft.phoneLabel || "") + ' number එකට account එකක් හම්බුණේ නෑ. නම දාලා account එක හදන්න. තත්පර 10යි.</p>'
             : '<h1 class="display">Hexora <span class="grad-text">account</span></h1>' +
               '<p class="muted">Phone number එකයි PIN එකයි ගහන්න. Account එක තියෙනවා නම් login වෙනවා, නැත්නම් අලුතෙන් හදනවා.</p>') +
         '<form id="acc-form" class="acc-form" novalidate>' +
@@ -107,7 +107,7 @@
         '<p class="acc-help">' + (up
           ? "Account එක තියෙනවා නම් PIN එක වැරදියි. <button type=\"button\" class=\"acc-link\" data-mode=\"login\">ආයෙත් ගහන්න</button> · <button type=\"button\" class=\"acc-link\" data-mode=\"forgot\">PIN එක අමතකද?</button><br>" +
             "⚠ PIN එක බැංකු / phone PIN එකක් නෙවෙයි. මේ site එකට විතරක් අලුතෙන් හදපු එකක් වෙන්න ඕන."
-          : lock + ' <button type="button" class="acc-link" data-mode="forgot">PIN එක අමතක උනාද?</button>') + "</p>" +
+          : lock + ' <button type="button" class="acc-link" data-mode="forgot">PIN එක අමතක වුණාද?</button>') + "</p>" +
         (!up && FB.googleReady() ? '<div class="acc-or"><span>නැත්නම්</span></div><div class="acc-google" id="acc-google"></div>' : "") +
       "</section>";
     if (!up && FB.googleReady()) FB.googleButton($("#acc-google"), googleLogin).catch(() => { const g = $("#acc-google"); if (g) g.innerHTML = '<p class="muted">Google login එක load වුණේ නෑ. Phone number එකෙන් login වෙන්න.</p>'; });
@@ -207,7 +207,7 @@
   const clearPR = () => { try { localStorage.removeItem(PR); } catch (e) { /* storage blocked */ } };
   function forgotScreen() {
     if (readPR()) return waitScreen();
-    root.innerHTML = '<section class="acc-card acc-gate"><span class="eyebrow">PIN එක අමතක උනාද?</span><h1 class="display">PIN <span class="grad-text">request</span></h1>' +
+    root.innerHTML = '<section class="acc-card acc-gate"><span class="eyebrow">PIN එක අමතක වුණාද?</span><h1 class="display">PIN <span class="grad-text">request</span></h1>' +
       '<p class="muted">ඔයාගේ නමයි phone number එකයි ගහන්න. අපි ඔයාව check කරලා PIN එක මේ page එකටම එවනවා.</p>' +
       '<form id="forgot-form" class="acc-form" novalidate><div class="field"><label for="f-fname">ඔයාගේ නම</label><input class="input" id="f-fname" type="text" autocomplete="name" maxlength="100"></div>' +
       '<div class="field"><label for="f-fphone">Phone number</label><input class="input" id="f-fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX"></div>' +
@@ -230,7 +230,7 @@
     root.innerHTML = '<section class="acc-card acc-gate"><span class="eyebrow">PIN request</span><h1 class="display">ඔයාගේ <span class="grad-text">PIN</span></h1>' +
       '<div id="pin-box"><p class="acc-msg ok">✓ Request එක ගියා.</p><p class="muted">අපි ඔයාව තහවුරු කරගෙන PIN එක ඔයාගේ phone number එකට WhatsApp එකෙන් එවනවා. </p></div>' +
       '<div class="acc-actions"><button class="btn" type="button" data-act="pin-new">අලුත් request එකක්</button></div>' +
-      '<p class="acc-help">ඉක්මනට ඕන නම් <a href="' + esc(wa("Hi Hexora! මගේ account එකේ PIN එක අමතක උනා.")) + '" target="_blank" rel="noopener">WhatsApp එකෙන් කියන්න</a>.<br><button type="button" class="acc-link" data-mode="login">← Login එකට</button></p></section>';
+      '<p class="acc-help">ඉක්මනට ඕන නම් <a href="' + esc(wa("Hi Hexora! මගේ account එකේ PIN එක අමතක වුණා.")) + '" target="_blank" rel="noopener">WhatsApp එකෙන් කියන්න</a>.<br><button type="button" class="acc-link" data-mode="login">← Login එකට</button></p></section>';
     clearInterval(poll);
   }
   const credErr = e => /INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test((e && (e.msg || e.message)) || "");
@@ -268,7 +268,7 @@
     } catch (e) {
       btn.disabled = false;
       if (/EMAIL_EXISTS/.test((e && (e.msg || e.message)) || "")) {
-        draft.msg = "මේ number එකට account එකක් තියෙනවා, ඒත් PIN එක වැරදියි. ආයෙත් ගහන්න, නැත්නම් “PIN එක අමතක උනාද?” ඔබන්න.";
+        draft.msg = "මේ number එකට account එකක් තියෙනවා, ඒත් PIN එක වැරදියි. ආයෙත් ගහන්න, නැත්නම් “PIN එක අමතක වුණාද?” ඔබන්න.";
         mode = "login"; return gate();
       }
       msg(FB.errText(e));

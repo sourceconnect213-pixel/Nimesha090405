@@ -406,16 +406,10 @@
     return isNaN(v) ? null : v;
   };
   const priceEls = $$("[data-price-type], [data-price-usd]").filter(el => usdOf(el) != null);
-  const pills = $$("[data-rate-pill]");
-  if (P && (priceEls.length || pills.length)) {
+  if (P && priceEls.length) {
     const lkrOf = (el, rate) => P.smartRound(usdOf(el) * rate, C);
     priceEls.forEach(el => { el.textContent = P.formatLKR(lkrOf(el, C.fallbackRate)); });
     P.getRate(C).then(res => {
-      pills.forEach(p => {
-        p.classList.toggle("offline", !res.live);
-        const txt = p.querySelector("[data-rate-text]");
-        if (txt) txt.textContent = "1 USD = LKR " + res.rate.toFixed(2) + (res.live ? " · අද rate එක" : " · approx.");
-      });
       if ("IntersectionObserver" in window && !reduce) {
         const io = new IntersectionObserver(es => es.forEach(e => {
           if (!e.isIntersecting) return;
@@ -423,11 +417,12 @@
         }), { threshold: .4 });
         priceEls.forEach(el => { el.textContent = P.formatLKR(lkrOf(el, res.rate)); io.observe(el); });
       } else priceEls.forEach(el => countUp(el, lkrOf(el, res.rate)));
-      $$("[data-usd-type]").forEach(el => { const t = C.types[el.getAttribute("data-usd-type")]; if (t) el.textContent = "≈ USD " + t.usd; });
     });
   }
+  // a set price is shown once: no exchange-rate line, no "≈ USD" line anywhere
+  $$("[data-rate-pill], [data-usd-type]").forEach(el => { el.hidden = true; el.textContent = ""; });
 
-  // prices drawn later (the Packages page switches category): today's rate once it is known
+  // prices drawn later (the Packages page switches category)
   if (P) document.addEventListener("hx:prices", () => {
     P.getRate(C).then(res => $$("[data-price-usd]").forEach(el => { const v = usdOf(el); if (v != null) el.textContent = P.formatLKR(P.smartRound(v * res.rate, C)); }));
   });

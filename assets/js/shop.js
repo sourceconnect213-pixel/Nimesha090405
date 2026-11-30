@@ -109,7 +109,7 @@
           X.cats.map(k => '<a href="' + esc(link({ c: k.slug })) + '"' + (c && c.slug === k.slug ? ' aria-current="true"' : "") + ">" + esc(k.name) + " <small>" + count(k.slug) + "</small></a>").join("") + "</nav>" +
         "<div>" +
           '<div class="shop-chips">' + '<a href="' + esc(link({ c: "" })) + '"' + (c ? "" : ' aria-current="true"') + ">ඔක්කොම</a>" + X.cats.map(k => '<a href="' + esc(link({ c: k.slug })) + '"' + (c && c.slug === k.slug ? ' aria-current="true"' : "") + ">" + esc(k.name) + "</a>").join("") + "</div>" +
-          '<div class="shop-bar"><div><h1>' + esc(title) + '</h1><p class="muted">' + found.length + " ක් හම්බුණා" + (c && c.short ? " · " + esc(c.short) : "") + "</p></div>" +
+          '<div class="shop-bar"><div><h1>' + esc(title) + '</h1><p class="muted">' + found.length + "ක් හම්බුණා" + (c && c.short ? " · " + esc(c.short) : "") + "</p></div>" +
             '<label class="shop-sort">පිළිවෙළ <select id="sh-sort"><option value="">ගැළපෙන විදියට</option><option value="low"' + (how === "low" ? " selected" : "") + '>අඩු මිල මුලින්</option><option value="high"' + (how === "high" ? " selected" : "") + ">වැඩි මිල මුලින්</option></select></label></div>" +
           (found.length ? '<div class="sp-grid">' + found.map(H.card).join("") + "</div>"
             : '<div class="shop-empty">' + (term ? "“" + esc(term) + "” කියලා දෙයක් හම්බුණේ නෑ." : "මේ category එකේ දැනට items නෑ.") + "<br>වෙන වචනයකින් හොයලා බලන්න, නැත්නම් ඔයාට ඕන දේ අපිට කියන්න.<br>" +
@@ -154,7 +154,7 @@
               (p.excludes.length ? '<div class="pd-box no"><h2>ඇතුළත් නැති දේවල්</h2><ul>' + p.excludes.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
             "</div>" +
             (p.infra ? '<div class="pd-box"><h2>වෙනම ගෙවන්න ඕන දේවල්</h2><p>' + esc(p.infra) + "</p></div>" : "") +
-            '<p class="pd-note">' + esc(C.packageNote && p.kind === "pkg" ? C.packageNote : "Design, video මිල අද dollar rate එකට රුපියල් වලට හරවලා තියෙන්නේ.") + ' <a href="service.html?s=' + encodeURIComponent(c.slug) + '">මේ service එක ගැන තව විස්තර →</a></p>' +
+            '<p class="pd-note">' + esc(C.packageNote && p.kind === "pkg" ? C.packageNote : "මේ පටන් ගන්න මිල. Items ගාණ, revisions අනුව අවසාන මිල වැඩේ පටන් ගන්න කලින්ම කියනවා.") + ' <a href="service.html?s=' + encodeURIComponent(c.slug) + '">මේ service එක ගැන තව විස්තර →</a></p>' +
           "</div>" +
         "</div>" +
         '<section class="shop-sec"><div class="shop-h"><h2>මේ category එකේ අනිත් ඒවා</h2><a href="shop.html?c=' + encodeURIComponent(c.slug) + '">ඔක්කොම →</a></div><div class="sp-row">' +
@@ -162,7 +162,7 @@
       "</div>";
     shown = p;
   }
-  // one listener for the product page (the page is drawn again when today's dollar rate arrives)
+  // one listener for the product page (the page may be drawn again once the prices are ready)
   let shown = null;
   root.addEventListener("click", e => {
     if (root.dataset.shop !== "product" || !shown) return;
@@ -190,9 +190,9 @@
         '<div class="cart-list">' + t.lines.map(l => {
           const p = l.p;
           return '<div class="cart-item" data-id="' + esc(p.id) + '">' + '<a href="product.html?id=' + encodeURIComponent(p.id) + '" tabindex="-1" aria-hidden="true">' + H.tile(p) + "</a>" +
-            '<div><h3><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a></h3><span class="sp-price">' + H.price(p) + '</span><span class="sp-meta">' + esc(p.time) + (p.monthly ? " · මාසික plan" : "") + "</span></div>" +
+            '<div><h3><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a></h3><span class="sp-price">' + H.price(p) + '</span><span class="sp-meta">' + (p.monthly ? "මාසික plan" : esc(p.time)) + "</span></div>" +
             '<div class="cart-ctl">' + (p.max > 1 ? '<span class="pd-qty"><button type="button" data-q="-1" aria-label="අඩු කරන්න">−</button><input type="number" min="1" max="' + p.max + '" value="' + l.qty + '" aria-label="ගාණ" data-n><button type="button" data-q="1" aria-label="වැඩි කරන්න">+</button></span>' : "") +
-              "<b>" + money(p.price * l.qty) + (p.monthly ? " / මාසෙට" : "") + '</b><button type="button" class="cart-rm" data-rm>අයින් කරන්න</button></div></div>';
+              "<b>" + money(p.price * l.qty) + (p.monthly ? " / මාසයට" : "") + '</b><button type="button" class="cart-rm" data-rm>අයින් කරන්න</button></div></div>';
         }).join("") + '<p class="pd-note">තව දේවල් එකතු කරන්න <a href="shop.html">shop එකට යන්න</a>.</p></div>' +
         '<aside class="cart-sum" id="checkout" aria-label="Order summary">' +
           "<h2>Order එකේ සාරාංශය</h2><dl>" +
@@ -243,7 +243,7 @@
     if (!$("#co-agree").checked) return msg("Terms වලට එකඟ වෙන්න (tick එක දාන්න).", "co-agree");
     const t = X.cart.totals(); if (!t.lines.length) return msg("Cart එක හිස්.");
     const ref = makeRef();
-    const lines = t.lines.map((l, i) => (i + 1) + ". " + l.p.name + (l.qty > 1 ? " × " + l.qty : "") + " · " + money(l.p.price * l.qty) + (l.p.monthly ? " / මාසෙට" : "") + " [" + l.p.id + "]");
+    const lines = t.lines.map((l, i) => (i + 1) + ". " + l.p.name + (l.qty > 1 ? " × " + l.qty : "") + " · " + money(l.p.price * l.qty) + (l.p.monthly ? " / මාසයට" : "") + " [" + l.p.id + "]");
     const message = ["Shop order " + ref, "", lines.join("\n"), "",
       (t.once ? "එක පාරක් ගෙවන වැඩ: " + money(t.once) + " (advance " + t.advancePercent + "%: " + money(t.advance) + ")\n" : "") + (t.monthly ? "මාසික plans: " + money(t.monthly) + " / මාසෙට\n" : "") +
       "Confirm වුණාම ගෙවන්න: " + money(t.dueNow), "Payment: " + (payWay === "card" ? "Card (PayHere)" : "Bank transfer"), note ? "\nNotes: " + note : ""].join("\n").slice(0, 6000);

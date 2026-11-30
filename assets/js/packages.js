@@ -40,14 +40,14 @@
       '<div class="pkc-price">' + (from ? "<small>From</small>" : "") + '<b data-count="' + lkr + '">' + P.formatLKR(lkr) + "</b>" + (from ? "<i>+</i>" : "") + (mo ? "<span>/ මාසයට</span>" : "") + "</div>" +
       (meta.length ? '<ul class="pkc-meta">' + meta.map(m => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") +
       '<ul class="pkc-inc">' + inc.slice(0, SHOW).map(x => "<li>" + check + "<span>" + esc(x) + "</span></li>").join("") + "</ul>" +
-      (rest.length || (p.excludes || []).length || p.infra ? '<details class="pkc-more"><summary>' + (rest.length ? "තව " + rest.length + " ක් සහ විස්තර" : "විස්තර") + "</summary>" +
+      (rest.length || (p.excludes || []).length || p.infra ? '<details class="pkc-more"><summary>' + (rest.length ? "තව " + rest.length + "ක් සහ විස්තර" : "විස්තර") + "</summary>" +
         (rest.length ? '<ul class="pkc-inc">' + rest.map(x => "<li>" + check + "<span>" + esc(x) + "</span></li>").join("") + "</ul>" : "") +
         ((p.excludes || []).length ? '<div class="pkc-ex"><b>Include නෑ</b><ul>' + p.excludes.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
         (p.infra ? '<div class="pkc-ex"><b>වෙනම ගෙවන fees</b><p>' + esc(p.infra) + "</p></div>" : "") + "</details>" : "") +
       '<a class="btn' + (hot ? " btn-primary" : "") + ' pkc-go" href="' + href + '">' + (from ? "Quote එකක් ගන්න" : mo ? "මේ plan එක ගන්න" : "මේක තෝරගන්න") + "</a></article>";
   }
 
-  // Design & Video: one card per item, USD at today's rate (main.js updates [data-price-usd] when the rate arrives)
+  // Design & Video: one card per item, at the set price (admin panel → Prices)
   function creativeCard(C, P, k, i) {
     const it = (C.creative || {})[k]; if (!it) return "";
     const lkr = P.smartRound(it.usd * (C.fallbackRate || 0), C), hot = k === "brand";
@@ -55,7 +55,7 @@
       (hot ? '<span class="pkc-badge">Business වලට හොඳයි</span>' : "") +
       '<h3 class="pkc-name">' + esc(it.label) + "</h3>" + '<p class="pkc-blurb">' + esc(it.note) + "</p>" +
       '<div class="pkc-price"><small>From</small><b data-price-usd="' + it.usd + '">' + P.formatLKR(lkr) + "</b><span>/ " + esc(it.unit) + "</span></div>" +
-      '<ul class="pkc-meta"><li>≈ USD ' + it.usd + "</li><li>දවස් " + it.days + " ඉඳන්</li></ul>" +
+      '<ul class="pkc-meta"><li>නියමිත මිල</li><li>දවස් ' + it.days + " ඉඳන්</li></ul>" +
       '<a class="btn' + (hot ? " btn-primary" : "") + ' pkc-go" href="start-project.html?track=creative&amp;item=' + encodeURIComponent(k) + '">Estimate ගන්න</a></article>';
   }
 
@@ -73,7 +73,7 @@
       row("Platform", p => esc(p.platform || "—")) +
       row("Screens / pages", p => esc(p.screens || "—")) +
       row("Revisions", p => esc(p.revisions || "—")) +
-      row("Features", p => (p.includes || []).length + " ක්") +
+      row("Features", p => (p.includes || []).length + "ක්") +
       "</tbody></table></div></div>";
   }
 
@@ -84,7 +84,7 @@
     const monthly = cat === "maint";
     const cards = keys.map((k, i) => (cat === "design" ? creativeCard(C, P, k, i) : card(C, P, k, i))).join("");
     const terms = cat === "design" ? [] : monthly ? (C.packageTermsMonthly || []) : (C.packageTerms || []);
-    const note = cat === "design" ? "Design, video මිල USD වලින් හදලා, අද dollar rate එකට රුපියල් වලට හරවලා පෙන්නන්නේ." :
+    const note = cat === "design" ? "මේ පටන් ගන්න මිල. Items ගාණ, revisions අනුව අවසාන මිල වැඩේ පටන් ගන්න කලින්ම කියනවා. Stock photos, fonts, music licence ඕන වුණොත් ඒවා වෙනම." :
       monthly ? "මේ මිල Hexora site එක බලාගන්න වැඩේට විතරයි. Hosting, server, cloud, backups, domain, plugins, payment ගාස්තු ඔයාගේ accounts වලින්. අපි වැඩ කරන්නේ සතියේ දවස් වල office වෙලාවට. 24 පැයම support එකක්, site එක කවදාවත් down නොවෙනවා කියන පොරොන්දුවක් නෑ." : (C.packageNote || "");
     const info = CATS[cat] || {}, feeList = (info.fees && C[info.fees]) || [];
     const fees = feeList.length || (C.packageQuote && !monthly && cat !== "design")

@@ -65,35 +65,50 @@
     });
   })();
 
-  /* ---------- the white pill under the current header link; it follows the pointer and comes back ---------- */
+  /* ---------- the white pill under the current header link; it follows the pointer and comes back ----------
+     The pointer's x position picks the link (so fast moves and the gaps between links never lose it), the
+     open Services menu keeps the pill only while the pointer is not on another link, and leaving the bar
+     sends it back to the page you are on. */
   (function () {
     const ul = document.querySelector(".hx-links"); if (!ul) return;
     const ind = document.createElement("span"); ind.className = "hx-ind"; ind.setAttribute("aria-hidden", "true"); ul.appendChild(ind);
     const items = () => Array.from(ul.querySelectorAll(":scope > li > a, :scope > li > .nav-svc-btn"));
-    const home = () => items().find(a => a.getAttribute("aria-current") === "page" || a.getAttribute("aria-expanded") === "true") || null;
-    let held = null;
+    const home = () => items().find(a => a.getAttribute("aria-current") === "page") || null;
+    let held = null, hovered = null, shown = null, raf = 0, lastX = 0, lastY = 0;
     function put(el, instant) {
       items().forEach(a => a.classList.toggle("pill-on", a === el));
       ul.dataset.pill = el ? "1" : "";
-      if (!el || !el.offsetWidth) { ind.classList.remove("on"); return; }
-      if (instant) ind.style.transition = "none";
+      if (!el || !el.offsetWidth) { ind.classList.remove("on"); shown = null; return; }
       const x = el.getBoundingClientRect().left - ul.getBoundingClientRect().left - ul.clientLeft;   // the links sit in their own <li>, so offsetLeft would be 0
+      if (instant || !shown) ind.style.transition = "none";
+      // a short stretch while it travels, so the move reads as one glide
+      if (shown && shown !== el && !instant) { ind.classList.remove("go"); void ind.offsetWidth; ind.classList.add("go"); }
       ind.style.width = el.offsetWidth + "px";
       ind.style.transform = "translateX(" + x + "px)";
       ind.classList.add("on");
-      if (instant) { void ind.offsetWidth; ind.style.transition = ""; }
+      if (instant || !shown) { void ind.offsetWidth; ind.style.transition = ""; }
+      shown = el;
     }
-    const rest = () => put(held || home());
-    items().forEach(a => {
-      a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") put(a); });
-      a.addEventListener("focus", () => put(a));
-    });
-    ul.addEventListener("pointerleave", rest);
-    ul.addEventListener("focusout", () => setTimeout(() => { if (!ul.contains(document.activeElement)) rest(); }, 0));
-    // the Services button keeps the pill while its menu is open
+    const rest = () => { const el = hovered || held || home(); if (el !== shown) put(el); };
+    // which link is under the pointer: the one whose box holds x, or the nearest one along the bar
+    function pick() {
+      raf = 0;
+      const list = items(); if (!list.length) return;
+      const bar = ul.getBoundingClientRect();
+      if (lastY > bar.bottom + 2) return;          // inside the open Services menu: keep what is shown
+      let best = null, dist = Infinity;
+      list.forEach(a => { const r = a.getBoundingClientRect(); if (!r.width) return; const d = lastX < r.left ? r.left - lastX : lastX > r.right ? lastX - r.right : 0; if (d < dist) { dist = d; best = a; } });
+      if (best && best !== hovered) { hovered = best; put(best); }
+    }
+    ul.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; lastX = e.clientX; lastY = e.clientY; if (!raf) raf = requestAnimationFrame(pick); });
+    ul.addEventListener("pointerleave", e => { if (e.pointerType && e.pointerType !== "mouse") return; if (raf) { cancelAnimationFrame(raf); raf = 0; } hovered = null; rest(); });
+    items().forEach(a => a.addEventListener("focus", () => { hovered = a; put(a); }));
+    ul.addEventListener("focusout", () => setTimeout(() => { if (!ul.contains(document.activeElement)) { hovered = null; rest(); } }, 0));
+    ind.addEventListener("animationend", () => ind.classList.remove("go"));
+    // the Services button keeps the pill while its menu is open (unless the pointer is on another link)
     const sb = ul.querySelector(".nav-svc-btn");
     if (sb && window.MutationObserver) new MutationObserver(() => { held = sb.getAttribute("aria-expanded") === "true" ? sb : null; rest(); }).observe(sb, { attributes: true, attributeFilter: ["aria-expanded"] });
-    const first = () => put(held || home(), true);
+    const first = () => { const el = hovered || held || home(); shown = null; put(el, true); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(first); else first();
     window.addEventListener("load", first);
     window.addEventListener("resize", first);

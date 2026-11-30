@@ -1,10 +1,10 @@
 /* ==========================================================================
    HEXORA — SITE SETTINGS  (edit this file only)
    --------------------------------------------------------------------------
-   • All prices are in US DOLLARS (USD), except the mobile app PACKAGES below:
-     those are FIXED LKR prices (approved price list) and do not move with the dollar.
-   • The site gets today's USD → LKR rate automatically and shows LKR.
-   • If the live rate can't be loaded, "fallbackRate" is used.
+   • The PACKAGES below are set LKR prices (approved price list): the site shows them as written.
+   • The design / video items (creative) and the estimate options are written in US DOLLARS (USD):
+     the site shows LKR = USD × "fallbackRate" (the set rate, admin panel → Prices), rounded.
+     There is no live exchange rate, so a price never moves from day to day.
    ========================================================================== */
 
 window.HEXORA = {
@@ -25,10 +25,8 @@ window.HEXORA = {
   /* ---------- Notice bar at the top of every page (admin panel → Notice) ---------- */
   notice: { show: false, text: "", linkText: "", link: "" },
 
-  /* ---------- Exchange rate ---------- */
-  rateApi: "https://open.er-api.com/v6/latest/USD",   // free, no API key
-  fallbackRate: 369,                     // LKR for 1 USD, used if the API fails
-  rateCacheHours: 12,
+  /* ---------- Set rate for the USD-written items (design / video, estimate options) ---------- */
+  fallbackRate: 331,                     // LKR for 1 USD (admin panel → Prices). Set prices: no live rate is fetched
   roundTo: 500,                          // LKR prices are rounded to this
 
   /* ---------- Terms ---------- */
