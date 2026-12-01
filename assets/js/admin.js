@@ -39,7 +39,7 @@
     if (navigator.connection && navigator.connection.saveData) return;
     if (navigator.deviceMemory && navigator.deviceMemory < 3) return;
     try { const gl = document.createElement("canvas").getContext("webgl"); if (!gl) return; const x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (e) { return; }
-    lib3d = lib3d || new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/js/hx3d.js?v=20261013c"; sc.onload = () => (window.HX3D ? res(window.HX3D) : rej()); sc.onerror = rej; document.head.appendChild(sc); });
+    lib3d = lib3d || new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "assets/js/hx3d.js?v=20261201a"; sc.onload = () => (window.HX3D ? res(window.HX3D) : rej()); sc.onerror = rej; document.head.appendChild(sc); });
     lib3d.then(H => { if (document.body.contains(el) && H.mount(el, { kind: "mark" })) el.classList.add("hx3d-live"); }).catch(() => {});
   }
   new MutationObserver(() => mount3d()).observe(document.getElementById("admin-root") || document.body, { childList: true });
@@ -258,6 +258,7 @@
     ["show", "image", "imageM", "link", "alt"].forEach(k => { if (c.banner[k] === undefined) c.banner[k] = k === "show" ? false : ""; });
     // a new approved package list in config.js (packagesVersion) replaces an older copy saved from the admin panel
     if (d.contactVersion && c.contactVersion !== d.contactVersion) ["whatsapp", "phoneDisplay", "contactVersion"].forEach(k => { c[k] = d[k]; });
+    if (d.termsVersion && c.termsVersion !== d.termsVersion) ["advancePercent", "termsVersion"].forEach(k => { c[k] = d[k]; });
     if (d.packagesVersion && c.packagesVersion !== d.packagesVersion) ["packages", "addons", "packagesVersion", "packagesFixedLkr", "packageNote", "packageTerms", "packageFees", "packageFeesWeb", "packageFeesBackend", "packageFeesAI", "packageFeesMaint", "packageTermsMonthly", "packageQuote", "freeSupportMonths", "advancePercent"].forEach(k => { c[k] = clone(d[k]); });
     // new wording for the option lists (textVersion): labels / notes from config.js, the prices saved here stay
     if (d.textVersion && c.textVersion !== d.textVersion) {

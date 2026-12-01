@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="assets/css/story.css?v=20261128c">
   <link rel="stylesheet" href="assets/css/iconfx.css?v=20261128c">
   <link rel="stylesheet" href="assets/css/launch.css?v=20261121b">
-  <link rel="stylesheet" href="assets/css/extras.css?v=20261130b">
+  <link rel="stylesheet" href="assets/css/extras.css?v=20261201a">
   <script src="assets/js/launch.js?v=20261121c"></script>
   <script>document.documentElement.classList.add("js");try{var c=JSON.parse(localStorage.getItem("hx_customer_v1"));if(c&&c.uid)document.documentElement.classList.add("auth-in");if(sessionStorage.getItem("hx_seen"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
 </head>
@@ -78,8 +78,9 @@
     <div class="lx-stage">
       <div class="lx-light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
       <div class="lx-floor" aria-hidden="true"></div>
-      <!-- the glass H (made with Higgsfield); hmark.js makes it lean, turn and pulse -->
-      <div class="lx-obj hm" data-hmark aria-hidden="true">
+      <!-- the logo's H: a solid 3D H (hx3d.js "logo", outline from a Higgsfield 3D model of the logo), with a picture of it until
+           the 3D is drawn / where 3D is not possible; hmark.js makes it lean, turn and pulse -->
+      <div class="lx-obj hm" data-hmark data-3d="logo" aria-hidden="true">
         <span class="hm-shadow"></span>
         <div class="hm-float"><div class="hm-tilt">
           <span class="hm-glow"></span>
@@ -101,7 +102,7 @@
 
       <ul class="lx-specs" aria-label="හැම package එකකම">
         <li class="sp1"><small>මිල</small><b>නියමිතයි</b><span>Package එකේ මිලටම — අතරමැද වැඩි වෙන්නේ නෑ</span></li>
-        <li class="sp2"><small>Advance</small><b data-advance>50%</b><span>ඉතුරු ටික වැඩේ බාර දෙද්දී</span></li>
+        <li class="sp2"><small>Advance</small><b data-advance>65%</b><span>ඉතුරු ටික වැඩේ බාර දෙද්දී</span></li>
         <li class="sp3"><small>Code &amp; files</small><b>100%</b><span>Final payment එකෙන් පස්සේ ඔයාට</span></li>
         <li class="sp4"><small>Bug-fix support</small><b data-support>1 month</b><span>Launch එකෙන් පස්සේ, free</span></li>
       </ul>
@@ -115,7 +116,7 @@
             <div class="q-price"><b>LKR 49,000</b><span>නියමිත මිල</span></div>
             <dl class="q-rows">
               <div><dt>කාලය</dt><dd class="q-time">සති 3 – 5</dd></div>
-              <div><dt>Advance (50%)</dt><dd class="q-adv">LKR 24,500</dd></div>
+              <div><dt>Advance (65%)</dt><dd class="q-adv">LKR 31,850</dd></div>
               <div><dt>Revisions</dt><dd class="q-rev">2</dd></div>
             </dl>
             <ul class="q-inc"><li>Screens 8 ට වෙනකන්</li><li>Firebase login</li><li>Firestore database</li></ul>
@@ -155,7 +156,7 @@
       <div class="hx-head2"><h2 class="display">ඇයි Hexora තෝරගන්න ඕන?</h2></div>
       <div class="terms why-grid">
         <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>නියමිත මිලකට වැඩ</strong><span>Package එකේ ලියලා තියෙන මිලටම වැඩේ කරනවා, අතරමැද වැඩි වෙන්නේ නෑ. Package එකේ නැති දෙයක් ඕන නම්, ඒකේ මිල වැඩේ පටන් ගන්න කලින්ම කියනවා.</span></div></div>
-        <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><strong><span data-advance>50%</span> advance, ඉතුරු ටික බාර දෙද්දී</strong><span>Project එකට advance එක, ඉතුරු ටික වැඩේ ඉවර කරලා බාර දෙද්දී. Monthly plans මාසෙට කලින්.</span></div></div>
+        <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><strong><span data-advance>65%</span> advance, ඉතුරු ටික බාර දෙද්දී</strong><span>Project එකට advance එක, ඉතුරු ටික වැඩේ ඉවර කරලා බාර දෙද්දී. Monthly plans මාසෙට කලින්.</span></div></div>
         <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><div><strong>Source code + files ඔයාට</strong><span>Final payment එකෙන් පස්සේ source code, design files, logins ඔක්කොම ඔයාට.</span></div></div>
         <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><strong><span data-support>1 month</span> bug-fix support</strong><span>Launch එකෙන් පස්සේ agreed scope එකේ bugs free. ඊට පස්සේ maintenance plan එකක් ගන්න පුළුවන්.</span></div></div>
         <div class="term"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><strong>Accounts ඔයාගේ නමින්</strong><span>Hosting, Firebase, domain, Play Store ඔක්කොම හදන්නේ ඔයාගේ accounts වල. Hexora ට access දෙන්නේ වැඩේට ඕන කාලෙට විතරයි.</span></div></div>
@@ -305,12 +306,12 @@
 </aside>
 
 <script defer src="assets/js/firebase-config.js?v=20261125a"></script>
-<script defer src="assets/js/config.js?v=20261130b"></script>
+<script defer src="assets/js/config.js?v=20261201a"></script>
 <script defer src="assets/js/services.js?v=20261130b"></script>
 <script defer src="assets/js/fb.js?v=20261128a"></script>
 <script defer src="assets/js/chat.js?v=20261124a"></script>
 <script defer src="assets/js/nav.js?v=20261130b"></script>
 <script defer src="assets/js/iconfx.js?v=20261128c"></script>
-<script defer src="assets/js/boot.js?v=20261130b" data-load="media.js pricing.js catalog.js shop.js packages.js svcui.js sectabs.js home.js faqvoice.js main.js fx.js story.js hmark.js livechat.js sitetext.js"></script>
+<script defer src="assets/js/boot.js?v=20261201a" data-load="media.js pricing.js catalog.js shop.js packages.js svcui.js sectabs.js home.js faqvoice.js main.js fx.js story.js hmark.js livechat.js sitetext.js"></script>
 </body>
 </html>

@@ -30,7 +30,8 @@
     ["Mobile app එකක්, website එකක්, business system එකක් හරි logo එකක් — ඕන දේ තෝරලා price එක දැන්ම බලන්න. Code එකයි files ඔක්කොමයි ඔයාගේ.", "අපි website විතරක් නෙමෙයි business system,Mobile app,logo ඔයාගෙ business එකේ ඔක්කොම අපි කරනව!!                                              Prices බලන්න පල්ලෙහාට යන්න", "අපි website විතරක් නෙමෙයි — business system, mobile app, logo, ඔයාගේ business එකට ඕන ඔක්කොම අපි කරනවා. පහළින් prices බලන්න."],
     ["දවස් 30ක් free fixes", "දවස් 30ක් Free Maintenace", "දවස් 30ක් Free Maintenance"],
     ["මිල කලින්ම", "පැකේජයේ සදහන් මිල පමණයි.", "පැකේජයේ සඳහන් මිල පමණයි."],
-    ["ප්‍රශ්න ටිකකට උත්තර දෙන්න. ඔයාගේ project එකට යන මුදල විනාඩි 2කින් බලාගන්න පුළුවන්. Quote එකට කිසිම ගාස්තුවක් නෑ.", "ඔබට අවශ්‍ය ආකාරයට ඔබගේ අදහස අපට දන්වන්න අප එය නිවැරදි ලෙස සුරක්ෂිතව අලංකාරවත් ලෙස සාදා දෙන්නම්..", "ඔබට අවශ්‍ය ආකාරයට ඔබගේ අදහස අපට දන්වන්න. අපි එය නිවැරදිව, ආරක්ෂිතව සහ ලස්සනට හදලා දෙන්නම්."]
+    ["ප්‍රශ්න ටිකකට උත්තර දෙන්න. ඔයාගේ project එකට යන මුදල විනාඩි 2කින් බලාගන්න පුළුවන්. Quote එකට කිසිම ගාස්තුවක් නෑ.", "ඔබට අවශ්‍ය ආකාරයට ඔබගේ අදහස අපට දන්වන්න අප එය නිවැරදි ලෙස සුරක්ෂිතව අලංකාරවත් ලෙස සාදා දෙන්නම්..", "ඔබට අවශ්‍ය ආකාරයට ඔබගේ අදහස අපට දන්වන්න. අපි එය නිවැරදිව, ආරක්ෂිතව සහ ලස්සනට හදලා දෙන්නම්."],
+    ["ඔයාගෙ පලවෙනි development එක 50% ගෙවලා ටික ටික ගෙවමුද?", "ඔයාගෙ පලවෙනි development එක 70% ගෙවලා ටික ටික ගෙවමුද?", "ඔයාගෙ පළවෙනි development එක 65% ගෙවලා ටික ටික ගෙවමුද?"]
   ];
   function fixTexts(tx) { TEXT_FIX.forEach(f => { if (tx[f[0]] === f[1]) tx[f[0]] = f[2]; }); return tx; }
   // Saved values win; keys that only exist in the built-in files (added later in code) are kept.
@@ -46,6 +47,8 @@
         }
         // a new phone number in config.js (contactVersion) replaces the older one saved from the admin panel
         if (built.contactVersion && conf.contactVersion !== built.contactVersion) ["whatsapp", "phoneDisplay", "contactVersion"].forEach(k => { conf[k] = built[k]; });
+        // a new advance % in config.js (termsVersion) replaces the older one saved from the admin panel
+        if (built.termsVersion && conf.termsVersion !== built.termsVersion) ["advancePercent", "termsVersion"].forEach(k => { conf[k] = built[k]; });
         // new wording for the option lists (labels / notes) in config.js (textVersion): prices saved from the admin panel stay
         if (built.textVersion && conf.textVersion !== built.textVersion) {
           ["types", "sizes", "features", "design", "extras", "creative", "urgency"].forEach(k => {

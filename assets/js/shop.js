@@ -3,7 +3,7 @@
    shop.html   [data-shop="list"]     search results / one category, sort
    product.html[data-shop="product"]  one product: price, time, what is in it, add to cart / buy now
    cart.html   [data-shop="cart"]     the cart, then checkout (login needed) → the order is saved as a request (track "shop")
-   An order is paid by bank transfer: 50% advance for a one-time job, the first month in full for a monthly plan.
+   An order is paid by bank transfer: the advance % (config.js) for a one-time job, the first month in full for a monthly plan.
    Card payment (PayHere) shows only when config.js → payhere.enabled is on (it needs a merchant account and a server). */
 (function () {
   "use strict";

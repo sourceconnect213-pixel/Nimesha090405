@@ -20,7 +20,7 @@ Built with plain **HTML + CSS + JavaScript**. No installs, no build step, no ser
 The site works like an online store: a search box and a cart in the header, categories, a product grid, product pages, a cart and checkout.
 - **Products are not typed twice.** `assets/js/catalog.js` builds them from the price list in `config.js`: every package (apps, websites, backend, AI, maintenance) and every design / video item (`creative`). Change a price in the admin panel and the shop follows. "From" packages (Custom …) open the quote form instead of the cart. UI/UX design (a % of a project) links to its page.
 - **Pictures**: each product shows its category's colours and the service icon (no stock photos).
-- **Cart**: kept in the visitor's browser. A one-time job pays the advance % (50%) when the order is confirmed; a monthly plan pays its first month.
+- **Cart**: kept in the visitor's browser. A one-time job pays the advance % (65%) when the order is confirmed; a monthly plan pays its first month.
 - **Checkout needs a login** (phone + PIN, or Google). The order is saved in Firestore as a request with `track: "pkg"` (allowed by the rules already published; its message starts with "Shop order"): it shows in the admin panel → Requests as "🛒 Shop order" (the message lists every item, the totals and the customer's notes), and in the customer's "මගේ projects".
 - **Paying**: bank transfer. Put the account in admin panel → Website → Contact → *Bank details*; the customer sees it right after ordering, with the order number as the reference. Until it is filled in, the page says the details come on WhatsApp.
 - **Card payments (PayHere)**: the option shows as "ළඟදීම" while `payhere.enabled` is `false` in `config.js`. Turning it on needs a PayHere merchant account and a small server function (Firebase Blaze + Cloud Functions) that signs each payment and confirms PayHere's notification; the merchant secret must never be in the site's code.
@@ -118,7 +118,7 @@ tools/hx3d/               source of assets/js/hx3d.js: `cd tools/hx3d && npm ci 
 - **Rounding**: LKR prices round to the nearest `roundTo` (500).
 - **Contact**: `whatsapp` (94706305377), `phoneDisplay`, `email`.
 - **Facebook / YouTube**: paste your page links into `facebook` and `youtube`. Empty = hidden.
-- **Terms**: `advancePercent` (50) and `freeSupportMonths` (1).
+- **Terms**: `advancePercent` (65) and `freeSupportMonths` (1). When `advancePercent` changes in config.js, raise `termsVersion` so it replaces the value saved from the admin panel.
 - Add a new feature: copy one line inside `features` and give it a new key.
 
 ## How to change the service pages (`assets/js/services.js`)

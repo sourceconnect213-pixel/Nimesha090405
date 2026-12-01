@@ -1,12 +1,13 @@
 /* HEXORA — 3D scenes (Three.js). Bundled into assets/js/hx3d.js:
      cd tools/hx3d && npm ci && npm run build   (three and esbuild versions are pinned in package.json)
    main.js loads the bundle only when a 3D spot is about to be seen and WebGL works; otherwise the picture fallback stays.
-   HX3D.mount(el, { kind: "mark" })                → the Hexora mark (home page hero)
+   HX3D.mount(el, { kind: "mark" })                → the Hexora mark (simple H)
+   HX3D.mount(el, { kind: "logo" })                → the logo's own H, solid (home page hero; outline from the Higgsfield 3D model)
    HX3D.mount(el, { kind: "tile", icon: "<path…>" }) → a glass hex tile carrying a service's line icon (service pages)
    Each scene draws only while it is on screen, pauses when the tab is hidden, and draws one still frame for "reduce motion". */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Shape, Path, ExtrudeGeometry, Mesh, MeshPhysicalMaterial, MeshBasicMaterial,
-  PlaneGeometry, ShapeGeometry, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, NoToneMapping, PMREMGenerator, DirectionalLight, AmbientLight, Color, BufferAttribute
+  PlaneGeometry, ShapeGeometry, CanvasTexture, TextureLoader, SRGBColorSpace, ACESFilmicToneMapping, NoToneMapping, PMREMGenerator, DirectionalLight, AmbientLight, Color, BufferAttribute
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
@@ -65,6 +66,34 @@ function mark() {
   g.add(mesh);
   return g;
 }
+// the logo's own H (home page hero). Its outline was traced from a 3D model of the logo made with Higgsfield (sam_3_3d),
+// extruded here into a solid with bevelled edges; the front and back carry the logo's own colours (assets/img/hero/h-logo-face.webp,
+// mapped flat across the outline), the walls follow the logo's dark blue / violet sides.
+const LOGO_PTS = [[0.3576, 1.0471], [0.3542, 0.4088], [-0.7074, -0.1681], [-0.7074, 0.3166], [-0.3559, 0.547], [-0.3524, 1.0454], [-1.1, 0.5385], [-1.0949, -0.5641], [-0.361, -1.042], [-0.3593, -0.4395], [0.349, -0.0111], [0.361, -1.0471], [1.0949, -0.5607], [1.1, 0.5538]];
+function logo(faceUrl) {
+  const g = new Group(), D = .36;
+  const sh = new Shape(); LOGO_PTS.forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y))); sh.closePath();
+  const geo = new ExtrudeGeometry(sh, bevel(D, .03)); geo.translate(0, 0, -D / 2);
+  geo.computeBoundingBox(); const bb = geo.boundingBox, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
+  const pos = geo.attributes.position, nor = geo.attributes.normal, col = new Float32Array(pos.count * 3);
+  const c = new Color(), top = new Color("#1748E0"), low = new Color("#1E0A80"), foot = new Color("#4B22C9");
+  for (let i = 0; i < pos.count; i++) {
+    const t = (bb.max.y - pos.getY(i)) / h;
+    if (nor.getY(i) < -.55) c.copy(foot); else c.copy(top).lerp(low, t);
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute("color", new BufferAttribute(col, 3));
+  const face = new MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .62, specularIntensity: .35, envMapIntensity: .04 });   // satin: the logo's own colours, a soft sheen only
+  new TextureLoader().load(faceUrl, tex => {
+    tex.colorSpace = SRGBColorSpace; tex.anisotropy = 8;
+    tex.repeat.set(1 / w, 1 / h); tex.offset.set(-bb.min.x / w, -bb.min.y / h);   // the caps' UVs are their x, y: map the picture over the outline
+    face.map = tex; face.needsUpdate = true;
+    g.userData.ready = true; if (g.userData.onReady) g.userData.onReady();   // shown only once it wears the logo
+  });
+  const side = new MeshPhysicalMaterial({ vertexColors: true, metalness: .2, roughness: .5, clearcoat: .3, envMapIntensity: .25 });
+  g.add(new Mesh(geo, [face, side]));   // group 0 = front/back faces, group 1 = the walls
+  return g;
+}
 // a dark glass hex tile with a gradient rim and a glowing line icon on its face
 function tile(icon) {
   const g = new Group();
@@ -101,9 +130,10 @@ export function mount(el, opts) {
   const rimL = new DirectionalLight(0x00c8ff, 2.2); rimL.position.set(-3.5, 1.5, -2); scene.add(rimL);
   const rimR = new DirectionalLight(0x7b2bfd, 1.6); rimR.position.set(3.5, -2, -2.5); scene.add(rimR);
 
-  const obj = opts.kind === "tile" ? tile(opts.icon) : mark();
+  const isLogo = opts.kind === "logo";
+  const obj = opts.kind === "tile" ? tile(opts.icon) : isLogo ? logo(opts.face || "assets/img/hero/h-logo-face.webp") : mark();
   scene.add(obj);
-  const cam = new PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, opts.kind === "tile" ? 6 : 6.3);
+  const cam = new PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, opts.kind === "tile" ? 6 : isLogo ? 5.6 : 6.3);
 
   function size() { const w = el.clientWidth || 1, h = el.clientHeight || 1; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   size();
@@ -113,6 +143,17 @@ export function mount(el, opts) {
     px += (tx - px) * .06; py += (ty - py) * .06;
     // --turn (0 → 1, set by the page's scroll story on the holder) turns the logo half way round; --lift raises it
     const turn = parseFloat(el.style.getPropertyValue("--turn")) || 0;
+    if (isLogo && !obj.userData.ready) return;   // the face picture is still loading: the page keeps showing its picture
+    if (isLogo) {   // the home page H: hmark.js writes the lean (--hm-rx, --hm-ry) and the drag turn (--hm-yaw), in degrees
+      const v = n => (parseFloat(el.style.getPropertyValue(n)) || 0) * Math.PI / 180;
+      obj.rotation.y = -.2 + v("--hm-ry") + v("--hm-yaw") + Math.sin(turn * Math.PI) * .55 + (reduce ? 0 : Math.sin(s * .45) * .1);
+      obj.rotation.x = -.08 + v("--hm-rx") + (reduce ? 0 : Math.sin(s * .5) * .03);
+      obj.position.y = 0;   // the holder floats (CSS)
+      obj.scale.setScalar(1 + (parseFloat(el.style.getPropertyValue("--hm-pop")) || 0) * .06);
+      renderer.render(scene, cam);
+      if (!shown) { shown = true; el.classList.add("hx3d-on"); }
+      return;
+    }
     obj.rotation.y = (reduce ? -.42 : -.5 + Math.sin(s * .45) * .3 * (1 - turn)) + px * .3 + (turn ? 0 : sy * .5) + turn * Math.PI * .9;   // sy: the logo turns a little as the page scrolls past it
     obj.rotation.x = -.24 + (reduce ? 0 : Math.sin(s * .5) * .05) + py * .18;
     obj.position.y = reduce ? 0 : Math.sin(s * .8) * .045;
@@ -125,11 +166,12 @@ export function mount(el, opts) {
   const start = () => { if (on || reduce) return; on = true; raf = requestAnimationFrame(loop); };
   const stop = () => { on = false; cancelAnimationFrame(raf); };
   if (reduce) requestAnimationFrame(draw);
+  if (isLogo) obj.userData.onReady = () => requestAnimationFrame(draw);
   const io = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting && !document.hidden ? start() : stop())), { rootMargin: "80px" });
   io.observe(el);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (el.getBoundingClientRect().bottom > 0 && el.getBoundingClientRect().top < innerHeight) start(); });
   if (!reduce) addEventListener("scroll", () => { const r = el.getBoundingClientRect(); sy = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)); }, { passive: true });
-  if (fine && !reduce) addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  if (fine && !reduce && !isLogo) addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(() => { size(); if (reduce) draw(performance.now()); }).observe(el);
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); stop(); el.classList.remove("hx3d-on"); cv.remove(); });
   return { stop };

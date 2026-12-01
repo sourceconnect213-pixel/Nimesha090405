@@ -30,7 +30,8 @@ window.HEXORA = {
   roundTo: 500,                          // LKR prices are rounded to this
 
   /* ---------- Terms ---------- */
-  advancePercent: 50,
+  advancePercent: 65,
+  termsVersion: 2,                       // raise when advancePercent changes here: replaces the value saved from the admin panel (2: 65% advance, 2026-11-30)
   freeSupportMonths: 1,
   rangeSpread: 1.25,                     // top of estimate range = lowest × this
 
@@ -38,7 +39,7 @@ window.HEXORA = {
      cat: "app" = Mobile App packages 01–06, cat: "web" = Website Development packages WEB-01–06,
      cat: "backend" = Backend & Admin Panel packages BACKEND-01–05, cat: "ai" = AI Features & Automation AI-01–06,
      cat: "maint" = Maintenance & Hosting MAINT-01–06 (monthly: true = a monthly service fee, 100% prepaid each month,
-     not the 50% advance of a one-time project).
+     not the advance of a one-time project).
      FIXED LKR prices: they are NOT scaled by the dollar rate ("packagesFixedLkr": true). The price is the
      DEVELOPMENT charge only: Firebase usage, domain, hosting, PayHere fees, Google / Apple accounts are the
      customer's (paid separately). Packages 01–05 are Android only (Flutter). "from": true = starting price,
@@ -48,10 +49,10 @@ window.HEXORA = {
   packagesFixedLkr: true,
   // home page banner under the top section (Website → Images in the admin panel). image: wide picture, imageM: phone picture (optional)
   banner: { show: false, image: "", imageM: "", link: "", alt: "" },
-  packagesVersion: 8,   // 7: wording only (no internal codes / dashes), prices unchanged. 6: the approved terms (30-day support = 1 month, 50% advance) come with the list too
+  packagesVersion: 9,   // 9: 65% advance in the terms. 7: wording only (no internal codes / dashes), prices unchanged. 6: the approved terms (30-day support = 1 month, 50% advance) come with the list too
   packageBaseRate: 369,                  // only used to show "≈ USD" next to LKR prices
   packageNote: "මේ මිල අපි හදන වැඩේට විතරයි. Hosting, domain, database, email, payment ගාස්තු, Google, Apple developer accounts, paid plugins ඕන වුණොත් ඒවා ඔයාගේ accounts වලින් වෙනම ගෙවන්න වෙනවා.",
-  packageTerms: ["50% advance", "දවස් 30ක් free bug fixes (අපි හදපු දේවලට)", "අන්තිම payment එකෙන් පස්සේ source code එක ඔයාට"],
+  packageTerms: ["65% advance", "දවස් 30ක් free bug fixes (අපි හදපු දේවලට)", "අන්තිම payment එකෙන් පස්සේ source code එක ඔයාට"],
   /* What the customer pays third parties (never Hexora's price). Shown under the package list and on the Mobile Apps page. */
   packageFees: [
     { t: "Google Play developer account", d: "Google එකට එක පාරක් USD 25ක්, ඔයාගේ නමින්. App එක store එකට දාලා දෙන එක අපේ වෙනම service එකක්." },
@@ -94,7 +95,7 @@ window.HEXORA = {
     { t: "මුල් check එක", d: "Hack වෙලා තියෙන, කැඩිලා තියෙන, නැත්නම් කාලෙකින් update කරලා නැති site එකක් නම් මුලින් check කරලා හදන්න වෙනම මිලක්. ඒක මාසික ගාස්තුවට ඇතුළත් නෑ." }
   ],
   packageTermsMonthly: ["මාසෙ පටන් ගද්දී ඒ මාසෙට ගෙවන්න", "සතියේ දවස් වල office වෙලාවට support", "නවත්තන්න දවස් 30කට කලින් කියන්න", "ඉතුරු වෙන වෙනස්කම් ඊළඟ මාසෙට යන්නේ නෑ"],
-  packageQuote: "මිල: package එකේ මිල, නැත්නම් අපි එකඟ වුණු quote එකේ මිල. වැඩ පටන් ගන්න 50% advance එකක්. Package එකේ ලියලා තියෙන දේවල් විතරයි මිලට ඇතුළත්. Hosting, domain, Firebase වගේ database ගාස්තු, email, SMS, payment ගාස්තු, Google, Apple developer accounts, store එකට දාන එක, paid plugins වගේ දේවල් quote එකේ ලියලා නැත්නම් ඒවා ඇතුළත් නෑ. දවස් 30 free support එක අපි හදලා දුන්න දේවල වැරදි හදන්න විතරයි, අලුත් features වලට නෙවෙයි. අන්තිම payment එකෙන් පස්සේ source code එක ඔයාට.",
+  packageQuote: "මිල: package එකේ මිල, නැත්නම් අපි එකඟ වුණු quote එකේ මිල. වැඩ පටන් ගන්න 65% advance එකක්. Package එකේ ලියලා තියෙන දේවල් විතරයි මිලට ඇතුළත්. Hosting, domain, Firebase වගේ database ගාස්තු, email, SMS, payment ගාස්තු, Google, Apple developer accounts, store එකට දාන එක, paid plugins වගේ දේවල් quote එකේ ලියලා නැත්නම් ඒවා ඇතුළත් නෑ. දවස් 30 free support එක අපි හදලා දුන්න දේවල වැරදි හදන්න විතරයි, අලුත් features වලට නෙවෙයි. අන්තිම payment එකෙන් පස්සේ source code එක ඔයාට.",
   packages: {
     basic: { cat: "app", label: "Basic Android App", lkr: 14000, weeks: 1, time: "දවස් 5 – 7", platform: "Android", screens: "Screens 3ක් (සරල)", revisions: 1,
       blurb: "සරල Android app එකක්, screens 3ක් එක්ක. ඔයාගේ business එකේ විස්තර, photos, contact form එකක්. Internet නැතුවත් වැඩ කරනවා. Server එකක් නැති නිසා මාසෙකට ගෙවන්න දෙයක් නෑ.",

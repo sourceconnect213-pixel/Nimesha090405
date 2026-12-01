@@ -92,3 +92,8 @@
 /* the scroll story's promise cards and estimate card are only pictures of information (no links): while they are faded
    out over the headline they must not catch the clicks meant for the buttons under them */
 .lx-story.is-pinned .lx-specs, .lx-story.is-pinned .lx-specs li, .lx-story.is-pinned .lx-quote, .lx-story.is-pinned .lx-quote * { pointer-events: none; }
+
+/* the 3D H is drawn over the picture: the picture and its glare step aside (hx3d.js adds .hx3d-on with its first frame) */
+.lx-obj.hm > .hx3d-canvas { z-index: 2; pointer-events: none; animation: hm-float 6.5s ease-in-out infinite; }
+.lx-obj.hm.hx3d-on .hm-img, .lx-obj.hm.hx3d-on .hm-glare { opacity: 0; transition: opacity .5s ease; }
+@media (prefers-reduced-motion: reduce) { .lx-obj.hm > .hx3d-canvas { animation: none; } }
