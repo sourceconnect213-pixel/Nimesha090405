@@ -67,13 +67,18 @@
       if (el) { el.classList.add("lit"); setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 250); }
     }
   }
+  // #pkg-<key>: that package, lit · #play-<key>: the same, and its video starts (the link the video player shares)
   const fromHash = () => {
     const h = decodeURIComponent((location.hash || "").slice(1));
-    const m = h.match(/^pkg-([\w-]+)$/);
-    if (m && C.packages[m[1]]) return [C.packages[m[1]].cat || "app", m[1]];
-    if (m && C.creative && C.creative[m[1]]) return ["design", ""];
-    return [cats.indexOf(h) >= 0 ? h : cats[0], ""];
+    const m = h.match(/^(pkg|play)-([\w-]+)$/);
+    if (m && C.packages[m[2]]) return [C.packages[m[2]].cat || "app", m[2], m[1] === "play"];
+    if (m && C.creative && C.creative[m[2]]) return ["design", m[2], m[1] === "play"];
+    return [cats.indexOf(h) >= 0 ? h : cats[0], "", false];
   };
+  function play(k) {
+    const b = document.querySelector("#pkg-" + k + " [data-pkv]");
+    if (b && K.video) setTimeout(() => K.video.open(b, { auto: true }), 450);
+  }
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { show(t.dataset.cat); try { history.replaceState(null, "", "#" + t.dataset.cat); } catch (e) { /* file:// */ } });
     t.addEventListener("keydown", e => {
@@ -81,9 +86,10 @@
       if (go < 0) return; e.preventDefault(); tabs[go].click(); tabs[go].focus();
     });
   });
-  window.addEventListener("hashchange", () => { const [c, k] = fromHash(); show(c, k); });
+  window.addEventListener("hashchange", () => { const [c, k, p] = fromHash(); show(c, k); if (p) play(k); });
   window.addEventListener("resize", moveInd);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
-  const [c0, k0] = fromHash();
+  const [c0, k0, p0] = fromHash();
   show(c0, k0);
+  if (p0) play(k0);
 })();

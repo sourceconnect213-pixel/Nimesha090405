@@ -120,6 +120,7 @@
       "<h3>" + esc(title) + '</h3><span class="price-from">' + esc(from) + "</span>" +
       "<div>" + price + (sub ? '<div class="price-usd">' + sub + "</div>" : "") + "</div>" +
       "<ul>" + points.filter(Boolean).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
+      ((r.kind === "creative" || r.kind === "package") && window.HXPkg && window.HXPkg.vidRow ? window.HXPkg.vidRow(r.key) : "") +   // its video, when it has one
       '<a class="btn' + (hot ? " btn-primary" : "") + '" href="' + esc(href) + '">Estimate ගන්න</a></article>';
   }
 
@@ -230,6 +231,7 @@
   root.innerHTML = cur ? detailHtml(cur) : hubHtml(!!slug);
   if (window.HXMedia) window.HXMedia.apply(root);
   if (window.HXPkg && window.HXPkg.wire) window.HXPkg.wire(root);
+  if (window.HXPkg && window.HXPkg.video && root.querySelector("[data-pkv]")) window.HXPkg.video.preload();
   if (cur && window.HXSecTabs) window.HXSecTabs.init(root);
 
   document.title = (cur ? cur.name : "Services") + " | Hexora";

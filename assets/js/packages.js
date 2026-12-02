@@ -26,6 +26,78 @@
   const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || "") + "</svg>";
   const weeks = p => { if (p.time) return p.time; if (!p.weeks) return ""; const lo = Math.max(1, Math.round(p.weeks)); return "සති " + lo + " – " + Math.max(lo + 1, Math.round(p.weeks * 1.3)); };
   const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+
+  /* ---------- the package videos ----------
+     assets/video/pk/<key>.mp4 (+ <key>.webp, its picture): [seconds, the LKR price the video says].
+     A card offers its video only while the package still has that price, so a video never shows an old price.
+     After a price change: make the video again (or remove its line here). pkvideo.js plays them. */
+  const VID = {
+    // Mobile apps
+    "basic": [28, 14000], "standard": [25, 25000], "firebase": [31, 49000], "business": [31, 99000], "premium": [32, 249000], "custom": [32, 299000],
+    // Websites
+    "web-basic": [28, 10000], "web-standard": [30, 29000], "web-professional": [30, 79000], "web-ecommerce": [33, 169000], "web-advanced": [32, 279000], "web-custom": [33, 399000],
+    // Backend
+    "backend-basic": [29, 29000], "backend-admin": [31, 49000], "backend-advanced": [34, 129000], "backend-professional": [33, 219000], "backend-custom": [34, 349000],
+    // AI
+    "ai-chatbot": [30, 40000], "ai-knowledge": [28, 100000], "ai-automation": [29, 160000], "ai-assistant": [31, 300000], "ai-agent": [34, 550000], "ai-custom": [31, 800000],
+    // Maintenance (monthly)
+    "maint-basic": [29, 5500], "maint-wordpress": [32, 12500], "maint-ecommerce": [28, 25000], "maint-webapp": [33, 45000], "maint-vps": [31, 65000], "maint-custom": [33, 150000],
+    // Design & video
+    "logo": [30, 8300], "brand": [30, 19900], "social": [29, 1300], "poster": [28, 3300], "thumb": [25, 1300], "photo": [28, 700], "reel": [31, 3300], "youtube": [28, 8300], "motion": [26, 6600], "promo": [32, 11600]
+  };
+  const VER = "20261202a";
+  function info(k) {
+    const C = root.HEXORA || {}, P = root.HXPrice; if (!P) return null;
+    const p = (C.packages || {})[k];
+    if (p) {
+      const lkr = P.packageLKR(C, p.lkr, C.fallbackRate), cat = p.cat || "app";
+      return { key: k, cat: cat, catT: (CATS[cat] || {}).t || "", label: p.label, lkr: lkr, price: P.formatLKR(lkr), from: !!p.from,
+        per: p.monthly ? " / මාසයට" : "", time: p.monthly ? "" : weeks(p), includes: (p.includes || []).slice(0, 3),
+        href: "start-project.html?package=" + encodeURIComponent(k), cta: p.from ? "Quote එකක් ගන්න" : p.monthly ? "මේ plan එක ගන්න" : "මේක තෝරගන්න" };
+    }
+    const it = (C.creative || {})[k];
+    if (it) {
+      const lkr = P.smartRound(it.usd * (C.fallbackRate || 0), C);
+      return { key: k, cat: "design", catT: CATS.design.t, label: it.label, lkr: lkr, price: P.formatLKR(lkr), from: true,
+        per: it.unit ? " / " + it.unit : "", time: "දවස් " + it.days + " ඉඳන්", includes: it.note ? [it.note] : [],
+        href: "start-project.html?track=creative&item=" + encodeURIComponent(k), cta: "Estimate ගන්න" };
+    }
+    return null;
+  }
+  const vget = k => { const v = VID[k], d = v && info(k); return d && d.lkr === v[1] ? v : null; };
+  function vidRow(k) {
+    const v = vget(k); if (!v) return "";
+    const d = info(k);
+    return '<button type="button" class="pkc-vid" data-pkv="' + esc(k) + '" aria-haspopup="dialog" aria-label="' + esc(d.label) + " video එක බලන්න, තත්පර " + v[0] + '">' +
+      '<span class="pkc-vid-th"><img src="assets/video/pk/' + esc(k) + '.webp" alt="" loading="lazy" decoding="async" width="36" height="64"><i>' + PLAY + "</i></span>" +
+      '<span class="pkc-vid-t"><b>Video එකෙන් බලන්න</b><small>තත්පර ' + v[0] + "<span> · සිංහලෙන්</span></small></span>" +
+      '<span class="pkc-vid-go" aria-hidden="true">' + PLAY + "</span></button>";
+  }
+  // the player loads the first time it is needed (or a moment after a card with a video is drawn), then opens
+  // on the tapped package with the other videos of the same row to step through
+  let vload = null;
+  function loadPlayer() {
+    if (root.HXPkgVideo) return Promise.resolve();
+    if (!vload) vload = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "assets/js/pkvideo.js?v=" + VER; s.async = true;
+      s.onload = res; s.onerror = () => { vload = null; rej(new Error("pkvideo")); };
+      document.body.appendChild(s);
+    });
+    return vload;
+  }
+  function openVideo(btn, opts) {
+    const box = btn.closest(".pk-grid, .svc-prices, [data-pk-studio], section") || document.body;
+    const list = Array.from(box.querySelectorAll("[data-pkv]")).map(b => b.getAttribute("data-pkv"));
+    const k = btn.getAttribute("data-pkv"), i = Math.max(0, list.indexOf(k));
+    if (root.HXPkgVideo) { root.HXPkgVideo.open(list, i, opts); return; }
+    btn.classList.add("wait");
+    loadPlayer().then(() => { btn.classList.remove("wait"); root.HXPkgVideo.open(list, i, opts); }, () => btn.classList.remove("wait"));
+  }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-pkv]"); if (b) { e.preventDefault(); openVideo(b); } });
+  document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("[data-pkv]")) loadPlayer().catch(() => {}); }, { passive: true });
+  const soon = () => { const f = () => loadPlayer().catch(() => {}); if (root.requestIdleCallback) root.requestIdleCallback(f, { timeout: 4000 }); else setTimeout(f, 2500); };
 
   // one package card
   function card(C, P, k, i) {
@@ -39,6 +111,7 @@
       (p.blurb ? '<p class="pkc-blurb">' + esc(p.blurb) + "</p>" : "") +
       '<div class="pkc-price">' + (from ? "<small>From</small>" : "") + '<b data-count="' + lkr + '">' + P.formatLKR(lkr) + "</b>" + (from ? "<i>+</i>" : "") + (mo ? "<span>/ මාසයට</span>" : "") + "</div>" +
       (meta.length ? '<ul class="pkc-meta">' + meta.map(m => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") +
+      vidRow(k) +
       '<ul class="pkc-inc">' + inc.slice(0, SHOW).map(x => "<li>" + check + "<span>" + esc(x) + "</span></li>").join("") + "</ul>" +
       (rest.length || (p.excludes || []).length || p.infra ? '<details class="pkc-more"><summary>' + (rest.length ? "තව " + rest.length + "ක් සහ විස්තර" : "විස්තර") + "</summary>" +
         (rest.length ? '<ul class="pkc-inc">' + rest.map(x => "<li>" + check + "<span>" + esc(x) + "</span></li>").join("") + "</ul>" : "") +
@@ -51,11 +124,12 @@
   function creativeCard(C, P, k, i) {
     const it = (C.creative || {})[k]; if (!it) return "";
     const lkr = P.smartRound(it.usd * (C.fallbackRate || 0), C), hot = k === "brand";
-    return '<article class="pkc' + (hot ? " hot" : "") + '" data-pk="' + esc(k) + '" style="--i:' + (i || 0) + '">' +
+    return '<article class="pkc' + (hot ? " hot" : "") + '" id="pkg-' + esc(k) + '" data-pk="' + esc(k) + '" style="--i:' + (i || 0) + '">' +
       (hot ? '<span class="pkc-badge">Business වලට හොඳයි</span>' : "") +
       '<h3 class="pkc-name">' + esc(it.label) + "</h3>" + '<p class="pkc-blurb">' + esc(it.note) + "</p>" +
       '<div class="pkc-price"><small>From</small><b data-price-usd="' + it.usd + '">' + P.formatLKR(lkr) + "</b><span>/ " + esc(it.unit) + "</span></div>" +
       '<ul class="pkc-meta"><li>නියමිත මිල</li><li>දවස් ' + it.days + " ඉඳන්</li></ul>" +
+      vidRow(k) +
       '<a class="btn' + (hot ? " btn-primary" : "") + ' pkc-go" href="start-project.html?track=creative&amp;item=' + encodeURIComponent(k) + '">Estimate ගන්න</a></article>';
   }
 
@@ -109,6 +183,7 @@
   function wire(el) {
     (el || document).querySelectorAll("[data-pk-studio]").forEach(st => {
       if (st.dataset.wired) return; st.dataset.wired = "1";
+      if (st.querySelector("[data-pkv]")) soon();
       const btn = st.querySelector("[data-pk-view]"), table = st.querySelector(".pk-compare"), grid = st.querySelector(".pk-grid");
       if (btn && table) btn.addEventListener("click", () => {
         const on = btn.getAttribute("aria-pressed") !== "true";
@@ -155,5 +230,6 @@
       nums.forEach(n => io.observe(n));
     });
   }
-  root.HXPkg = { html: html, card: card, wire: wire, cats: CATS, icon: icon, keysOf: keysOf };
+  root.HXPkg = { html: html, card: card, wire: wire, cats: CATS, icon: icon, keysOf: keysOf, info: info, vidRow: vidRow,
+    video: { get: vget, ver: VER, open: openVideo, preload: soon } };
 })(window);

@@ -120,6 +120,7 @@ tools/hx3d/               source of assets/js/hx3d.js: `cd tools/hx3d && npm ci 
 - **Facebook / YouTube**: paste your page links into `facebook` and `youtube`. Empty = hidden.
 - **Terms**: `advancePercent` (65) and `freeSupportMonths` (1). When `advancePercent` changes in config.js, raise `termsVersion` so it replaces the value saved from the admin panel.
 - Add a new feature: copy one line inside `features` and give it a new key.
+- **Package videos** (`assets/video/pk/<key>.mp4` + `<key>.webp` picture + `lines.json` = what each one says): one 9:16 Sinhala video per package and design item (39). Every card with a video gets a "Video එකෙන් බලන්න" row (Packages page, service pages); it opens `assets/js/pkvideo.js` (loaded only when needed): the video beside that package's price and buttons, ← → / swipe / the list for the other videos of the same row, the transcript, and a share link `packages.html#play-<key>` (opens and plays). The list in `packages.js → VID` holds each video's length and **the price it says**: a card shows its video only while its price is still that price, so after a price change (or a new rate for design items) that video hides itself until it is made again with the new price.
 
 ## How to change the service pages (`assets/js/services.js`)
 - Each service has a `slug` (its link: `service.html?s=<slug>`), a category `cat` (`dev` or `creative`), text (`short` = the one-line text in the service lists, `summary`, `intro`, `includes`) and its own `faq`. `commonFaq` is added to every service.
