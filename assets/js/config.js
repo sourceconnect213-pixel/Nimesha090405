@@ -11,6 +11,7 @@ window.HEXORA = {
   /* ---------- Contact ---------- */
   whatsapp: "94706305377",               // international format, digits only
   phoneDisplay: "070 630 5377",
+  callNumber: "",                       // number for the Call buttons (digits, with country code); empty: the WhatsApp number
   contactVersion: 2,                     // raise when the number above changes: replaces an older number saved from the admin panel
   email: "teamhexoramain@gmail.com",
   facebook: "",                          // add your Facebook page link (https://...)
