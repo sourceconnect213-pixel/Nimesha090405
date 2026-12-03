@@ -375,13 +375,21 @@
     "</article>";
   }
   // the link the admin set for this project: a site, a test app, a folder of designs or a video (https only, new tab)
+  // the admin's preview: a site link, an admin-panel link and a picture of the site (Orders → Requests in the admin panel)
   function previewHtml(r, K, st) {
-    const url = FB.safeUrl(r.preview);
-    if (url) {
-      let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
-      return '<div class="acc-preview"><div class="acc-pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host) + "</span></div>" +
+    const url = FB.safeUrl(r.preview), adm = FB.safeUrl(r.previewAdmin);
+    const img = /^media:[a-z0-9]{10,64}$/.test(r.previewImg || "") ? r.previewImg : "";
+    if (url || adm || img) {
+      let host = ""; try { host = new URL(url || adm).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
+      const first = url || adm, open = ' target="_blank" rel="noopener noreferrer"';
+      const shot = img ? (first ? '<a class="acc-pv-shot" data-media-box href="' + esc(first) + '"' + open + ' aria-label="' + esc(K.btn) + '">' : '<span class="acc-pv-shot" data-media-box>') +
+        '<img data-media="' + esc(img) + '" alt="' + esc((r.title || K.label) + " preview") + '" loading="lazy" decoding="async">' + (first ? "</a>" : "</span>") : "";
+      return '<div class="acc-preview' + (img ? " has-shot" : "") + '"><div class="acc-pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host || "preview") + "</span></div>" + shot +
         '<div class="acc-pv-body"><p><b>Preview එක ready</b>ඔයාගේ ' + esc(K.label) + " එක මෙතනින් බලන්න. වෙනස් කරන්න ඕන දේවල් chat එකෙන් කියන්න.</p>" +
-        '<a class="btn btn-primary acc-pv-go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(K.btn) + ' <span aria-hidden="true">↗</span></a></div></div>';
+        '<div class="acc-pv-btns">' +
+          (url ? '<a class="btn btn-primary acc-pv-go" href="' + esc(url) + '"' + open + ">" + esc(K.btn) + ' <span aria-hidden="true">↗</span></a>' : "") +
+          (adm ? '<a class="btn acc-pv-go acc-pv-adm" href="' + esc(adm) + '"' + open + '>Admin panel එක බලන්න <span aria-hidden="true">↗</span></a>' : "") +
+        "</div></div></div>";
     }
     return st.key === "new" ? "" : '<p class="acc-pv-wait"><i aria-hidden="true"></i>' + esc(K.wait) + "</p>";
   }
@@ -427,6 +435,7 @@
         '<button type="button" role="tab" data-act="tab" data-tab="projects" aria-selected="' + (tab === "projects") + '">මගේ projects <i class="acc-dot" data-tab-dot hidden>අලුත්</i></button>' +
         '<button type="button" role="tab" data-act="tab" data-tab="settings" aria-selected="' + (tab === "settings") + '">Settings</button></nav>' +
       (tab === "settings" ? settingsHtml(me, name) : projectsHtml(me));
+    if (window.HXMedia) window.HXMedia.apply(root);   // the preview pictures
     updateDots();
   }
 

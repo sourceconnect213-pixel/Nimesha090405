@@ -14,6 +14,11 @@
   var DEFAULT = { enabled: true, at: "2026-11-22T12:00:00+05:30", intro: true };
   var CACHE = "hx_launch_v1", PREVIEW = "hx_preview", SEEN = "hx_intro_seen";
   var WA = "https://wa.me/94706305377", TEL = "tel:+94706305377";
+  try {   // the number saved from the admin panel (Website → Contact), from the copy boot.js keeps in this browser
+    var kept = JSON.parse(localStorage.getItem("hx_content_v1") || "null"), kc = kept && kept.config ? JSON.parse(kept.config) : null;
+    var kw = kc && String(kc.whatsapp || "").replace(/\D/g, ""), kt = kc && String(kc.callNumber || "").replace(/\D/g, "");
+    if (kw && kw.length >= 10) { WA = "https://wa.me/" + kw; TEL = "tel:+" + (kt && kt.length >= 10 ? kt : kw); }
+  } catch (e) { /* no copy yet: the built-in number */ }
   var root = document.documentElement;
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
