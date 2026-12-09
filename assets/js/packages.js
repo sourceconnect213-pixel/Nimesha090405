@@ -65,7 +65,9 @@
     }
     return null;
   }
-  const vget = k => { const v = VID[k], d = v && info(k); return d && d.lkr === v[1] ? v : null; };
+  // the videos also say the WhatsApp number (070 630 5377): after a number change they hide too, until made again
+  const VPHONE = "94706305377";
+  const vget = k => { const v = VID[k], d = v && info(k), ph = String((root.HEXORA || {}).whatsapp || VPHONE).replace(/\D/g, ""); return d && d.lkr === v[1] && ph === VPHONE ? v : null; };
   function vidRow(k) {
     const v = vget(k); if (!v) return "";
     const d = info(k);

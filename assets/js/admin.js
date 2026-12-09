@@ -724,8 +724,15 @@
         '<div class="ad-field"><label for="rq-kind-' + id + '">Category</label><select class="input"' + fid("kind") + ' data-rf="kind">' +
           '<option value="">Auto (' + esc((K[FB.kindOf(Object.assign({}, r, { kind: "" }))] || K.other).label) + ")</option>" +
           Object.keys(K).map(k => '<option value="' + k + '"' + (r.kind === k ? " selected" : "") + ">" + esc(K[k].label) + "</option>").join("") + "</select></div>" +
-        '<div class="ad-field wide"><label for="rq-preview-' + id + '">Preview link <span class="ad-hint">(customer ට \"' + esc((K[FB.kindOf(r)] || K.other).btn) + '\" button එකක් පේනවා)</span></label>' +
+        '<div class="ad-field wide"><label for="rq-preview-' + id + '">Site link (preview) <span class="ad-hint">(customer ට \"' + esc((K[FB.kindOf(r)] || K.other).btn) + '\" button එකක් පේනවා)</span></label>' +
           '<input class="input" type="url" inputmode="url"' + fid("preview") + ' data-rf="preview" maxlength="500" placeholder="https://… (site එක, APK එකේ Google Drive link එක, designs / video folder එක)" value="' + esc(r.preview || "") + '"></div>' +
+        '<div class="ad-field wide"><label for="rq-admin-' + id + '">Admin link <span class="ad-hint">(site එකට / app එකට admin panel එකක් තියෙනවා නම්: customer ට "Admin panel එක" button එකක් පේනවා)</span></label>' +
+          '<input class="input" type="url" inputmode="url"' + fid("admin") + ' data-rf="admin" maxlength="500" placeholder="https://…/admin" value="' + esc(r.adminLink || "") + '"></div>' +
+        '<div class="ad-field wide ad-pvimg" data-pvbox="' + id + '"><span class="ad-pv-label">Preview picture <span class="ad-hint">(site එකේ screenshot එකක්: customer ගේ account එකේ preview එකේ මේ picture එක පේනවා)</span></span>' +
+          '<div class="ad-img-row"><div class="ad-img-prev" data-pvprev>' + (r.previewImg ? '<img src="' + esc(r.previewImg) + '" alt="Preview picture">' : '<span class="ad-hint">Picture එකක් නෑ</span>') + "</div>" +
+          '<div class="ad-img-acts"><label class="btn ad-small ad-up">' + icon(I.plus) + ' Upload<input type="file" accept="image/jpeg,image/png,image/webp" data-pvimg="' + id + '" hidden></label>' +
+          '<button type="button" class="btn ad-small ad-danger" data-act="pvimg-clear" data-id="' + id + '"' + (r.previewImg ? "" : " hidden") + '>අයින් කරන්න</button></div></div>' +
+          '<small class="ad-hint" data-pvnote>Upload කරලා "Update" ඔබන්න.</small></div>' +
         '<div class="ad-field wide"><label for="rq-note-' + id + '">Customer ට update එක</label><textarea class="input" rows="2" maxlength="1000"' + fid("note") + ' data-rf="note" placeholder="Ex: Home screen design එක ඉවරයි. ඊළඟට login page එක.">' + esc(r.note || "") + "</textarea>" +
           '<small class="ad-hint">Customer ට එයාගේ account එකේ පේනවා.' + (r.updatedAt ? " අන්තිම update එක: " + esc(fmtDate(r.updatedAt)) : "") + "</small></div></div>" +
       '<div class="ad-req-actions">' +
@@ -871,8 +878,9 @@
   };
 
   VIEWS.contact = () => card("Contact details", grid(
-      field("config.whatsapp", "WhatsApp number", { ph: "94706305377", hint: "රටේ code එකත් එක්ක, digits විතරයි (Ex: 94706305377)." }) +
-      field("config.phoneDisplay", "Phone (site එකේ පෙන්නන විදිය)", { ph: "070 630 5377" }) +
+      field("config.whatsapp", "WhatsApp number (site එකේ phone number එක)", { ph: "94706305377", hint: "රටේ code එකත් එක්ක, digits විතරයි (Ex: 94706305377). Save කළාම site එකේ හැම WhatsApp button එකම මේකට යනවා. Package videos වල කියන්නේ 070 630 5377: number එක වෙනස් කළොත් ඒ videos අලුත් number එකෙන් හදනකම් site එකෙන් හැංගෙනවා." }) +
+      field("config.phoneDisplay", "Phone number එක site එකේ පේන විදිය", { ph: "070 630 5377", hint: "හිස්ව තිබ්බොත් WhatsApp number එකෙන් හදනවා (Ex: 070 630 5377)." }) +
+      field("config.callNumber", "Call කරන number එක (වෙනම එකක් නම්)", { ph: "94771234567", hint: "හිස්ව තිබ්බොත් Call buttons WhatsApp number එකටම call කරනවා. Digits විතරයි, රටේ code එකත් එක්ක." }) +
       field("config.email", "Email", { ph: "teamhexoramain@gmail.com" }) +
       field("config.facebook", "Facebook page link", { ph: "https://facebook.com/…", hint: "හිස්ව තිබ්බොත් site එකේ පෙන්නන්නේ නෑ." }) +
       field("config.youtube", "YouTube channel link", { ph: "https://youtube.com/@…", hint: "හිස්ව තිබ්බොත් site එකේ පෙන්නන්නේ නෑ." })),
@@ -1078,6 +1086,7 @@
     im.src = u;
   });
   const blobUrl = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+  const PVIMG = {};   // project id → a preview picture picked but not saved yet ("" = remove it)
   const toBlob = (cv, q) => new Promise(ok => cv.toBlob(b => ok(b), "image/webp", q));
   async function encode(im, maxW, maxH, limit) {
     let scale = Math.min(1, maxW / im.naturalWidth, maxH / im.naturalHeight);
@@ -1325,6 +1334,7 @@
     if (Object.keys(tx).length > 800) out.push("Pages: text වෙනස්කම් ගොඩක් වැඩියි (800 ට වඩා).");
     Object.keys(tx).forEach(k => { if (typeof tx[k] !== "string" || tx[k].length > 2000) out.push("Pages: text එකක් දිග වැඩියි (අකුරු 2000 ට වැඩි)."); });
     if (!/^\d{10,15}$/.test(c.whatsapp || "")) out.push("Contact: WhatsApp number එක digits 10–15ක් වෙන්න ඕන (Ex: 94706305377).");
+    if (c.callNumber && !/^\d{10,15}$/.test(c.callNumber)) out.push("Contact: Call number එක digits 10–15ක් වෙන්න ඕන (Ex: 94771234567), නැත්නම් හිස්ව තියන්න.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email || "")) out.push("Contact: Email එක හරියට දාන්න.");
     ["facebook", "youtube"].forEach(k => { if (c[k] && !/^https:\/\//.test(c[k])) out.push("Contact: " + k + " link එක https:// වලින් පටන් ගන්න ඕන."); });
     if (c.notice.link && !/^(https:\/\/|[\w-]+\.html)/.test(c.notice.link)) out.push("Notice: link එක https://… හරි page.html විදියට දාන්න.");
@@ -1442,6 +1452,20 @@
       set(t.dataset.refkind, fresh); renderTab(); updateSaveBar(); return;
     }
     if (t.dataset.refkey) { const r = get(t.dataset.refkey); r[refKind(r)] = t.value; updateSaveBar(); return; }
+    if (t.dataset.pvimg && t.files && t.files[0]) {   // a project's preview picture: made small here (webp), saved with "Update"
+      const id = t.dataset.pvimg, box = t.closest("[data-pvbox]"), note = box.querySelector("[data-pvnote]"), f = t.files[0];
+      t.value = "";
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast("JPG, PNG, WEBP picture එකක් දාන්න.", true); return; }
+      note.textContent = "Picture එක හදනවා…";
+      try {
+        const out = await encode(await loadImg(f), 1400, 1400, 260 * 1024);
+        PVIMG[id] = out.data;
+        box.querySelector("[data-pvprev]").innerHTML = '<img src="' + out.data + '" alt="Preview picture">';
+        box.querySelector('[data-act="pvimg-clear"]').hidden = false;
+        note.textContent = "Picture එක ready (" + Math.round(out.size / 1024) + " KB). දැන් \"Update\" ඔබන්න.";
+      } catch (err) { note.textContent = "මේ picture එක දාන්න බැරි උනා. වෙන එකක් try කරන්න."; }
+      return;
+    }
     if (t.dataset.rf === "status") {
       // moving to a later stage pulls the % up to that stage's usual value
       const range = t.closest(".ad-req").querySelector('[data-rf="progress"]'), st = stageOf(t.value);
@@ -1592,15 +1616,23 @@
         catch (err) { toast(errText(err), true); }
         break;
       case "req-new": S.newOpen = !S.newOpen; renderTab(); if (S.newOpen) $("#np-title").focus(); break;
+      case "pvimg-clear": {
+        PVIMG[d.id] = "";
+        const box = root.querySelector('[data-pvbox="' + d.id + '"]');
+        if (box) { box.querySelector("[data-pvprev]").innerHTML = '<span class="ad-hint">Picture එක අයින් වෙනවා: "Update" ඔබන්න.</span>'; b.hidden = true; }
+        break;
+      }
       case "req-save": {
         const r = S.reqs.find(x => x.id === d.id), box = b.closest(".ad-req"); if (!r) return;
         const v = k => box.querySelector('[data-rf="' + k + '"]').value;
-        const pv = v("preview").trim();
-        if (pv && !FB.safeUrl(pv)) return toast("Preview link එක https:// වලින් පටන් ගන්න ඕන.", true);
+        const pv = v("preview").trim(), ad = v("admin").trim();
+        if (pv && !FB.safeUrl(pv)) return toast("Site link එක https:// වලින් පටන් ගන්න ඕන.", true);
+        if (ad && !FB.safeUrl(ad)) return toast("Admin link එක https:// වලින් පටන් ගන්න ඕන.", true);
         const data = { status: v("status"), progress: Number(v("progress")) || 0, due: v("due"), title: v("title").trim().slice(0, 100), note: v("note").trim().slice(0, 1000),
-          kind: v("kind"), preview: FB.safeUrl(pv), updatedAt: new Date() };
+          kind: v("kind"), preview: FB.safeUrl(pv), adminLink: FB.safeUrl(ad), updatedAt: new Date() };
+        if (d.id in PVIMG) data.previewImg = PVIMG[d.id];   // a new picture, or "" when it was removed
         b.disabled = true;
-        try { await patchReq(r, data, Object.keys(data)); paintTabs(); renderTab(); toast("Update උනා ✓ Customer ට පේනවා."); }
+        try { await patchReq(r, data, Object.keys(data)); delete PVIMG[d.id]; paintTabs(); renderTab(); toast("Update උනා ✓ Customer ට පේනවා."); }
         catch (err) { toast(errText(err), true); b.disabled = false; }
         break;
       }

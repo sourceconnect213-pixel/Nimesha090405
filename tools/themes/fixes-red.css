@@ -1,0 +1,2 @@
+/* the logo mark and the 3D H in the theme's red */
+html[data-theme="red"] .brand-mark, html[data-theme="red"] .lp-mark, html[data-theme="red"] .lx-obj.hm { filter: hue-rotate(135deg) saturate(1.1) !important; }

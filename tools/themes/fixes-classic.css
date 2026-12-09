@@ -1,0 +1,5 @@
+/* the white HEXORA wordmark would vanish on a light page: drawn dark (its blue X stays blue) */
+html[data-theme="classic"] .brand-word, html[data-theme="classic"] .lp-word { filter: invert(1) hue-rotate(180deg) !important; }
+/* text on the brand buttons stays white */
+html[data-theme="classic"] .btn-primary, html[data-theme="classic"] .btn-primary *, html[data-theme="classic"] .btn-wa, html[data-theme="classic"] .pkc-badge, html[data-theme="classic"] .pkv-end .btn-primary { color: #fff !important; }
+html[data-theme="classic"] { --on-accent: #fff; color-scheme: light; }

@@ -376,12 +376,18 @@
   }
   // the link the admin set for this project: a site, a test app, a folder of designs or a video (https only, new tab)
   function previewHtml(r, K, st) {
-    const url = FB.safeUrl(r.preview);
-    if (url) {
-      let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
-      return '<div class="acc-preview"><div class="acc-pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host) + "</span></div>" +
+    const url = FB.safeUrl(r.preview), adm = FB.safeUrl(r.adminLink);
+    const img = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(r.previewImg || "") ? r.previewImg : "";
+    if (url || adm || img) {
+      let host = ""; try { host = new URL(url || adm).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
+      const shot = img ? (url ? '<a class="acc-pv-shot" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(K.btn) + '">' : '<div class="acc-pv-shot">') +
+        '<img src="' + img + '" alt="' + esc((r.title || K.label) + " preview") + '" loading="lazy" decoding="async">' + (url ? "</a>" : "</div>") : "";
+      return '<div class="acc-preview' + (img ? " has-shot" : "") + '"><div class="acc-pv-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + esc(host || K.label) + "</span></div>" + shot +
         '<div class="acc-pv-body"><p><b>Preview එක ready</b>ඔයාගේ ' + esc(K.label) + " එක මෙතනින් බලන්න. වෙනස් කරන්න ඕන දේවල් chat එකෙන් කියන්න.</p>" +
-        '<a class="btn btn-primary acc-pv-go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(K.btn) + ' <span aria-hidden="true">↗</span></a></div></div>';
+        '<div class="acc-pv-acts">' +
+        (url ? '<a class="btn btn-primary acc-pv-go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(K.btn) + ' <span aria-hidden="true">↗</span></a>' : "") +
+        (adm ? '<a class="btn acc-pv-go" href="' + esc(adm) + '" target="_blank" rel="noopener noreferrer">Admin panel එක <span aria-hidden="true">↗</span></a>' : "") +
+        "</div></div></div>";
     }
     return st.key === "new" ? "" : '<p class="acc-pv-wait"><i aria-hidden="true"></i>' + esc(K.wait) + "</p>";
   }

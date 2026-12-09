@@ -1,0 +1,2 @@
+/* the logo mark and the 3D H in the theme's green */
+html[data-theme="emerald"] .brand-mark, html[data-theme="emerald"] .lp-mark, html[data-theme="emerald"] .lx-obj.hm { filter: hue-rotate(-75deg) saturate(.95) !important; }

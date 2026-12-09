@@ -136,3 +136,6 @@ select.input option { background: #0C1326; color: #E6ECFF; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .ad-top, .ad-tabs, .ad-savebar, .ad-gate-card { background: rgba(12, 19, 40, .96) !important; }
 }
+
+/* a project's preview picture (Requests → a project) */
+.ad-pv-label { display: block; margin-bottom: 6px; font-weight: 700; font-size: .86rem; }

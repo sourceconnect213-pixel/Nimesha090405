@@ -826,8 +826,11 @@ section[id], #summary, #project-form, #estimate, .field, .opt-group { scroll-mar
 .wa-float .lc-dot { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--danger); color: #fff; font-style: normal; font-size: .72rem; font-weight: 800; line-height: 22px; text-align: center; box-shadow: 0 0 0 3px var(--bg); }
 .wa-float .lc-dot[hidden] { display: none; }
 .wa-float.lc-open { visibility: visible; opacity: 1; transform: none; }
-.lc { position: fixed; z-index: 120; right: 18px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 24px)); height: min(580px, calc(100dvh - 120px)); display: flex; flex-direction: column; border-radius: 20px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); overflow: hidden; animation: fade-up .3s var(--ease); }
+.lc { position: fixed; z-index: 120; right: 18px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 24px)); height: min(580px, calc(100dvh - 120px)); display: flex; flex-direction: column; border-radius: 20px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); overflow: hidden;
+  opacity: 0; transform: translateX(calc(100% + 24px)); transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1), opacity .2s cubic-bezier(0.23, 1, 0.32, 1); }
+.lc.lc-on { opacity: 1; transform: none; transition-duration: .32s, .2s; transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1), cubic-bezier(0.23, 1, 0.32, 1); }
 .lc[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .lc { transform: none; } }
 .lc-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: linear-gradient(140deg, rgba(25, 200, 255, .16), rgba(123, 43, 253, .2)); border-bottom: 1px solid var(--line); }
 .lc-head div { display: grid; gap: 2px; min-width: 0; }
 .lc-head b { font-size: 1.02rem; }

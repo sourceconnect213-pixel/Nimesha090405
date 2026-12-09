@@ -13,7 +13,10 @@
   "use strict";
   var DEFAULT = { enabled: true, at: "2026-11-22T12:00:00+05:30", intro: true };
   var CACHE = "hx_launch_v1", PREVIEW = "hx_preview", SEEN = "hx_intro_seen";
-  var WA = "https://wa.me/94706305377", TEL = "tel:+94706305377";
+  // the numbers come from the settings (admin panel → Contact) when they are loaded; these are only the fallback
+  function digits(k, d) { var c = window.HEXORA || {}; return String(c[k] || d || "").replace(/\D/g, ""); }
+  function WA() { return "https://wa.me/" + digits("whatsapp", "94706305377"); }
+  function TEL() { return "tel:+" + (digits("callNumber") || digits("whatsapp", "94706305377")); }
   var root = document.documentElement;
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -102,8 +105,8 @@
           UNITS.map(function (u) { return '<div class="hxl-u"><span class="hxl-n" data-u="' + u[0] + '"><span>00</span></span><span class="hxl-l">' + u[1] + "</span></div>"; }).join("") +
         "</div>" +
         '<p class="hxl-when" style="--i:7"><span data-when="0">' + esc(w[0]) + '</span><span data-when="1">' + esc(w[1]) + "</span></p>" +
-        '<div class="hxl-cta" style="--i:8"><a class="hxl-btn pri" href="' + WA + '" target="_blank" rel="noopener">' + ICON_WA + "Contact Us on WhatsApp</a>" +
-          '<a class="hxl-btn" href="' + TEL + '">' + ICON_CALL + "Call HEXORA</a></div>" +
+        '<div class="hxl-cta" style="--i:8"><a class="hxl-btn pri" href="' + WA() + '" target="_blank" rel="noopener">' + ICON_WA + "Contact Us on WhatsApp</a>" +
+          '<a class="hxl-btn" href="' + TEL() + '">' + ICON_CALL + "Call HEXORA</a></div>" +
       "</div>";
     cells = {}; lastShown = {};
     Array.prototype.forEach.call(box.querySelectorAll("[data-u]"), function (el) { cells[el.getAttribute("data-u")] = el; });
@@ -151,7 +154,7 @@
       '<p class="hxl-tag" aria-hidden="true">BUILD · CODE · INNOVATE</p>' +
       (live ? '<div class="hxl-live"><p class="hxl-badge">WE ARE LIVE!</p><h1>Welcome to <span class="hxl-grad">HEXORA.</span></h1>' +
         '<div class="hxl-cta"><button type="button" class="hxl-btn pri" data-go>' + "Explore HEXORA" + ICON_GO + "</button>" +
-        '<a class="hxl-btn" href="' + WA + '" target="_blank" rel="noopener">' + ICON_WA + "WhatsApp</a></div></div>" : "") +
+        '<a class="hxl-btn" href="' + WA() + '" target="_blank" rel="noopener">' + ICON_WA + "WhatsApp</a></div></div>" : "") +
       "</div>";
   }
 

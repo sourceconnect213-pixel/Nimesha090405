@@ -250,3 +250,35 @@
   .pkv-box { transform: none; }
   .pkv-end { animation: none; }
 }
+
+/* ---------- a customer's project preview: the site's picture inside the browser frame, then Site / Admin buttons (account.js) ---------- */
+.acc-pv-shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0A0D1C; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.acc-pv-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { a.acc-pv-shot:hover img { transform: scale(1.025); } }
+a.acc-pv-shot:focus-visible { outline: 2px solid #8CB2FF; outline-offset: -3px; }
+.acc-pv-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .acc-pv-shot img { transition: none; } }
+
+/* ---------- colour themes: the switch in the header and the phone menu (theme.js) ---------- */
+.hx-theme { position: relative; display: flex; }
+.hx-th-btn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line, rgba(255, 255, 255, .1)); background: rgba(255, 255, 255, .04); color: var(--fg, #F5F5F6); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.hx-th-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hx-th-btn circle { fill: currentColor; stroke: none; }
+.hx-th-btn:hover, .hx-th-btn[aria-expanded="true"] { border-color: var(--line-strong, rgba(255, 255, 255, .2)); background: rgba(47, 107, 255, .14); }
+.hx-th-btn:focus-visible, .hx-th-opt:focus-visible, .hx-th-chip:focus-visible { outline: 2px solid #8CB2FF; outline-offset: 2px; }
+.hx-th-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 80; width: 250px; display: grid; gap: 4px; padding: 10px; border-radius: 16px; border: 1px solid var(--line-strong, rgba(255, 255, 255, .2)); background: var(--bg-2, #101012); box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .85); transform-origin: top right; animation: hx-th-in .18s cubic-bezier(0.23, 1, 0.32, 1); }
+.hx-th-menu[hidden] { display: none; }
+@keyframes hx-th-in { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+.hx-th-h { margin: 2px 6px 6px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--faint, #93939C); }
+.hx-th-opt, .hx-th-chip { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--fg, #F5F5F6); font: inherit; text-align: left; cursor: pointer; }
+.hx-th-opt:hover, .hx-th-chip:hover { background: rgba(47, 107, 255, .1); }
+.hx-th-opt[aria-pressed="true"], .hx-th-chip[aria-pressed="true"] { border-color: rgba(140, 165, 255, .5); background: rgba(47, 107, 255, .14); }
+.hx-th-opt span, .hx-th-chip span { display: grid; gap: 1px; min-width: 0; line-height: 1.25; }
+.hx-th-opt b, .hx-th-chip b { font-size: .9rem; font-weight: 800; }
+.hx-th-opt small, .hx-th-chip small { font-size: .74rem; color: var(--muted, #A9A9B1); }
+.hx-th-sw { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); box-shadow: inset 0 0 0 1px rgba(128, 128, 140, .45); }
+.hx-th-row { margin: 14px 0 4px; }
+.hx-th-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.hx-th-chip { padding: 8px; border-color: var(--line, rgba(255, 255, 255, .1)); }
+@media (max-width: 760px) { .hx-th-btn { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .hx-th-menu { animation: none; } }

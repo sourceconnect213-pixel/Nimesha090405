@@ -120,7 +120,7 @@
 
   async function open() {
     if (!panel) build();
-    isOpen = true; panel.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.classList.add("lc-open");
+    isOpen = true; show(); btn.setAttribute("aria-expanded", "true"); btn.classList.add("lc-open");
     if (dot) dot.hidden = true;
     if (guest) { showChat(); return; }
     const me = FB.user();
@@ -135,8 +135,17 @@
     presenceLine().then(p => { const el = body().querySelector("#lc-pres"); if (el) { el.classList.toggle("online", p.on); el.querySelector("em").textContent = p.on ? "Developer Online" : "Developer දැන් Online නෑ, message එකක් දාන්න. ඉක්මනට reply කරනවා"; } });
     setTimeout(() => { const n = f.querySelector("#lc-name"); if (n) n.focus({ preventScroll: true }); }, 50);
   }
+  // the panel slides in from the right edge and back out (style.css: .lc / .lc-on); a reopen while it slides out turns it round
+  let hideT = 0;
+  function show() {
+    clearTimeout(hideT);
+    panel.hidden = false;
+    void panel.offsetWidth;   // the closed position is drawn first, so the slide runs
+    panel.classList.add("lc-on");
+  }
   function close() {
-    isOpen = false; if (panel) panel.hidden = true;
+    isOpen = false;
+    if (panel) { panel.classList.remove("lc-on"); clearTimeout(hideT); hideT = setTimeout(() => { if (!isOpen) panel.hidden = true; }, 220); }
     if (ctl) { ctl.destroy(); ctl = null; }
     btn.setAttribute("aria-expanded", "false"); btn.classList.remove("lc-open"); btn.focus({ preventScroll: true });
   }
@@ -158,7 +167,7 @@
     if (guest) return open();
     const phone = FB.phoneId(who && who.phone || "");
     if (!who || (who.name || "").length < 2 || !phone) return open();
-    isOpen = true; panel.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.classList.add("lc-open");
+    isOpen = true; show(); btn.setAttribute("aria-expanded", "true"); btn.classList.add("lc-open");
     body().innerHTML = '<p class="lc-hint">Chat එක පටන් ගන්නවා…</p>';
     try {
       await create(who.name, phone, "(Request " + (who.ref || "") + " ගැන chat)");
