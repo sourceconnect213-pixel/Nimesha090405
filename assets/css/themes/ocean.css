@@ -1,0 +1,739 @@
+/* HEXORA — the "ocean" colour mode. Made by tools/themes/build.py from the site's stylesheets: do not edit by hand. */
+
+/* ---- style.css ---- */
+:root:where([data-theme="ocean"]) { --bg: #060A0B; --line: rgba(255, 255, 255, 0.1); --line-strong: rgba(255, 255, 255, 0.2); --cyan: #07CEBF; --blue: #077E8C; --violet: #0A6A9F; --violet-soft: #C3EFF5; --grad: linear-gradient(120deg, #07CEBF 0%, #077E8C 55%, #0A6A9F 100%); --grad-ink: linear-gradient(135deg, #077E89 0%, #0D6C86 55%, #0E648E 100%); }
+:where(html[data-theme="ocean"]) ::selection { background: rgba(7, 126, 140, 0.45); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .loader .loader-mark { filter: drop-shadow(0 0 24px rgba(7, 126, 140, 0.7)); }
+:where(html[data-theme="ocean"]) .progress { box-shadow: 0 0 12px rgba(7, 206, 191, 0.6); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .btn:hover::before { background: #182B2F; }
+}
+:where(html[data-theme="ocean"]) .btn::after { background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%); }
+:where(html[data-theme="ocean"]) .btn-wa { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .site-header.scrolled { background: rgba(6, 10, 11, 0.78); }
+:where(html[data-theme="ocean"]) .brand-mark { filter: drop-shadow(0 0 10px rgba(7, 126, 140, 0.5)); }
+:where(html[data-theme="ocean"]) .menu-btn { background: rgba(19, 34, 37, 0.6); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .site-header.menu-open { background: rgba(6, 10, 11, 0.96); }
+  :where(html[data-theme="ocean"]) .nav-links { background: #1A1717; }
+}
+:where(html[data-theme="ocean"]) .band { background: linear-gradient(180deg, rgba(15, 26, 27, 0.85), rgba(6, 10, 11, 0.6)); }
+:where(html[data-theme="ocean"]) .hero::before { background: radial-gradient(640px 420px at 76% 32%, rgba(7, 126, 140, 0.24), transparent 70%), radial-gradient(520px 360px at 8% 92%, rgba(10, 106, 159, 0.16), transparent 70%); }
+:where(html[data-theme="ocean"]) .video-frame { background: conic-gradient(from var(--ang), rgba(7, 206, 191, 0.9), rgba(7, 126, 140, 0.15) 25%, rgba(10, 106, 159, 0.9) 50%, rgba(7, 126, 140, 0.15) 75%, rgba(7, 206, 191, 0.9)); box-shadow: 0 40px 100px -40px rgba(7, 126, 140, 0.85); }
+:where(html[data-theme="ocean"]) .video-glare { background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.1), transparent 45%); }
+:where(html[data-theme="ocean"]) .video-tag { background: rgba(6, 10, 11, 0.72); }
+:where(html[data-theme="ocean"]) .video-toggle { background: rgba(6, 10, 11, 0.72); }
+:where(html[data-theme="ocean"]) .float-card { background: rgba(19, 34, 37, 0.88); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8); }
+:where(html[data-theme="ocean"]) .float-card .ic { background: linear-gradient(140deg, rgba(7, 206, 191, 0.22), rgba(10, 106, 159, 0.3)); }
+:where(html[data-theme="ocean"]) .marquee { background: rgba(15, 26, 27, 0.7); -webkit-mask-image: linear-gradient(90deg, transparent, #000000 10%, #000000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000000 10%, #000000 90%, transparent); }
+:where(html[data-theme="ocean"]) .spot::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(7, 126, 140, 0.18), transparent 60%); }
+:where(html[data-theme="ocean"]) .service { background: linear-gradient(180deg, rgba(26, 45, 48, 0.7), rgba(19, 34, 37, 0.7)); }
+:where(html[data-theme="ocean"]) .hex-icon { background: linear-gradient(140deg, rgba(7, 206, 191, 0.26), rgba(10, 106, 159, 0.32)); }
+:where(html[data-theme="ocean"]) .svc-label.dev { border-color: rgba(7, 206, 191, 0.4); background: rgba(7, 206, 191, 0.08); }
+:where(html[data-theme="ocean"]) .svc-label.creative { border-color: rgba(10, 106, 159, 0.55); background: rgba(10, 106, 159, 0.12); }
+:where(html[data-theme="ocean"]) .service.creative .hex-icon { background: linear-gradient(140deg, rgba(10, 106, 159, 0.4), rgba(7, 126, 140, 0.22)); }
+:where(html[data-theme="ocean"]) .service.creative.spot::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(10, 106, 159, 0.2), transparent 60%); }
+:where(html[data-theme="ocean"]) .tl-fill { box-shadow: 0 0 14px rgba(7, 206, 191, 0.55); }
+:where(html[data-theme="ocean"]) .tl-body { background: rgba(19, 34, 37, 0.75); }
+:where(html[data-theme="ocean"]) .price-card { background: rgba(19, 34, 37, 0.8); }
+:where(html[data-theme="ocean"]) .price-card.featured { box-shadow: 0 30px 70px -36px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .term { background: rgba(15, 26, 27, 0.8); }
+:where(html[data-theme="ocean"]) .term .ic { background: linear-gradient(140deg, rgba(7, 206, 191, 0.2), rgba(10, 106, 159, 0.28)); }
+:where(html[data-theme="ocean"]) .faq details { background: rgba(19, 34, 37, 0.8); }
+:where(html[data-theme="ocean"]) .faq details[open] summary::after { background: rgba(7, 206, 191, 0.1); }
+:where(html[data-theme="ocean"]) .site-footer { background: rgba(15, 26, 27, 0.92); }
+:where(html[data-theme="ocean"]) .notice-close { background: rgba(6, 10, 11, 0.25); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .notice-close:hover { background: rgba(6, 10, 11, 0.45); }
+}
+:where(html[data-theme="ocean"]) .wa-float { box-shadow: 0 14px 34px -10px rgba(31, 168, 85, 0.9); }
+:where(html[data-theme="ocean"]) .wa-float svg { fill: #FFFFFF; }
+:where(html[data-theme="ocean"]) .stepper li.done { border-color: rgba(47, 211, 154, 0.5); background: rgba(47, 211, 154, 0.08); }
+:where(html[data-theme="ocean"]) .form-step { background: rgba(19, 34, 37, 0.82); }
+:where(html[data-theme="ocean"]) .input:focus { box-shadow: 0 0 0 4px rgba(7, 206, 191, 0.14); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .opt:hover .opt-box { border-color: rgba(7, 206, 191, 0.55); }
+}
+:where(html[data-theme="ocean"]) .opt input:checked + .opt-box { background: linear-gradient(140deg, rgba(7, 206, 191, 0.09), rgba(10, 106, 159, 0.09)); }
+:where(html[data-theme="ocean"]) .cr-item.on { background: linear-gradient(140deg, rgba(10, 106, 159, 0.12), rgba(7, 126, 140, 0.08)); }
+:where(html[data-theme="ocean"]) .estimate { box-shadow: 0 40px 90px -46px #077E8C; }
+:where(html[data-theme="ocean"]) .est-bar { background: rgba(15, 26, 27, 0.95); }
+:where(html[data-theme="ocean"]) .summary { background: rgba(19, 34, 37, 0.9); }
+:where(html[data-theme="ocean"]) .saved-note { border: 1px solid rgba(47, 211, 154, 0.4); background: rgba(47, 211, 154, 0.08); }
+:where(html[data-theme="ocean"]) .form-alert { background: rgba(255, 92, 122, 0.08); }
+:where(html[data-theme="ocean"]) .svc-browse { background: rgba(15, 26, 27, 0.72); }
+:where(html[data-theme="ocean"]) .cat-tab.dev[aria-selected="true"] { border-color: rgba(7, 206, 191, 0.45); background: rgba(7, 206, 191, 0.08); }
+:where(html[data-theme="ocean"]) .cat-tab.creative[aria-selected="true"] { border-color: rgba(10, 106, 159, 0.6); background: rgba(10, 106, 159, 0.12); }
+:where(html[data-theme="ocean"]) .svc-chip[aria-current="page"] { background: linear-gradient(140deg, rgba(7, 206, 191, 0.1), rgba(10, 106, 159, 0.1)); }
+:where(html[data-theme="ocean"]) .svc-hero::before { background: radial-gradient(600px 400px at 78% 40%, rgba(7, 126, 140, 0.2), transparent 70%), radial-gradient(480px 320px at 6% 90%, rgba(10, 106, 159, 0.14), transparent 70%); }
+:where(html[data-theme="ocean"]) .svc-box { background: rgba(19, 34, 37, 0.8); }
+:where(html[data-theme="ocean"]) .svc-stage .an { background: radial-gradient(70% 60% at 50% 45%, rgba(7, 126, 140, 0.2), transparent 70%), var(--bg-2); }
+:where(html[data-theme="ocean"]) .svc-stage .an::before { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000000 30%, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000000 30%, transparent 75%); }
+:where(html[data-theme="ocean"]) .acc-card { background: rgba(19, 34, 37, 0.86); }
+:where(html[data-theme="ocean"]) .acc-proj { background: rgba(19, 34, 37, 0.86); }
+:where(html[data-theme="ocean"]) .acc-stage { border: 1px solid rgba(7, 206, 191, 0.4); background: rgba(7, 206, 191, 0.08); }
+:where(html[data-theme="ocean"]) .s-done .acc-stage { border-color: rgba(47, 211, 154, 0.45); background: rgba(47, 211, 154, 0.08); }
+:where(html[data-theme="ocean"]) .acc-steps li.now i { box-shadow: 0 0 0 4px rgba(7, 206, 191, 0.2); }
+:where(html[data-theme="ocean"]) .acc-dot { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .chat-m.me { border-color: rgba(7, 206, 191, 0.35); background: linear-gradient(140deg, rgba(7, 206, 191, 0.14), rgba(7, 126, 140, 0.18)); }
+:where(html[data-theme="ocean"]) .chat-bar textarea:focus { box-shadow: 0 0 0 3px rgba(7, 206, 191, 0.14); }
+:where(html[data-theme="ocean"]) .chat-rec { background: rgba(255, 92, 122, 0.08); }
+:where(html[data-theme="ocean"]) .chat-lightbox { background: rgba(6, 10, 11, 0.92); }
+:where(html[data-theme="ocean"]) .chat-lightbox button { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .acc-wait { border: 1px solid rgba(255, 212, 121, 0.4); background: rgba(255, 212, 121, 0.07); }
+:where(html[data-theme="ocean"]) .chat-status.online .chat-on { box-shadow: 0 0 0 3px rgba(47, 211, 154, 0.2); }
+:where(html[data-theme="ocean"]) .chat-tick.seen { color: #07CEBF; }
+:where(html[data-theme="ocean"]) .vp-wave i { background: rgba(233, 250, 252, 0.3); }
+:where(html[data-theme="ocean"]) .chat-m.me .vp-wave i.on { background: #FFFFFF; }
+:where(html[data-theme="ocean"]) .auth-hint { background: rgba(19, 34, 37, 0.6); }
+:where(html[data-theme="ocean"]) .opt.pkg .pkg-badge { box-shadow: 0 6px 16px -6px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .wa-float .lc-dot { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .lc { box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .lc-head { background: linear-gradient(140deg, rgba(7, 206, 191, 0.16), rgba(10, 106, 159, 0.2)); }
+:where(html[data-theme="ocean"]) .lc-x { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .lc-status.online i { box-shadow: 0 0 0 3px rgba(47, 211, 154, 0.2); }
+:where(html[data-theme="ocean"]) .picker { background: rgba(15, 26, 27, 0.92); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .pick:hover { background: linear-gradient(120deg, rgba(7, 126, 140, 0.18), rgba(10, 106, 159, 0.12)); }
+}
+:where(html[data-theme="ocean"]) .svx-row:focus-visible { background: linear-gradient(90deg, rgba(7, 126, 140, 0.16), transparent 85%); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .svx-row:hover { background: linear-gradient(90deg, rgba(7, 126, 140, 0.16), transparent 85%); }
+}
+:where(html[data-theme="ocean"]) .svx-panel.creative .svx-row:focus-visible { background: linear-gradient(90deg, rgba(10, 106, 159, 0.2), transparent 85%); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .svx-panel.creative .svx-row:hover { background: linear-gradient(90deg, rgba(10, 106, 159, 0.2), transparent 85%); }
+}
+:where(html[data-theme="ocean"]) .svx-panel.creative .hex-icon { background: linear-gradient(140deg, rgba(10, 106, 159, 0.4), rgba(7, 126, 140, 0.22)); }
+@media (max-width: 899px) {
+  :where(html[data-theme="ocean"]) .svx-tab.creative[aria-selected="true"] { background: linear-gradient(120deg, #0A6A9F, #077E8C); }
+}
+:where(html[data-theme="ocean"]) .tab[aria-selected="true"] { background: linear-gradient(180deg, transparent, rgba(7, 126, 140, 0.12)); }
+:where(html[data-theme="ocean"]) .rung { background: rgba(19, 34, 37, 0.7); }
+:where(html[data-theme="ocean"]) .rung[aria-selected="true"] { background: linear-gradient(120deg, rgba(7, 206, 191, 0.14), rgba(10, 106, 159, 0.16)); }
+:where(html[data-theme="ocean"]) .pk-panel { background: linear-gradient(160deg, rgba(26, 45, 48, 0.92), rgba(19, 34, 37, 0.92)); }
+:where(html[data-theme="ocean"]) .hero::before, :where(html[data-theme="ocean"]) .svc-hero::before { -webkit-mask-image: linear-gradient(180deg, #000000 60%, transparent); mask-image: linear-gradient(180deg, #000000 60%, transparent); }
+:where(html[data-theme="ocean"]) .legal-sec { background: rgba(19, 34, 37, 0.8); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .nav-links { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); }
+}
+:where(html[data-theme="ocean"]) .nav-backdrop { background: rgba(6, 10, 11, 0.66); }
+:root:where([data-theme="ocean"]) { --lift: 0 28px 60px -30px rgba(26, 45, 48, 0.9); --edge: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+:where(html[data-theme="ocean"]) .pk-panel::after { border: 1px solid rgba(255, 255, 255, 0.045); }
+:where(html[data-theme="ocean"]) .btn svg.arrow { background: rgba(255, 255, 255, 0.2); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .btn:hover svg.arrow { background: rgba(255, 255, 255, 0.3); }
+}
+:where(html[data-theme="ocean"]) .input[aria-invalid="true"] { box-shadow: 0 0 0 3px rgba(255, 93, 115, 0.18); }
+:where(html[data-theme="ocean"]) input[type="checkbox"], :where(html[data-theme="ocean"]) input[type="radio"] { accent-color: var(--blue, #077E8C); }
+:where(html[data-theme="ocean"]) .hex-icon, :where(html[data-theme="ocean"]) .pick .hex-icon, :where(html[data-theme="ocean"]) .svx-row .hex-icon { background: rgba(255, 255, 255, 0.035); }
+:where(html[data-theme="ocean"]) .service.creative .hex-icon, :where(html[data-theme="ocean"]) .svx-panel.creative .hex-icon { background: rgba(255, 255, 255, 0.035); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .service:hover .hex-icon, :where(html[data-theme="ocean"]) .pick:hover .hex-icon, :where(html[data-theme="ocean"]) .svx-row:hover .hex-icon { border-color: rgba(7, 206, 191, 0.45); }
+}
+:where(html[data-theme="ocean"]) .to-top { background: rgba(19, 34, 37, 0.92); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .video-frame { background: linear-gradient(150deg, rgba(7, 206, 191, 0.55), rgba(7, 126, 140, 0.12) 40%, rgba(10, 106, 159, 0.45)); box-shadow: 0 40px 90px -50px rgba(7, 126, 140, 0.7); }
+:where(html[data-theme="ocean"]) .float-card { background: rgba(15, 26, 27, 0.9); }
+:where(html[data-theme="ocean"]) .video-frame > .hx3d-canvas { background: radial-gradient(60% 70% at 50% 46%, #182B2F, #151313 70%, #0F0E0E); }
+:where(html[data-theme="ocean"]) .btn { border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 10px 26px -14px rgba(0, 0, 0, 0.7); }
+:where(html[data-theme="ocean"]) .btn::after { background: radial-gradient(130px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 65%); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .btn:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05)); border-color: rgba(7, 206, 191, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 16px 34px -14px rgba(7, 206, 191, 0.45); }
+}
+:where(html[data-theme="ocean"]) .btn-primary { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); background: linear-gradient(135deg, #077E8C 0%, #0D7485 55%, #0E648E 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -12px 20px -10px rgba(18, 50, 62, 0.55), 0 12px 32px -12px rgba(7, 126, 140, 0.75); text-shadow: 0 1px 1px rgba(18, 50, 62, 0.35); }
+:where(html[data-theme="ocean"]) .btn-primary::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .btn-primary:hover { background: linear-gradient(135deg, #077E8C 0%, #077E8C 55%, #0C688A 100%); border-color: rgba(255, 255, 255, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -12px 20px -10px rgba(18, 50, 62, 0.55), 0 18px 40px -12px rgba(7, 126, 140, 0.8); }
+}
+:where(html[data-theme="ocean"]) .btn-wa { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -10px 16px -10px rgba(0, 40, 10, 0.5), 0 10px 26px -12px rgba(22, 128, 61, 0.7); }
+:where(html[data-theme="ocean"]) .btn-wa::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .service:hover, :where(html[data-theme="ocean"]) .price-card:hover { box-shadow: var(--edge), 0 22px 44px -22px rgba(7, 206, 191, 0.45); }
+  :where(html[data-theme="ocean"]) .rung:hover { box-shadow: 0 0 0 1px rgba(7, 206, 191, 0.35), 0 12px 28px -16px rgba(7, 206, 191, 0.5); }
+}
+:where(html[data-theme="ocean"]) .numpad { background: rgba(12, 20, 22, 0.96); box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, 0.8); }
+:where(html[data-theme="ocean"]) .numpad button { border: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)); }
+:where(html[data-theme="ocean"]) .numpad button:active { background: rgba(7, 206, 191, 0.16); }
+:where(html[data-theme="ocean"]) .numpad .np-done { color: #FFFFFF; background: linear-gradient(135deg, #07CEBF, #077E8C); border-color: rgba(255, 255, 255, 0.4); }
+:where(html[data-theme="ocean"]) .more-opts { background: rgba(255, 255, 255, 0.02); }
+@media print {
+  :where(html[data-theme="ocean"]) body { background: #FFFFFF; color: #000000; }
+  :where(html[data-theme="ocean"]) * { color: #000000 !important; }
+  :where(html[data-theme="ocean"]) .form-step, :where(html[data-theme="ocean"]) .summary, :where(html[data-theme="ocean"]) .price-card, :where(html[data-theme="ocean"]) .legal-sec, :where(html[data-theme="ocean"]) .estimate { background: #FFFFFF !important; border: 1px solid #999999 !important; }
+}
+:where(html[data-theme="ocean"]) .rung-ind { background: linear-gradient(120deg, rgba(7, 206, 191, 0.2), rgba(7, 126, 140, 0.26)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 28px -14px rgba(7, 206, 191, 0.85); }
+:where(html[data-theme="ocean"]) .timeline.hs, :where(html[data-theme="ocean"]) .ladder-list.hs, :where(html[data-theme="ocean"]) .tabs-bar.hs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000000 var(--fl, 0px), #000000 calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000000 var(--fl, 0px), #000000 calc(100% - var(--fr, 0px)), transparent 100%); }
+:where(html[data-theme="ocean"]) .site-header::after { background: linear-gradient(180deg, rgba(6, 10, 11, 0.96) 0%, rgba(6, 10, 11, 0.6) 38%, rgba(6, 10, 11, 0) 100%); }
+:where(html[data-theme="ocean"]) body::after { background: linear-gradient(0deg, rgba(6, 10, 11, 0.88) 0%, rgba(6, 10, 11, 0.45) 45%, rgba(6, 10, 11, 0) 100%); }
+:where(html[data-theme="ocean"]) .acc-tab-ind { box-shadow: inset 0 0 0 1px var(--line-strong), 0 8px 22px -12px rgba(7, 206, 191, 0.7); }
+:where(html[data-theme="ocean"]) .pk-fees { background: var(--card, rgba(255, 255, 255, 0.02)); }
+:root:where([data-theme="ocean"]) { --bg: #060A0B; --bg-2: #0B1314; --surface: #101D1F; --surface-2: #172B2F; --line: rgba(11, 179, 205, 0.14); --line-strong: rgba(11, 179, 205, 0.28); --fg: #F6FDFD; --muted: #C7DBDE; --faint: #86ABB1; --cyan: #07D6C7; --blue: #077E8C; --violet: #0A6A9F; --violet-soft: #08E3DC; --grad: linear-gradient(120deg, #06DDC5 0%, #067980 52%, #0A6A9F 100%); --grad-ink: linear-gradient(120deg, #067E86 0%, #0C6D86 55%, #0A6A9F 100%); --paper: #0E191B; --paper-2: #152629; --paper-ink: #F6FDFD; --paper-muted: #C7DBDE; --paper-faint: #86ABB1; --paper-line: rgba(11, 179, 205, 0.16); --paper-line-strong: rgba(11, 179, 205, 0.34); }
+:where(html[data-theme="ocean"]) .btn-primary:hover { background: #0892A0; }
+:where(html[data-theme="ocean"]) .site-header.scrolled { background: rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .video-frame > .hx3d-canvas { background: radial-gradient(60% 70% at 50% 46%, #173439, #060A0B 72%); }
+:where(html[data-theme="ocean"]) .faq details[open] summary::after { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .est-bar { background: rgba(0, 0, 0, 0.94); }
+:where(html[data-theme="ocean"]) .rung[aria-selected="true"] { background: linear-gradient(120deg, rgba(6, 221, 197, 0.16), rgba(10, 106, 159, 0.22)); border-color: rgba(8, 171, 180, 0.7); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .rung[aria-selected="true"] .rung-meta { color: #C7DBDE; }
+:where(html[data-theme="ocean"]) .rung[aria-selected="true"] .rung-price { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .rung-badge { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-badge { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) #pricing .price-card.featured { border-color: rgba(8, 171, 180, 0.7); }
+:where(html[data-theme="ocean"]) #pricing .price-card .badge { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) #pricing .btn:not(.btn-primary):hover { border-color: #08E5D8; color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-panel .btn-primary, :where(html[data-theme="ocean"]) .estimate .btn-primary, :where(html[data-theme="ocean"]) .cta-band .btn-primary { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .rung[aria-selected="true"] .rung-per { color: #C7DBDE; }
+:root:where([data-theme="ocean"]) { --brand-cyan: #06DDC5; --brand-blue: #067980; --brand-violet: #0A6A9F; --brand-navy: #062730; --glow: 0 30px 80px -40px rgba(7, 126, 140, 0.65); }
+:where(html[data-theme="ocean"]) body { background: radial-gradient(1200px 700px at 85% -10%, rgba(10, 106, 159, 0.14), transparent 60%), radial-gradient(900px 600px at -10% 20%, rgba(6, 221, 197, 0.08), transparent 60%), var(--bg); }
+:where(html[data-theme="ocean"]) ::selection { background: rgba(7, 126, 140, 0.55); color: #FFFFFF; }
+html:where([data-theme="ocean"]) { scrollbar-color: #204248 #060A0B; }
+:where(html[data-theme="ocean"]) ::-webkit-scrollbar-track { background: #060A0B; }
+:where(html[data-theme="ocean"]) ::-webkit-scrollbar-thumb { background: linear-gradient(#077E89, #0E648E); border: 2px solid #060A0B; }
+:where(html[data-theme="ocean"]) :focus-visible { outline: 2px solid #07D6C7; }
+:where(html[data-theme="ocean"]) input, :where(html[data-theme="ocean"]) textarea { caret-color: #07D6C7; }
+:where(html[data-theme="ocean"]) .btn-primary { color: #FFFFFF; box-shadow: 0 14px 34px -18px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .btn-primary:hover { box-shadow: 0 18px 40px -16px rgba(10, 106, 159, 0.9); }
+:where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa) { border-color: rgba(11, 179, 205, 0.3); }
+:where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa):hover { border-color: #08E5D8; background: rgba(7, 126, 140, 0.08); }
+:where(html[data-theme="ocean"]) .hero-points li::before { background: linear-gradient(135deg, #06DDC5, #0A6A9F); }
+:where(html[data-theme="ocean"]) .service, :where(html[data-theme="ocean"]) .price-card, :where(html[data-theme="ocean"]) .faq details, :where(html[data-theme="ocean"]) .term, :where(html[data-theme="ocean"]) .tl-body, :where(html[data-theme="ocean"]) .svc-box, :where(html[data-theme="ocean"]) .acc-card, :where(html[data-theme="ocean"]) .form-step, :where(html[data-theme="ocean"]) .float-card, :where(html[data-theme="ocean"]) .legal-sec, :where(html[data-theme="ocean"]) .cut, :where(html[data-theme="ocean"]) .menu-btn, :where(html[data-theme="ocean"]) .to-top, :where(html[data-theme="ocean"]) .work-card, :where(html[data-theme="ocean"]) .review { background: linear-gradient(180deg, rgba(28, 57, 62, 0.55), rgba(14, 25, 27, 0.78)); border-color: rgba(11, 179, 205, 0.16); }
+:where(html[data-theme="ocean"]) .pk-panel::before, :where(html[data-theme="ocean"]) .estimate::before, :where(html[data-theme="ocean"]) .cta-band::before { background: linear-gradient(90deg, transparent, rgba(6, 221, 197, 0.8), rgba(10, 106, 159, 0.8), transparent); }
+:where(html[data-theme="ocean"]) .hex-icon svg, :where(html[data-theme="ocean"]) .float-card .ic svg, :where(html[data-theme="ocean"]) .term .ic svg, :where(html[data-theme="ocean"]) .svc-chip svg { stroke: #08E5D8; }
+:where(html[data-theme="ocean"]) .price-amt, :where(html[data-theme="ocean"]) .pk-price .price-amt, :where(html[data-theme="ocean"]) .estimate .est-total, :where(html[data-theme="ocean"]) .rung-price { color: #F6FDFD; }
+:where(html[data-theme="ocean"]) .pk-price .price-amt, :where(html[data-theme="ocean"]) .estimate .est-total { background: linear-gradient(120deg, #07F0DB, #09AEBC 50%, #0CA6EB); }
+:where(html[data-theme="ocean"]) .site-header.scrolled { background: rgba(6, 10, 11, 0.82); }
+:where(html[data-theme="ocean"]) .band { background: linear-gradient(180deg, rgba(16, 29, 31, 0.6), rgba(6, 10, 11, 0.2)); }
+:where(html[data-theme="ocean"]) .site-footer { background: #050909; border-top: 1px solid rgba(11, 179, 205, 0.14); }
+:where(html[data-theme="ocean"]) .shard.s1 { background: linear-gradient(160deg, rgba(6, 221, 197, 0.55), rgba(6, 121, 128, 0.35) 45%, rgba(10, 106, 159, 0) 75%); }
+:where(html[data-theme="ocean"]) .shard.s2 { background: linear-gradient(175deg, rgba(10, 106, 159, 0), rgba(10, 106, 159, 0.6) 55%, rgba(6, 121, 128, 0.4)); }
+:where(html[data-theme="ocean"]) .shard.s3 { background: linear-gradient(200deg, rgba(6, 221, 197, 0.45), rgba(7, 126, 140, 0.25) 40%, transparent 70%); }
+:where(html[data-theme="ocean"]) .shard.s4 { background: linear-gradient(20deg, rgba(10, 106, 159, 0.55), rgba(7, 126, 140, 0.2) 60%, transparent); }
+:where(html[data-theme="ocean"]) .hero h1 .grad-text { background: linear-gradient(110deg, #07D6C7 0%, #077E8C 48%, #0A7BB6 100%); }
+:where(html[data-theme="ocean"]) .video-frame { background: linear-gradient(150deg, rgba(6, 221, 197, 0.65), rgba(7, 126, 140, 0.2) 40%, rgba(10, 106, 159, 0.6)); box-shadow: 0 50px 110px -50px rgba(7, 126, 140, 0.8); }
+:where(html[data-theme="ocean"]) .hero-sweep { background: linear-gradient(105deg, transparent 35%, rgba(190, 245, 243, 0.28) 48%, rgba(255, 255, 255, 0.5) 50%, rgba(12, 165, 224, 0.25) 52%, transparent 65%); }
+:where(html[data-theme="ocean"]) .brand-mark { filter: drop-shadow(0 0 14px rgba(6, 160, 159, 0.45)); }
+:root:where([data-theme="ocean"]) { --field: #0A1213; --field-line: rgba(11, 179, 205, 0.24); --ring: 0 0 0 4px rgba(7, 214, 199, 0.16); }
+:where(html[data-theme="ocean"]) .pk-tags span { border-color: rgba(11, 179, 205, 0.24); background: rgba(7, 126, 140, 0.07); color: #D6F6F8; }
+:where(html[data-theme="ocean"]) .tl-time { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .crumbs a:hover { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa) { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(11, 179, 205, 0.28); }
+:where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa):hover { background: rgba(7, 126, 140, 0.1); border-color: rgba(8, 229, 216, 0.7); }
+:where(html[data-theme="ocean"]) .btn-wa { color: #FFFFFF; box-shadow: 0 14px 30px -18px rgba(19, 164, 82, 0.9); }
+:where(html[data-theme="ocean"]) .btn .arrow { background: rgba(255, 255, 255, 0.16); }
+:where(html[data-theme="ocean"]) .btn:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .input::placeholder { color: #678A8F; }
+:where(html[data-theme="ocean"]) .input:hover { border-color: rgba(11, 179, 205, 0.4); }
+:where(html[data-theme="ocean"]) .input:focus, :where(html[data-theme="ocean"]) .input:focus-visible { border-color: #07D6C7; }
+:where(html[data-theme="ocean"]) .invalid .input, :where(html[data-theme="ocean"]) .input[aria-invalid="true"] { box-shadow: 0 0 0 4px rgba(255, 107, 138, 0.12); }
+:where(html[data-theme="ocean"]) .opt:hover .opt-box { border-color: rgba(11, 179, 205, 0.45); }
+:where(html[data-theme="ocean"]) .opt input:checked + .opt-box { border-color: #07D6C7; background: linear-gradient(140deg, rgba(6, 221, 197, 0.1), rgba(10, 106, 159, 0.12)); }
+:where(html[data-theme="ocean"]) .opt-box .tick { border-color: rgba(11, 179, 205, 0.45); }
+:where(html[data-theme="ocean"]) .opt.pkg .opt-box .p, :where(html[data-theme="ocean"]) .opt input:checked + .opt-box .p { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .faq summary::after { border-color: rgba(11, 179, 205, 0.35); color: #08E5D8; }
+:where(html[data-theme="ocean"]) .faq details[open] summary::after { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .legal-sec, :where(html[data-theme="ocean"]) .form-step, :where(html[data-theme="ocean"]) .acc-card, :where(html[data-theme="ocean"]) .svc-box { background: linear-gradient(180deg, rgba(28, 57, 62, 0.5), rgba(14, 25, 27, 0.8)); border: 1px solid rgba(11, 179, 205, 0.16); }
+:where(html[data-theme="ocean"]) .cat-tab { border-color: rgba(11, 179, 205, 0.24); }
+:where(html[data-theme="ocean"]) .cat-tab[aria-selected="true"] { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .svc-chip { border-color: rgba(11, 179, 205, 0.2); background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .svc-chip[aria-current="page"], :where(html[data-theme="ocean"]) .svc-chip.on { background: rgba(7, 126, 140, 0.16); border-color: rgba(8, 229, 216, 0.6); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .stepper li.done { border-color: rgba(75, 227, 166, 0.55); background: rgba(75, 227, 166, 0.08); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .nav-links { background: rgba(9, 17, 18, 0.97); border-bottom: 1px solid rgba(11, 179, 205, 0.16); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  :where(html[data-theme="ocean"]) .nav-links li + li { border-top-color: rgba(11, 179, 205, 0.1); }
+}
+:where(html[data-theme="ocean"]) .menu-btn { background: rgba(255, 255, 255, 0.04); border-color: rgba(11, 179, 205, 0.24); }
+:where(html[data-theme="ocean"]) .nav-backdrop { background: rgba(4, 8, 9, 0.6); }
+:where(html[data-theme="ocean"]) .foot-grid a:hover { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .lc { border: 1px solid rgba(11, 179, 205, 0.2); background: #0D1819; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), var(--glow); }
+:where(html[data-theme="ocean"]) .lc-head, :where(html[data-theme="ocean"]) .lc header { background: linear-gradient(120deg, rgba(6, 221, 197, 0.12), rgba(10, 106, 159, 0.16)); }
+:where(html[data-theme="ocean"]) .toast { background: #152629; border: 1px solid rgba(11, 179, 205, 0.24); }
+:where(html[data-theme="ocean"]) .acc-note { border: 1px solid rgba(11, 179, 205, 0.2); }
+:where(html[data-theme="ocean"]) .acc-note b { color: #C0E5F5; }
+:where(html[data-theme="ocean"]) .nav-svc-btn:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .nsp-col a svg { stroke: #08E5D8; }
+:where(html[data-theme="ocean"]) .nsp-col a:hover, :where(html[data-theme="ocean"]) .nsp-col a:focus-visible { background: rgba(7, 126, 140, 0.12); }
+:where(html[data-theme="ocean"]) .nav-links .nsp-col li a:not(.btn)[aria-current="page"] { background: rgba(7, 126, 140, 0.16); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .nav-links li a.nsp-all:not(.btn) { border-top: 1px solid rgba(11, 179, 205, 0.14); color: #08E5D8; }
+@media (min-width: 901px) {
+  :where(html[data-theme="ocean"]) .nav-svc-panel { background: #0D1819; border: 1px solid rgba(11, 179, 205, 0.2); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.3); }
+}
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .nav-svc-btn { border-bottom: 1px solid rgba(11, 179, 205, 0.1); }
+  :where(html[data-theme="ocean"]) .nav-svc-panel { border-bottom: 1px solid rgba(11, 179, 205, 0.1); }
+}
+:where(html[data-theme="ocean"]) .promo-card { border: 1px solid rgba(11, 179, 205, 0.18); background: #0A1213; box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) a.promo-card:hover { border-color: rgba(8, 229, 216, 0.6); }
+:where(html[data-theme="ocean"]) a.promo-card:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .work-pic { background: #0A1213; border-bottom: 1px solid rgba(11, 179, 205, 0.14); }
+:where(html[data-theme="ocean"]) .rv-photo { background: #0A1213; border: 1px solid rgba(11, 179, 205, 0.25); }
+
+/* ---- hx.css ---- */
+:root:where([data-theme="ocean"]) { --hx-bg: #060A0B; --hx-ink: #F6FDFD; --hx-mute: #95C4CA; --hx-faint: #81A9AE; --hx-c: #06DDC5; --hx-b: #077E8C; --hx-v: #0A6A9F; --hx-grad: linear-gradient(120deg, #06DDC5 0%, #077E8C 52%, #0A6A9F 100%); --hx-panel: linear-gradient(180deg, rgba(15, 37, 41, 0.55), rgba(13, 24, 25, 0.9)); --hx-line: rgba(11, 179, 205, 0.16); --hx-line2: rgba(11, 179, 205, 0.3); }
+:where(html[data-theme="ocean"]) body { background: radial-gradient(1200px 700px at 85% -10%, rgba(7, 126, 140, 0.14), transparent 60%), radial-gradient(900px 600px at -10% 40%, rgba(10, 106, 159, 0.08), transparent 60%), var(--hx-bg); }
+:where(html[data-theme="ocean"]) .btn-primary { color: #FFFFFF !important; box-shadow: 0 16px 40px -18px rgba(7, 126, 140, 0.9); }
+@media (hover: hover) {
+  :where(html[data-theme="ocean"]) .btn-primary:hover { box-shadow: 0 22px 46px -18px rgba(10, 106, 159, 0.9); }
+}
+:where(html[data-theme="ocean"]) .hx-links { background: rgba(15, 27, 29, 0.55); }
+:where(html[data-theme="ocean"]) .hx-links > li > a:hover, :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+:where(html[data-theme="ocean"]) .hx-links > li > a[aria-current="page"], :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn[aria-current="page"] { color: #FFFFFF; background: rgba(7, 126, 140, 0.2); box-shadow: inset 0 0 0 1px rgba(8, 229, 216, 0.35); }
+:where(html[data-theme="ocean"]) .hx-acc { background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .hx-acc:hover { border-color: rgba(8, 229, 216, 0.6); background: rgba(7, 126, 140, 0.1); }
+:where(html[data-theme="ocean"]) .site-header.scrolled .hx-links { background: rgba(10, 18, 20, 0.85); }
+:where(html[data-theme="ocean"]) .hx-head::before { background: linear-gradient(180deg, rgba(6, 10, 11, 0.92), rgba(6, 10, 11, 0)); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .hx-wa { color: #FFFFFF; }
+  :where(html[data-theme="ocean"]) .hx-dock { background: rgba(11, 20, 22, 0.9); box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+  :where(html[data-theme="ocean"]) .hx-dock > [aria-current="page"], :where(html[data-theme="ocean"]) .hx-dock > [aria-expanded="true"] { color: #FFFFFF; }
+  :where(html[data-theme="ocean"]) .hx-hex { color: #FFFFFF; filter: drop-shadow(0 10px 18px rgba(7, 126, 140, 0.6)); }
+  :where(html[data-theme="ocean"]) .hx-sheet-scrim { background: rgba(3, 7, 7, 0.65); }
+  :where(html[data-theme="ocean"]) .hx-sheet-card { background: #0D1819; box-shadow: 0 -30px 60px -20px rgba(0, 0, 0, 0.9); }
+  :where(html[data-theme="ocean"]) .hx-sheet-grip { background: rgba(11, 179, 205, 0.35); }
+  :where(html[data-theme="ocean"]) .hx-sheet-x { background: rgba(255, 255, 255, 0.04); color: #FFFFFF; }
+  :where(html[data-theme="ocean"]) .hx-sheet .nsp-col a:active, :where(html[data-theme="ocean"]) .hx-sheet .nsp-col a[aria-current="page"] { background: rgba(7, 126, 140, 0.16); }
+  :where(html[data-theme="ocean"]) .hx-sheet .nsp-col a svg { stroke: #08E5D8; }
+  :where(html[data-theme="ocean"]) .hx-sheet .nsp-all { color: #08E5D8; }
+}
+:where(html[data-theme="ocean"]) .hx-more { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .hx-grid { background-image: linear-gradient(rgba(11, 179, 205, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 179, 205, 0.07) 1px, transparent 1px); -webkit-mask-image: radial-gradient(70% 60% at 65% 45%, #000000, transparent 75%); mask-image: radial-gradient(70% 60% at 65% 45%, #000000, transparent 75%); }
+:where(html[data-theme="ocean"]) .hx-orb.o1 { background: radial-gradient(circle, rgba(6, 221, 197, 0.45), transparent 65%); }
+:where(html[data-theme="ocean"]) .hx-orb.o2 { background: radial-gradient(circle, rgba(10, 106, 159, 0.45), transparent 65%); }
+:where(html[data-theme="ocean"]) .hx-need { background: rgba(13, 24, 25, 0.7); }
+:where(html[data-theme="ocean"]) .hx-need-q { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .hx-chip { background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .hx-chip:hover { border-color: rgba(6, 221, 197, 0.7); background: rgba(6, 221, 197, 0.1); }
+:where(html[data-theme="ocean"]) .hx-facts b { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .hx-stage .video-frame { background: radial-gradient(circle at 50% 45%, rgba(7, 126, 140, 0.3), rgba(6, 10, 11, 0) 70%); }
+:where(html[data-theme="ocean"]) .hx-ring { border: 1px solid rgba(8, 229, 216, 0.22); }
+:where(html[data-theme="ocean"]) .hx-ring.r2 { border-color: rgba(10, 106, 159, 0.3); }
+:where(html[data-theme="ocean"]) .hx-tile::before { -webkit-mask: linear-gradient(#000000 0 0) content-box, linear-gradient(#000000 0 0); }
+:where(html[data-theme="ocean"]) .hx-tile:hover { box-shadow: 0 30px 60px -30px rgba(7, 126, 140, 0.7); }
+:where(html[data-theme="ocean"]) .hx-tile:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .hx-tile-t p span { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .hx-go { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .hx-tile:hover .hx-go { background: rgba(7, 126, 140, 0.3); }
+:where(html[data-theme="ocean"]) .mk-phone { background: #0E1C1F; border: 2px solid rgba(11, 179, 205, 0.35); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(6, 221, 197, 0.5); }
+:where(html[data-theme="ocean"]) .mk-bar { background: rgba(11, 179, 205, 0.3); }
+:where(html[data-theme="ocean"]) .mk-hello i { background: rgba(246, 253, 253, 0.85); }
+:where(html[data-theme="ocean"]) .mk-hello i + i { background: rgba(11, 179, 205, 0.35); }
+:where(html[data-theme="ocean"]) .mk-cards i { background: linear-gradient(120deg, rgba(6, 221, 197, 0.22), rgba(10, 106, 159, 0.22)); border: 1px solid rgba(11, 179, 205, 0.2); }
+:where(html[data-theme="ocean"]) .mk-browser { background: #0E1C1F; border: 1px solid rgba(11, 179, 205, 0.3); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .mk-dots { border-bottom: 1px solid rgba(11, 179, 205, 0.15); }
+:where(html[data-theme="ocean"]) .mk-dots i { background: rgba(11, 179, 205, 0.4); }
+:where(html[data-theme="ocean"]) .mk-hero i { background: rgba(246, 253, 253, 0.85); }
+:where(html[data-theme="ocean"]) .mk-hero i + i { background: rgba(11, 179, 205, 0.35); }
+:where(html[data-theme="ocean"]) .mk-row i { background: rgba(11, 179, 205, 0.12); }
+:where(html[data-theme="ocean"]) .mk-bars { background: #0E1C1F; border: 1px solid rgba(11, 179, 205, 0.25); }
+:where(html[data-theme="ocean"]) .mk-bars i { background: linear-gradient(180deg, #06DDC5, #077E8C); }
+:where(html[data-theme="ocean"]) .mk-bars i:nth-child(4) { background: linear-gradient(180deg, #0A6A9F, #077E8C); }
+:where(html[data-theme="ocean"]) .mk-kpi i { background: rgba(11, 179, 205, 0.12); border: 1px solid rgba(11, 179, 205, 0.18); }
+:where(html[data-theme="ocean"]) .mk-chat .q { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .mk-chat .a { background: #152629; border: 1px solid rgba(11, 179, 205, 0.25); }
+:where(html[data-theme="ocean"]) .mk-chat .a i { background: #08E5D8; }
+:where(html[data-theme="ocean"]) .mk-swatch i { background: #06DDC5; box-shadow: 0 10px 30px -10px #06DDC5; }
+:where(html[data-theme="ocean"]) .mk-swatch i:nth-child(2) { background: #077E8C; box-shadow: 0 10px 30px -10px #077E8C; }
+:where(html[data-theme="ocean"]) .mk-swatch i:nth-child(3) { background: #0A6A9F; box-shadow: 0 10px 30px -10px #0A6A9F; }
+:where(html[data-theme="ocean"]) .mk-up { background: #0E1C1F; border: 1px solid rgba(11, 179, 205, 0.25); }
+:where(html[data-theme="ocean"]) .mk-up span { background: rgba(75, 227, 166, 0.14); }
+:where(html[data-theme="ocean"]) .pk-view { background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .pk-view:hover, :where(html[data-theme="ocean"]) .pk-view[aria-pressed="true"] { border-color: rgba(8, 229, 216, 0.6); background: rgba(7, 126, 140, 0.12); }
+:where(html[data-theme="ocean"]) .pkc.hot { background: linear-gradient(#0E1B1D, #0E1B1D) padding-box, var(--hx-grad) border-box; box-shadow: 0 30px 70px -36px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .pkc-badge { color: #FFFFFF; box-shadow: 0 8px 20px -8px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .pkc-price b { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkc-price i { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .pkc-meta li { background: rgba(7, 126, 140, 0.1); border: 1px solid rgba(11, 179, 205, 0.2); color: #D6F6F8; }
+:where(html[data-theme="ocean"]) .pkc-inc svg { background: rgba(6, 221, 197, 0.14); stroke: #08E5D8; }
+:where(html[data-theme="ocean"]) .pkc-more summary { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .pkc-more summary::after { border: 1px solid rgba(8, 229, 216, 0.4); }
+:where(html[data-theme="ocean"]) .pkc-ex { background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .pkc.fit { box-shadow: 0 0 0 2px rgba(6, 221, 197, 0.7), 0 30px 70px -30px rgba(6, 221, 197, 0.6); }
+:where(html[data-theme="ocean"]) .pk-table-wrap { background: rgba(10, 18, 20, 0.8); }
+:where(html[data-theme="ocean"]) .pk-table thead th { background: #0E1B1D; }
+:where(html[data-theme="ocean"]) .pk-table thead th a { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .pk-table thead th.hot { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .pk-table tbody tr:first-child td { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-switch { background: rgba(13, 24, 25, 0.75); }
+:where(html[data-theme="ocean"]) .pk-switch button:hover { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-switch button[aria-selected="true"] { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-switch button:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .pk-ic { background: rgba(11, 179, 205, 0.1); }
+:where(html[data-theme="ocean"]) .pk-switch button[aria-selected="true"] .pk-ic { background: rgba(255, 255, 255, 0.16); }
+:where(html[data-theme="ocean"]) .pk-ind { box-shadow: 0 14px 30px -14px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .pk-finder { border: 1px dashed rgba(8, 229, 216, 0.3); background: rgba(6, 221, 197, 0.04); }
+:where(html[data-theme="ocean"]) .pk-f-opts button:hover { border-color: rgba(8, 229, 216, 0.6); }
+:where(html[data-theme="ocean"]) .pk-f-opts button[aria-pressed="true"] { background: rgba(6, 221, 197, 0.16); border-color: #06DDC5; color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-f-out b { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .hx-close { background: radial-gradient(80% 120% at 50% 0%, rgba(7, 126, 140, 0.35), transparent 60%), linear-gradient(180deg, #12272B, #0A1416); }
+:where(html[data-theme="ocean"]) .hx-close-mark { filter: drop-shadow(0 0 30px rgba(6, 221, 197, 0.6)); }
+:where(html[data-theme="ocean"]) .hx-foot { background: linear-gradient(180deg, rgba(13, 24, 25, 0.6), #060A0B); }
+:where(html[data-theme="ocean"]) .hx-foot .foot-grid a:hover { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .acc-one::before { background: radial-gradient(closest-side, rgba(7, 126, 140, 0.35), transparent); }
+:where(html[data-theme="ocean"]) .acc-mark { background: rgba(13, 24, 25, 0.9); }
+:where(html[data-theme="ocean"]) .acc-who { background: rgba(6, 221, 197, 0.06); border: 1px solid rgba(6, 221, 197, 0.25); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .est-bar { box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9); }
+}
+:where(html[data-theme="ocean"]) .hx-head::before { background: rgba(8, 15, 16, 0.62) !important; border-bottom: 1px solid rgba(11, 179, 205, 0.14); }
+:where(html[data-theme="ocean"]) .hx-head::after { background: linear-gradient(90deg, transparent, rgba(6, 221, 197, 0.55), rgba(10, 106, 159, 0.55), transparent); }
+:where(html[data-theme="ocean"]) .site-header.scrolled .hx-links { background: rgba(255, 255, 255, 0.04); }
+@media (min-width: 901px) {
+  :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel { background: linear-gradient(160deg, rgba(19, 46, 51, 0.55), rgba(10, 20, 22, 0.72)) !important; border: 1px solid rgba(173, 234, 242, 0.22) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 80px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.25) !important; }
+  :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel::after { background: radial-gradient(closest-side, rgba(6, 221, 197, 0.22), transparent); }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-h { color: #4ABDCB; }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-col li a { color: #F6FDFD !important; }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-col li a svg { background: rgba(6, 221, 197, 0.1); border: 1px solid rgba(8, 229, 216, 0.2); stroke: #08E5D8; }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-col li a:hover, :where(html[data-theme="ocean"]) .hx-links .nsp-col li a:focus-visible { background: rgba(255, 255, 255, 0.06); border-color: rgba(173, 234, 242, 0.2); }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-col li a:hover svg { background: linear-gradient(135deg, rgba(6, 221, 197, 0.35), rgba(10, 106, 159, 0.35)); }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-col li a[aria-current="page"] { background: rgba(7, 126, 140, 0.18); border-color: rgba(8, 229, 216, 0.35); }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-all { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(173, 234, 242, 0.16); color: #08E5D8 !important; }
+  :where(html[data-theme="ocean"]) .hx-links .nsp-all:hover { background: rgba(7, 126, 140, 0.16); }
+}
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .hx-sheet-card { background: linear-gradient(170deg, rgba(19, 46, 51, 0.7), rgba(10, 20, 22, 0.9)) !important; border-top: 1px solid rgba(173, 234, 242, 0.3); }
+  :where(html[data-theme="ocean"]) .hx-dock { background: rgba(13, 25, 27, 0.62) !important; }
+}
+@media (min-width: 901px) {
+  :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel { background: linear-gradient(160deg, rgba(16, 40, 44, 0.88), rgba(9, 18, 20, 0.93)) !important; }
+}
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .hx-sheet-card { background: linear-gradient(170deg, rgba(16, 40, 44, 0.92), rgba(9, 18, 20, 0.96)) !important; }
+}
+@media (min-width: 901px) {
+  :where(html[data-theme="ocean"]) .hx-links { background: rgba(15, 27, 29, 0.82) !important; }
+  :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel { background: linear-gradient(160deg, rgba(18, 42, 47, 0.9), rgba(10, 20, 22, 0.96)) !important; }
+}
+:where(html[data-theme="ocean"]) .summary { background: radial-gradient(90% 60% at 50% 0%, rgba(7, 126, 140, 0.22), transparent 70%), linear-gradient(180deg, #12272B, #0A1416) !important; }
+:where(html[data-theme="ocean"]) .sum-check { background: linear-gradient(135deg, #1DD1B9, #06DDC5); }
+:where(html[data-theme="ocean"]) .sum-check svg { stroke: #071716; }
+:where(html[data-theme="ocean"]) .sum-ref { background: rgba(255, 255, 255, 0.04); }
+:where(html[data-theme="ocean"]) .sum-ref .ref { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .sum-steps li::before { background: rgba(11, 179, 205, 0.12); }
+:where(html[data-theme="ocean"]) .sum-steps li.done::before { color: #071716; background: #1DD1B9; }
+:where(html[data-theme="ocean"]) .sum-details summary::after { color: #08E5D8; }
+:where(html[data-theme="ocean"]) .sx-bar::before { background: rgba(8, 15, 16, 0.72); border-block: 1px solid rgba(11, 179, 205, 0.12); }
+:where(html[data-theme="ocean"]) .sx-tabs { background: linear-gradient(160deg, rgba(19, 46, 51, 0.55), rgba(10, 20, 22, 0.7)); border: 1px solid rgba(173, 234, 242, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+:where(html[data-theme="ocean"]) .sx-tabs button:hover { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sx-tabs button[aria-selected="true"] { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sx-tabs button:focus-visible { outline: 2px solid #08E5D8; }
+:where(html[data-theme="ocean"]) .sx-ind { box-shadow: 0 10px 24px -12px rgba(7, 126, 140, 0.9); }
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .sx-tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000000 14px, #000000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000000 14px, #000000 calc(100% - 14px), transparent); }
+}
+@media (max-width: 1024px) {
+  :where(html[data-theme="ocean"]) .pk-grid { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000000 var(--gutter), #000000 calc(100% - var(--gutter)), transparent); mask-image: linear-gradient(90deg, transparent 0, #000000 var(--gutter), #000000 calc(100% - var(--gutter)), transparent); }
+  :where(html[data-theme="ocean"]) .pk-grid.at-start { -webkit-mask-image: linear-gradient(90deg, #000000 calc(100% - var(--gutter)), transparent); mask-image: linear-gradient(90deg, #000000 calc(100% - var(--gutter)), transparent); }
+  :where(html[data-theme="ocean"]) .pk-grid.at-end { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000000 var(--gutter)); mask-image: linear-gradient(90deg, transparent 0, #000000 var(--gutter)); }
+  :where(html[data-theme="ocean"]) .pk-dots button { background: rgba(11, 179, 205, 0.35); }
+}
+@media (max-width: 1024px) {
+  :where(html[data-theme="ocean"]) .pk-dots .pk-arr { background: rgba(255, 255, 255, 0.04); color: #FFFFFF; }
+  :where(html[data-theme="ocean"]) .pk-dots .pk-arr:not(:disabled):active { background: rgba(7, 126, 140, 0.25); }
+}
+:where(html[data-theme="ocean"]) .pk-table th[scope="row"], :where(html[data-theme="ocean"]) .pk-table thead th:first-child { background: #0E1B1D; box-shadow: 1px 0 0 var(--hx-line2), 10px 0 18px -12px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .pk-table thead th a { background: rgba(7, 126, 140, 0.16); border: 1px solid rgba(8, 229, 216, 0.35); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pk-table thead th.hot { background: linear-gradient(180deg, rgba(7, 126, 140, 0.22), #0E1B1D); }
+:where(html[data-theme="ocean"]) .pk-table tbody tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.025); }
+:where(html[data-theme="ocean"]) .pk-table tbody tr:first-child td { color: #08E5D8; }
+
+/* ---- pro.css ---- */
+:root:where([data-theme="ocean"]) { --pro-bg: #090C0C; --pro-s1: #0F1415; --pro-s2: #161E1F; --pro-s3: #1C2628; --pro-line: #212C2E; --pro-line2: #243335; --pro-fg: #EDF2F3; --pro-mute: #9AAFB1; --pro-faint: #748A8D; --pro-acc: #077E8C; --pro-acc-h: #088F9E; --pro-acc-soft: rgba(7, 126, 140, 0.12); --pro-acc-ink: #0BBECF; }
+:where(html[data-theme="ocean"]) ::selection { background: rgba(7, 126, 140, 0.35); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .btn-primary, :where(html[data-theme="ocean"]) .hx-cta { color: #FFFFFF !important; }
+@media (hover: hover) {
+  :where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa):hover { border-color: #334547 !important; }
+}
+:where(html[data-theme="ocean"]) .btn .arrow { background: rgba(255, 255, 255, 0.14) !important; }
+:where(html[data-theme="ocean"]) .hx-head::before { background: rgba(9, 12, 12, 0.86) !important; }
+@media (min-width: 901px) {
+  :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8) !important; }
+}
+@media (max-width: 900px) {
+  :where(html[data-theme="ocean"]) .hx-dock { background: rgba(11, 15, 15, 0.96) !important; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.9) !important; }
+}
+:where(html[data-theme="ocean"]) .q-card { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .q-live { box-shadow: 0 0 0 3px rgba(59, 201, 139, 0.18); }
+:where(html[data-theme="ocean"]) .mk-site em { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .mk-logo.l1 { background: #113234; }
+:where(html[data-theme="ocean"]) .mk-logo.l2 { color: #113234; }
+:where(html[data-theme="ocean"]) .mk-logo.l3 { background: #FFFFFF; color: #113234; }
+:where(html[data-theme="ocean"]) .pk-switch button[aria-selected="true"] .pk-ic { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sx-bar::before { background: rgba(9, 12, 12, 0.92) !important; }
+:where(html[data-theme="ocean"]) .input:focus { box-shadow: 0 0 0 3px rgba(7, 126, 140, 0.2) !important; }
+:where(html[data-theme="ocean"]) .wa-float { box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.8) !important; }
+
+/* ---- shop.css ---- */
+:where(html[data-theme="ocean"]) .hx-search { background: var(--pro-s2, #161E1F); border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .hx-search:focus-within { border-color: var(--pro-acc, #077E8C); box-shadow: 0 0 0 3px rgba(7, 126, 140, 0.2); }
+:where(html[data-theme="ocean"]) .hx-search input { color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .hx-search input::placeholder { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .hx-search button { background: var(--pro-acc, #077E8C); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .hx-cart { color: var(--pro-fg, #EDF2F3); border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .hx-cart:hover { border-color: rgba(8, 229, 216, 0.6); background: rgba(7, 126, 140, 0.1); }
+:where(html[data-theme="ocean"]) .hx-cart-n { color: #FFFFFF; box-shadow: 0 0 0 2px var(--pro-bg, #090C0C); }
+:where(html[data-theme="ocean"]) .shop-h a { color: var(--pro-acc-ink, #0BBECF); }
+:where(html[data-theme="ocean"]) .shop-h p { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .sb { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .sb-slide { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--t2) 55%, transparent), transparent 60%), linear-gradient(120deg, color-mix(in srgb, var(--t1) 40%, #0E1A1B), #0E1A1B 70%); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sb-slide .sb-k { color: rgba(255, 255, 255, 0.75); }
+:where(html[data-theme="ocean"]) .sb-slide p { color: rgba(255, 255, 255, 0.8); }
+:where(html[data-theme="ocean"]) .sb-slide .sb-go { background: #FFFFFF; color: #0E1A1B; }
+:where(html[data-theme="ocean"]) .sb-dots button { background: rgba(255, 255, 255, 0.35); }
+:where(html[data-theme="ocean"]) .sb-dots button[aria-current="true"] { background: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sb-mini { color: #FFFFFF; background: linear-gradient(135deg, color-mix(in srgb, var(--t1) 55%, #0E1A1B), color-mix(in srgb, var(--t2) 40%, #0E1A1B)); border: 1px solid rgba(255, 255, 255, 0.08); }
+:where(html[data-theme="ocean"]) .sb-mini span { color: rgba(255, 255, 255, 0.82); }
+:where(html[data-theme="ocean"]) .shop-trust div { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .shop-trust svg { stroke: var(--pro-acc-ink, #0BBECF); }
+:where(html[data-theme="ocean"]) .shop-trust b { color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .sp-cat { color: var(--pro-fg, #EDF2F3); background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .sp-cat:hover { border-color: rgba(8, 229, 216, 0.45); }
+:where(html[data-theme="ocean"]) .sp-cat[aria-current="true"] { border-color: var(--pro-acc, #077E8C); background: rgba(7, 126, 140, 0.12); }
+:where(html[data-theme="ocean"]) .sp-cat-ic svg { stroke: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sp-card { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .sp-card:hover { border-color: rgba(8, 229, 216, 0.4); box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .sp-badge { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .sp-meta { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .sp-tile { background: radial-gradient(90% 90% at 80% 10%, color-mix(in srgb, var(--t2) 70%, transparent), transparent 70%), linear-gradient(135deg, var(--t1), color-mix(in srgb, var(--t1) 35%, #0E1A1B)); }
+:where(html[data-theme="ocean"]) .sp-tile .sp-hex { stroke: rgba(255, 255, 255, 0.22); }
+:where(html[data-theme="ocean"]) .sp-tile .sp-ico { stroke: #FFFFFF; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35)); }
+:where(html[data-theme="ocean"]) .sp-tile .sp-tcat { color: rgba(255, 255, 255, 0.85); }
+:where(html[data-theme="ocean"]) .shop-side { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .shop-side h2 { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .shop-side a { color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .shop-side a:hover { background: rgba(255, 255, 255, 0.05); }
+:where(html[data-theme="ocean"]) .shop-side a[aria-current="true"] { background: rgba(7, 126, 140, 0.16); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .shop-side a small { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .shop-sort { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .shop-sort select { background: var(--pro-s2, #161E1F); color: var(--pro-fg, #EDF2F3); border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .shop-chips a { border: 1px solid var(--pro-line2, #243335); color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .shop-chips a[aria-current="true"] { background: var(--pro-acc, #077E8C); border-color: var(--pro-acc, #077E8C); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .shop-empty { border: 1px dashed var(--pro-line2, #243335); color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .pd-cat { color: var(--pro-acc-ink, #0BBECF); }
+:where(html[data-theme="ocean"]) .pd-badge { background: rgba(249, 115, 22, 0.15); }
+:where(html[data-theme="ocean"]) .pd-price { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .pd-price p { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .pd-facts div { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .pd-facts dt { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .pd-blurb { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .pd-qty { border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .pd-qty button { color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .pd-qty button:hover { background: rgba(255, 255, 255, 0.06); }
+:where(html[data-theme="ocean"]) .pd-qty input { border-inline: 1px solid var(--pro-line2, #243335); color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .btn-buy { color: #FFFFFF !important; }
+:where(html[data-theme="ocean"]) .pd-box { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .pd-box li { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .pd-box p { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .pd-note { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .cart-item { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .cart-rm { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .cart-sum { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .cart-sum dl div { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .cart-sum dl div b { color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .cart-sum .cart-due { border-top: 1px solid var(--pro-line2, #243335); color: var(--pro-fg, #EDF2F3); }
+:where(html[data-theme="ocean"]) .co .hint { color: var(--pro-faint, #748A8D); }
+:where(html[data-theme="ocean"]) .co-opt { border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .co-opt:has(input:checked) { border-color: var(--pro-acc, #077E8C); background: rgba(7, 126, 140, 0.1); }
+:where(html[data-theme="ocean"]) .co-opt input { accent-color: var(--pro-acc, #077E8C); }
+:where(html[data-theme="ocean"]) .co-opt span { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .co-done { background: var(--pro-s1, #0F1415); border: 1px solid var(--pro-line, #212C2E); }
+:where(html[data-theme="ocean"]) .co-done .co-ref { background: var(--pro-s2, #161E1F); }
+:where(html[data-theme="ocean"]) .co-bank { background: var(--pro-s2, #161E1F); border: 1px solid var(--pro-line2, #243335); }
+:where(html[data-theme="ocean"]) .co-bank div span { color: var(--pro-mute, #9AAFB1); }
+:where(html[data-theme="ocean"]) .btn-primary.btn-buy { color: #FFFFFF !important; }
+
+/* ---- glass.css ---- */
+:root:where([data-theme="ocean"]) { --gl-ground: #091315; --gl-1: rgba(255, 255, 255, 0.055); --gl-2: rgba(255, 255, 255, 0.085); --gl-3: rgba(255, 255, 255, 0.12); --gl-rim: rgba(255, 255, 255, 0.11); --gl-rim2: rgba(255, 255, 255, 0.18); --gl-hi: inset 0 1px 0 rgba(255, 255, 255, 0.1); --gl-shadow: 0 18px 50px -28px rgba(0, 0, 0, 0.85); --pro-line: rgba(255, 255, 255, 0.08); }
+html:where([data-theme="ocean"])::before { background:
+    radial-gradient(60vmax 50vmax at 8% -10%, rgba(18, 116, 126, 0.3), transparent 60%),
+    radial-gradient(50vmax 45vmax at 100% 10%, rgba(22, 108, 155, 0.22), transparent 62%),
+    radial-gradient(55vmax 45vmax at 50% 110%, rgba(11, 186, 167, 0.16), transparent 60%),
+    var(--gl-ground); }
+:where(html[data-theme="ocean"]) option { background: #112123; color: #EDF2F3; }
+:where(html[data-theme="ocean"]) .site-header .hx-nav { background: rgba(18, 34, 36, 0.55); }
+:where(html[data-theme="ocean"]) .site-header.scrolled .hx-nav { background: rgba(13, 25, 27, 0.72); }
+:where(html[data-theme="ocean"]) .hx-links { background: rgba(255, 255, 255, 0.04) !important; border: 1px solid rgba(255, 255, 255, 0.06) !important; }
+:where(html[data-theme="ocean"]) .site-header.scrolled .hx-links { background: rgba(255, 255, 255, 0.04) !important; }
+:where(html[data-theme="ocean"]) .hx-links > li > a, :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn { color: rgba(237, 242, 243, 0.78) !important; }
+:where(html[data-theme="ocean"]) .hx-links > li > a:hover, :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn:hover { color: #FFFFFF !important; }
+:where(html[data-theme="ocean"]) .hx-links > li > a[aria-current="page"], :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn[aria-current="page"], :where(html[data-theme="ocean"]) .hx-links .nav-svc-btn[aria-expanded="true"] { color: #0E1B1D !important; }
+:where(html[data-theme="ocean"]) .hx-ind { background: linear-gradient(180deg, #FFFFFF, #EBF4F5); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.06); }
+:where(html[data-theme="ocean"]) .hx-links[data-pill="1"] > li > a:not(.pill-on), :where(html[data-theme="ocean"]) .hx-links[data-pill="1"] .nav-svc-btn:not(.pill-on) { color: rgba(237, 242, 243, 0.78) !important; }
+:where(html[data-theme="ocean"]) .hx-links[data-pill="1"] .pill-on { color: #0E1B1D !important; }
+:where(html[data-theme="ocean"]) .hx-search { background: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+:where(html[data-theme="ocean"]) .hx-acc, :where(html[data-theme="ocean"]) .hx-cart { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+:where(html[data-theme="ocean"]) .hx-cta { background: linear-gradient(180deg, #077E8C, #196770) !important; box-shadow: 0 8px 22px -10px rgba(7, 126, 140, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important; }
+:where(html[data-theme="ocean"]) .hx-links .nav-svc-panel { background: rgba(15, 30, 33, 0.95) !important; box-shadow: var(--gl-hi), 0 30px 80px -30px rgba(0, 0, 0, 0.9) !important; }
+:where(html[data-theme="ocean"]) .hx-links .nsp-col li a:hover, :where(html[data-theme="ocean"]) .hx-links .nsp-col li a:focus-visible { background: rgba(255, 255, 255, 0.07) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+:where(html[data-theme="ocean"]) .hx-links .nsp-col li a svg { background: rgba(255, 255, 255, 0.07) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+:where(html[data-theme="ocean"]) .nsp-t b { color: #F6FDFD; }
+:where(html[data-theme="ocean"]) .nsp-t small { color: rgba(205, 227, 230, 0.7); }
+:where(html[data-theme="ocean"]) .hx-links .nsp-h { color: rgba(82, 189, 201, 0.75) !important; }
+:where(html[data-theme="ocean"]) .sp-card, :where(html[data-theme="ocean"]) .sp-cat, :where(html[data-theme="ocean"]) .shop-trust div, :where(html[data-theme="ocean"]) .shop-side, :where(html[data-theme="ocean"]) .pd-box, :where(html[data-theme="ocean"]) .pd-price, :where(html[data-theme="ocean"]) .pd-facts div, :where(html[data-theme="ocean"]) .cart-item, :where(html[data-theme="ocean"]) .cart-sum, :where(html[data-theme="ocean"]) .co-done, :where(html[data-theme="ocean"]) .co-bank, :where(html[data-theme="ocean"]) .acc-card, :where(html[data-theme="ocean"]) .acc-proj, :where(html[data-theme="ocean"]) .term, :where(html[data-theme="ocean"]) .pkc, :where(html[data-theme="ocean"]) .summary, :where(html[data-theme="ocean"]) .est-bar, :where(html[data-theme="ocean"]) .opt-box, :where(html[data-theme="ocean"]) .svc-box, :where(html[data-theme="ocean"]) .faq details, :where(html[data-theme="ocean"]) .faq-list details, :where(html[data-theme="ocean"]) .tl-body, :where(html[data-theme="ocean"]) .work-card, :where(html[data-theme="ocean"]) .review, :where(html[data-theme="ocean"]) .shop-empty, :where(html[data-theme="ocean"]) .pk-fees, :where(html[data-theme="ocean"]) .pk-table-wrap, :where(html[data-theme="ocean"]) .ad-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035)) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .sp-card:hover, :where(html[data-theme="ocean"]) .sp-cat:hover, :where(html[data-theme="ocean"]) .pkc:hover { border-color: rgba(173, 235, 242, 0.35) !important; background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)) !important; box-shadow: var(--gl-hi), 0 24px 60px -30px rgba(7, 126, 140, 0.55) !important; }
+}
+:where(html[data-theme="ocean"]) .sp-cat { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)) !important; }
+:where(html[data-theme="ocean"]) .sb, :where(html[data-theme="ocean"]) .sb-mini { border-color: rgba(255, 255, 255, 0.12) !important; }
+:where(html[data-theme="ocean"]) .input, :where(html[data-theme="ocean"]) input.input, :where(html[data-theme="ocean"]) select.input, :where(html[data-theme="ocean"]) textarea.input, :where(html[data-theme="ocean"]) .hx-search input { background-color: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #EDF2F3; }
+:where(html[data-theme="ocean"]) .input:focus, :where(html[data-theme="ocean"]) input.input:focus, :where(html[data-theme="ocean"]) select.input:focus, :where(html[data-theme="ocean"]) textarea.input:focus { border-color: rgba(10, 164, 182, 0.7) !important; box-shadow: 0 0 0 4px rgba(7, 126, 140, 0.18) !important; background-color: rgba(255, 255, 255, 0.07) !important; }
+:where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa) { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.14) !important; }
+@media (hover: hover) {
+  :where(html[data-theme="ocean"]) .btn:not(.btn-primary):not(.btn-wa):hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 255, 255, 0.22) !important; }
+}
+:where(html[data-theme="ocean"]) .btn-primary:not(.btn-buy) { background: linear-gradient(180deg, #088896, #196770) !important; box-shadow: 0 10px 26px -12px rgba(7, 126, 140, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important; }
+:where(html[data-theme="ocean"]) .btn-primary.btn-buy { box-shadow: 0 10px 26px -12px rgba(249, 115, 22, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important; }
+:where(html[data-theme="ocean"]) .sx-tabs { background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+:where(html[data-theme="ocean"]) .sx-tabs [role=tab][aria-selected="true"] { color: #0E1B1D !important; }
+:where(html[data-theme="ocean"]) .sx-ind { background: linear-gradient(180deg, #FFFFFF, #EBF4F5) !important; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6) !important; }
+:where(html[data-theme="ocean"]) .hx-dock { background: rgba(18, 34, 36, 0.62) !important; box-shadow: var(--gl-hi), 0 20px 50px -20px rgba(0, 0, 0, 0.9) !important; }
+:where(html[data-theme="ocean"]) .hx-sheet-card { background: rgba(18, 34, 36, 0.78) !important; }
+:where(html[data-theme="ocean"]) .hx-sheet .nsp-col li a svg { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); }
+:where(html[data-theme="ocean"]) .toast, :where(html[data-theme="ocean"]) .shop-toast { background: rgba(18, 34, 36, 0.8) !important; }
+:where(html[data-theme="ocean"]) .notice-bar { background: linear-gradient(90deg, rgba(7, 126, 140, 0.85), rgba(22, 108, 155, 0.8)) !important; }
+:where(html[data-theme="ocean"]) .site-footer.hx-foot { background: rgba(255, 255, 255, 0.02) !important; border-top: 1px solid rgba(255, 255, 255, 0.08) !important; }
+:where(html[data-theme="ocean"]) .acc-kind { color: #EAF9FB; background: color-mix(in srgb, var(--k, #8CAEB0) 18%, transparent); border: 1px solid color-mix(in srgb, var(--k, #8CAEB0) 40%, transparent); }
+:where(html[data-theme="ocean"]) .acc-kind i, :where(html[data-theme="ocean"]) .acc-kinds i { background: var(--k, #8CAEB0); box-shadow: 0 0 10px var(--k, #8CAEB0); }
+:where(html[data-theme="ocean"]) .acc-proj::before { background: var(--k, #8CAEB0); }
+:where(html[data-theme="ocean"]) .acc-kinds button { color: rgba(237, 242, 243, 0.85); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+:where(html[data-theme="ocean"]) .acc-kinds button small { color: rgba(205, 227, 230, 0.6); }
+:where(html[data-theme="ocean"]) .acc-kinds button[aria-pressed="true"] { background: #FFFFFF; color: #0E1B1D; border-color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .acc-kinds button[aria-pressed="true"] small { color: rgba(14, 27, 29, 0.55); }
+:where(html[data-theme="ocean"]) .acc-preview { border: 1px solid color-mix(in srgb, var(--k, #8CAEB0) 45%, rgba(255, 255, 255, 0.1)); background: linear-gradient(135deg, color-mix(in srgb, var(--k, #8CAEB0) 16%, transparent), rgba(255, 255, 255, 0.03)); }
+:where(html[data-theme="ocean"]) .acc-pv-bar { background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+:where(html[data-theme="ocean"]) .acc-pv-bar i { background: rgba(255, 255, 255, 0.25); }
+:where(html[data-theme="ocean"]) .acc-pv-bar span { background: rgba(255, 255, 255, 0.07); color: rgba(224, 243, 246, 0.85); }
+:where(html[data-theme="ocean"]) .acc-pv-body p { color: rgba(214, 233, 236, 0.82); }
+:where(html[data-theme="ocean"]) .acc-pv-body p b { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .acc-pv-adm { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
+:where(html[data-theme="ocean"]) .acc-pv-shot { background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+:where(html[data-theme="ocean"]) a.acc-pv-shot::after { background: rgba(11, 23, 25, 0.6); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .acc-pv-wait { color: rgba(205, 227, 230, 0.75); background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.14); }
+:where(html[data-theme="ocean"]) .acc-pv-wait i { background: var(--k, #8CAEB0); }
+:where(html[data-theme="ocean"]) .acc-tabs2 { background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+:where(html[data-theme="ocean"]) .acc-tabs2 [role=tab][aria-selected="true"] { background: linear-gradient(180deg, #FFFFFF, #EBF4F5) !important; color: #0E1B1D !important; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6) !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(html[data-theme="ocean"]) .site-header .hx-nav, :where(html[data-theme="ocean"]) .hx-links .nav-svc-panel, :where(html[data-theme="ocean"]) .hx-dock, :where(html[data-theme="ocean"]) .hx-sheet-card, :where(html[data-theme="ocean"]) .toast { background: rgba(15, 29, 31, 0.96) !important; }
+}
+
+/* ---- story.css ---- */
+:root:where([data-theme="ocean"]) { --lx-mute: rgba(243, 243, 243, 0.68); --lx-faint: rgba(243, 243, 243, 0.5); --lx-glass: rgba(255, 255, 255, 0.055); --lx-glass-2: rgba(255, 255, 255, 0.085); --lx-glass-3: rgba(255, 255, 255, 0.12); --lx-edge: rgba(255, 255, 255, 0.11); --lx-edge-2: rgba(255, 255, 255, 0.18); --lx-ice: #ABF3EE; --lx-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 50px -28px rgba(0, 0, 0, 0.85); }
+:where(html[data-theme="ocean"]) .lx-specs li, :where(html[data-theme="ocean"]) .lx-quote .q-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)) !important; }
+:where(html[data-theme="ocean"]) .lx-light .l1 { background: radial-gradient(circle, rgba(6, 221, 197, 0.4), transparent 62%); }
+:where(html[data-theme="ocean"]) .lx-light .l2 { background: radial-gradient(circle, rgba(7, 126, 140, 0.35), transparent 62%); }
+:where(html[data-theme="ocean"]) .lx-light .l3 { background: radial-gradient(circle, rgba(10, 106, 159, 0.32), transparent 62%); }
+:where(html[data-theme="ocean"]) .lx-floor { background-image: linear-gradient(rgba(171, 243, 238, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(171, 243, 238, 0.14) 1px, transparent 1px); -webkit-mask-image: linear-gradient(0deg, #000000 10%, transparent 90%); mask-image: linear-gradient(0deg, #000000 10%, transparent 90%); }
+:where(html[data-theme="ocean"]) .lx-bar { background: rgba(15, 22, 23, 0.55); }
+:where(html[data-theme="ocean"]) .lx-chip:hover, :where(html[data-theme="ocean"]) .lx-chip:focus-visible { color: #080A0A; }
+:where(html[data-theme="ocean"]) .lx-chip:hover small, :where(html[data-theme="ocean"]) .lx-chip:focus-visible small { color: rgba(8, 10, 10, 0.6); }
+:where(html[data-theme="ocean"]) .lx-story.is-pinned .lx-prog { background: rgba(255, 255, 255, 0.14); }
+:where(html[data-theme="ocean"]) .lx-wh.wh-on .w { color: rgba(243, 243, 243, 0.22); }
+:where(html[data-theme="ocean"]) .lx-quote .q-foot { background: rgba(0, 0, 0, 0.18) !important; }
+
+/* ---- iconfx.css ---- */
+:where(html[data-theme="ocean"]) .sp-cat-ic::after, :where(html[data-theme="ocean"]) .sp-tile::after, :where(html[data-theme="ocean"]) .pk-ic::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent); }
+
+/* ---- launch.css ---- */
+:where(html[data-theme="ocean"]) .hxl { --l-bg: #091315; --l-blue: #12747E; --l-cyan: #06D9C4; --l-violet: #166C9B; --l-fg: #F0FBFD; --l-mute: #9BBEC3; --l-faint: #75999E; --l-glass: rgba(255, 255, 255, 0.045); --l-rim: rgba(255, 255, 255, 0.11); }
+:where(html[data-theme="ocean"]) .hxl-glow.g1 { background: radial-gradient(circle, rgba(18, 116, 126, 0.55), transparent 65%); }
+:where(html[data-theme="ocean"]) .hxl-glow.g2 { background: radial-gradient(circle, rgba(22, 108, 155, 0.45), transparent 65%); }
+:where(html[data-theme="ocean"]) .hxl-glow.g3 { background: radial-gradient(circle, rgba(6, 217, 196, 0.22), transparent 65%); }
+:where(html[data-theme="ocean"]) .hxl-grid { background-image: linear-gradient(rgba(11, 180, 211, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 180, 211, 0.05) 1px, transparent 1px); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000000 30%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000000 30%, transparent 80%); }
+:where(html[data-theme="ocean"]) .hxl-logo .logo-part { filter: drop-shadow(0 0 28px rgba(18, 116, 126, 0.55)) drop-shadow(0 0 60px rgba(22, 108, 155, 0.25)); }
+:where(html[data-theme="ocean"]) .hxl-kick { color: #C8F2F6; }
+:where(html[data-theme="ocean"]) .hxl-grad { background: linear-gradient(100deg, #0E8F98 0%, var(--l-cyan) 55%, #0DDCD3 100%); }
+:where(html[data-theme="ocean"]) .hxl-si { color: #E1F7FA; }
+:where(html[data-theme="ocean"]) .hxl-u { background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -24px rgba(0, 0, 0, 0.8); }
+:where(html[data-theme="ocean"]) .hxl-u::after { background: linear-gradient(90deg, transparent, rgba(6, 217, 196, 0.7), transparent); }
+:where(html[data-theme="ocean"]) .hxl-when { color: #CFF1F6; }
+:where(html[data-theme="ocean"]) .hxl-btn.pri { color: #FFFFFF; background: linear-gradient(135deg, var(--l-blue), #10ABA4 60%, var(--l-cyan)); box-shadow: 0 10px 30px -10px rgba(18, 116, 126, 0.8); }
+:where(html[data-theme="ocean"]) .hxl-btn.pri::before { background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-theme="ocean"]) .hxl-btn:hover { border-color: rgba(6, 217, 196, 0.45); background: rgba(255, 255, 255, 0.08); }
+  :where(html[data-theme="ocean"]) .hxl-btn.pri:hover { box-shadow: 0 16px 40px -12px rgba(6, 217, 196, 0.7); background: linear-gradient(135deg, var(--l-blue), #10ABA4 60%, var(--l-cyan)); }
+}
+:where(html[data-theme="ocean"]) .hxl-hex .h2 { stroke: rgba(6, 217, 196, 0.35); }
+:where(html[data-theme="ocean"]) .hxl-flash { background: radial-gradient(circle, rgba(6, 217, 196, 0.9), rgba(18, 116, 126, 0.4) 40%, transparent 70%); }
+:where(html[data-theme="ocean"]) .hxl-emblem .hxl-mark { filter: blur(10px) drop-shadow(0 0 30px rgba(18, 116, 126, 0.7)); }
+:where(html[data-theme="ocean"]) .hxl-name .hxl-word { filter: drop-shadow(0 0 24px rgba(18, 116, 126, 0.45)); }
+:where(html[data-theme="ocean"]) .hxl-tag { color: #ACE9F2; }
+:where(html[data-theme="ocean"]) .hxl-badge { background: rgba(20, 183, 161, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); }
+:where(html[data-theme="ocean"]) .hxl-badge::before { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+
+/* ---- extras.css ---- */
+:where(html[data-theme="ocean"]) .svc-stage .an-img { background: #091416; }
+:where(html[data-theme="ocean"]) .an-cap { background: rgba(11, 23, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); }
+:where(html[data-theme="ocean"]) .an-cap-ic { background: linear-gradient(135deg, #12747E, #166C9B); }
+:where(html[data-theme="ocean"]) .an-cap-ic svg { stroke: #FFFFFF; }
+:where(html[data-theme="ocean"]) .an-cap b { color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .an-cap small { color: rgba(225, 247, 250, 0.78); }
+:where(html[data-theme="ocean"]) .sp-tile.has-photo { background: #091416; }
+:where(html[data-theme="ocean"]) .sp-tile.has-photo::before { background: linear-gradient(180deg, rgba(5, 11, 12, 0) 45%, rgba(5, 11, 12, 0.78)); }
+:where(html[data-theme="ocean"]) .fv { border: 1px solid rgba(11, 179, 205, 0.3); background: rgba(8, 152, 165, 0.1); color: #DAF6F9; }
+:where(html[data-theme="ocean"]) .fv:hover { background: rgba(8, 152, 165, 0.2); border-color: rgba(11, 179, 205, 0.5); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .fv:focus-visible { outline: 2px solid #07F2DB; }
+:where(html[data-theme="ocean"]) .fv.on { border-color: rgba(7, 242, 219, 0.6); background: rgba(8, 152, 165, 0.22); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .fv-bar i { background: linear-gradient(90deg, #07F2DB, #0A83BB); }
+:where(html[data-theme="ocean"]) .hm-img { filter: drop-shadow(0 30px 60px rgba(19, 83, 94, 0.35)) brightness(calc(1 + var(--pop, 0) * .25)); }
+:where(html[data-theme="ocean"]) .hm-glare { background: radial-gradient(38% 38% at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.55), rgba(181, 244, 240, 0.16) 45%, transparent 70%); }
+:where(html[data-theme="ocean"]) .hm-glow { background: radial-gradient(closest-side, rgba(14, 195, 186, 0.42), rgba(22, 108, 155, 0.26) 55%, transparent); }
+:where(html[data-theme="ocean"]) .hm-shadow { background: radial-gradient(closest-side, rgba(7, 115, 130, 0.45), transparent); }
+:where(html[data-theme="ocean"]) .lx-obj.hm::after { border: 2px solid rgba(7, 242, 219, 0.7); }
+:where(html[data-theme="ocean"]) .fx-sheen { background: radial-gradient(320px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(9, 200, 203, 0.13), rgba(10, 142, 195, 0.06) 40%, transparent 70%); }
+:where(html[data-theme="ocean"]) .fx-lit { border-color: rgba(10, 192, 208, 0.32) !important; }
+:where(html[data-theme="ocean"]) .fx-rip { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12) 60%, transparent); }
+:where(html[data-theme="ocean"]) .fx-progress { background: linear-gradient(90deg, #0EC3BA, #167F9A, #1486C9); box-shadow: 0 0 10px rgba(22, 127, 154, 0.6); }
+:where(html[data-theme="ocean"]) .pkc-vid { border: 1px solid rgba(11, 179, 205, 0.28); background: linear-gradient(90deg, rgba(7, 126, 140, 0.16), rgba(10, 106, 159, 0.07)); color: var(--hx-ink, #F6FDFD); }
+:where(html[data-theme="ocean"]) .pkc-vid:hover { border-color: rgba(11, 179, 205, 0.6); }
+:where(html[data-theme="ocean"]) .pkc-vid:focus-visible { outline: 2px solid #0BBECF; }
+:where(html[data-theme="ocean"]) .pkc-vid-th { background: #0D1819; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.9); }
+:where(html[data-theme="ocean"]) .pkc-vid-th i { background: rgba(5, 12, 13, 0.3); }
+:where(html[data-theme="ocean"]) .pkc-vid-th svg { fill: #FFFFFF; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6)); }
+:where(html[data-theme="ocean"]) .pkc-vid-t small { color: var(--hx-faint, #81A9AE); }
+:where(html[data-theme="ocean"]) .pkc-vid-go { background: linear-gradient(120deg, #06DDC5, #077E8C 55%, #0A6A9F); box-shadow: 0 8px 20px -10px rgba(7, 126, 140, 0.9); }
+:where(html[data-theme="ocean"]) .pkc-vid-go svg { fill: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkc-vid-go::after { border: 2px solid rgba(6, 221, 197, 0.55); }
+:where(html[data-theme="ocean"]) .pkv { color: var(--hx-ink, #F6FDFD); }
+:where(html[data-theme="ocean"]) .pkv-scrim { background: rgba(4, 8, 9, 0.84); }
+:where(html[data-theme="ocean"]) .pkv-stage { background: #060A0B; border: 1px solid rgba(11, 179, 205, 0.22); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.95); }
+:where(html[data-theme="ocean"]) .pkv-video { background: #060A0B; }
+:where(html[data-theme="ocean"]) .pkv-tap:focus-visible { outline: 2px solid #0BBECF; }
+:where(html[data-theme="ocean"]) .pkv-ic { border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(10, 17, 18, 0.55); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkv-ic:hover { background: rgba(7, 126, 140, 0.45); }
+:where(html[data-theme="ocean"]) .pkv-ic:focus-visible, :where(html[data-theme="ocean"]) .pkv-bar:focus-visible, :where(html[data-theme="ocean"]) .pkv-it:focus-visible, :where(html[data-theme="ocean"]) .pkv-share:focus-visible { outline: 2px solid #0BBECF; }
+:where(html[data-theme="ocean"]) .pkv-bot { background: linear-gradient(180deg, rgba(4, 8, 9, 0), rgba(4, 8, 9, 0.78)); }
+:where(html[data-theme="ocean"]) .pkv-bar::before { background: rgba(255, 255, 255, 0.18); }
+:where(html[data-theme="ocean"]) .pkv-buf { background: rgba(255, 255, 255, 0.22); }
+:where(html[data-theme="ocean"]) .pkv-fill { background: linear-gradient(90deg, #06DDC5, #077E8C 60%, #0A6A9F); }
+:where(html[data-theme="ocean"]) .pkv-knob { background: #FFFFFF; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+:where(html[data-theme="ocean"]) .pkv-time { color: rgba(255, 255, 255, 0.85); }
+:where(html[data-theme="ocean"]) .pkv-x { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(16, 24, 26, 0.8); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkv-x:hover { background: rgba(7, 126, 140, 0.5); }
+:where(html[data-theme="ocean"]) .pkv-x:focus-visible { outline: 2px solid #0BBECF; }
+:where(html[data-theme="ocean"]) .pkv-flash { background: rgba(4, 8, 9, 0.55); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkv.paused .pkv-tap::after { background: rgba(4, 8, 9, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5.5v13l11-6.5z'/%3E%3C/svg%3E") 54% 50% / 34px no-repeat; border: 1px solid rgba(255, 255, 255, 0.2); }
+:where(html[data-theme="ocean"]) .pkv-spin { border: 3px solid rgba(255, 255, 255, 0.18); border-top-color: #06DDC5; }
+:where(html[data-theme="ocean"]) .pkv-sound { border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(4, 8, 9, 0.72); color: #FFFFFF; }
+:where(html[data-theme="ocean"]) .pkv-end { background: rgba(4, 8, 9, 0.78); }
+:where(html[data-theme="ocean"]) .pkv-end-s { color: var(--hx-mute, #95C4CA); }
+:where(html[data-theme="ocean"]) .pkv-info { background: var(--hx-panel, rgba(15, 29, 31, 0.92)); border: 1px solid var(--hx-line, rgba(11, 179, 205, 0.16)); }
+:where(html[data-theme="ocean"]) .pkv-cat { color: #0BBECF; }
+:where(html[data-theme="ocean"]) .pkv-count { color: var(--hx-mute, #95C4CA); }
+:where(html[data-theme="ocean"]) .pkv-price small { color: var(--hx-faint, #81A9AE); }
+:where(html[data-theme="ocean"]) .pkv-price span { color: var(--hx-faint, #81A9AE); }
+:where(html[data-theme="ocean"]) .pkv-price em { color: #D6F6F8; background: rgba(7, 126, 140, 0.12); border: 1px solid rgba(11, 179, 205, 0.2); }
+:where(html[data-theme="ocean"]) .pkv-inc { color: var(--hx-mute, #95C4CA); }
+:where(html[data-theme="ocean"]) .pkv-tr { border-top: 1px solid rgba(11, 179, 205, 0.14); }
+:where(html[data-theme="ocean"]) .pkv-tr summary { color: #D6F6F8; }
+:where(html[data-theme="ocean"]) .pkv-tr ol { color: var(--hx-mute, #95C4CA); }
+:where(html[data-theme="ocean"]) .pkv-share { color: #0BBECF; }
+:where(html[data-theme="ocean"]) .pkv-list-wrap { border-top: 1px solid rgba(11, 179, 205, 0.14); }
+:where(html[data-theme="ocean"]) .pkv-list-h { color: var(--hx-faint, #81A9AE); }
+:where(html[data-theme="ocean"]) .pkv-it { background: rgba(255, 255, 255, 0.03); }
+:where(html[data-theme="ocean"]) .pkv-it:hover { background: rgba(7, 126, 140, 0.12); }
+:where(html[data-theme="ocean"]) .pkv-it[aria-current] { border-color: rgba(11, 179, 205, 0.45); background: rgba(7, 126, 140, 0.16); }
+:where(html[data-theme="ocean"]) .pkv-it img { background: #0D1819; }
+:where(html[data-theme="ocean"]) .pkv-it small { color: var(--hx-faint, #81A9AE); }
+@media (max-width: 760px) {
+  :where(html[data-theme="ocean"]) .pkv-box { background: #060A0B; }
+  :where(html[data-theme="ocean"]) .pkv-bot { background: linear-gradient(180deg, rgba(4, 8, 9, 0.72), rgba(4, 8, 9, 0)); }
+  :where(html[data-theme="ocean"]) .pkv-info { background: linear-gradient(180deg, rgba(4, 8, 9, 0), rgba(4, 8, 9, 0.82) 30%, rgba(4, 8, 9, 0.94)); }
+}

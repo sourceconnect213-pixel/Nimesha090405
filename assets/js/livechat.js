@@ -48,6 +48,21 @@
   }
 
   /* ---------- the panel ---------- */
+  // the drawer slides in from the side (assets/css/theme.css): shown, then .lc-in on the next frame; hidden again after it has slid out
+  let scrim = null, outT = 0;
+  function show() {
+    clearTimeout(outT);
+    panel.hidden = false; scrim.hidden = false;
+    document.documentElement.classList.add("lc-lock");
+    void panel.offsetWidth;
+    requestAnimationFrame(() => { panel.classList.add("lc-in"); scrim.classList.add("lc-in"); });
+  }
+  function hide() {
+    panel.classList.remove("lc-in"); scrim.classList.remove("lc-in");
+    document.documentElement.classList.remove("lc-lock");
+    clearTimeout(outT);
+    outT = setTimeout(() => { if (!isOpen) { panel.hidden = true; scrim.hidden = true; } }, 440);
+  }
   function build() {
     panel = document.createElement("div");
     panel.className = "lc"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Hexora chat");
@@ -55,6 +70,10 @@
       '<header class="lc-head"><div><b>Hexora</b><small>Live chat · Developer කෙනෙක් එක්ක කතා කරන්න</small></div><button type="button" class="lc-x" aria-label="Chat එක වහන්න">×</button></header>' +
       '<div class="lc-body"></div>' +
       '<footer class="lc-foot"><a href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp එකෙනුත් කතා කරන්න ↗</a></footer>';
+    scrim = document.createElement("div");
+    scrim.className = "lc-scrim"; scrim.hidden = true; scrim.setAttribute("aria-hidden", "true");
+    scrim.addEventListener("click", close);
+    document.body.appendChild(scrim);
     document.body.appendChild(panel);
     panel.querySelector(".lc-x").addEventListener("click", close);
     panel.addEventListener("submit", e => { if (e.target.id === "lc-form") { e.preventDefault(); begin(e.target); } });
@@ -144,8 +163,7 @@
     panel.classList.add("lc-on");
   }
   function close() {
-    isOpen = false;
-    if (panel) { panel.classList.remove("lc-on"); clearTimeout(hideT); hideT = setTimeout(() => { if (!isOpen) panel.hidden = true; }, 220); }
+    isOpen = false; if (panel) hide();
     if (ctl) { ctl.destroy(); ctl = null; }
     btn.setAttribute("aria-expanded", "false"); btn.classList.remove("lc-open"); btn.focus({ preventScroll: true });
   }

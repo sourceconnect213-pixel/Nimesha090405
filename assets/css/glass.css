@@ -168,6 +168,17 @@ option { background: #0E1426; color: #ECEEF4; }
 .acc-pv-body p { margin: 0; flex: 1 1 220px; color: rgba(210, 218, 240, .82); font-size: .9rem; line-height: 1.55; }
 .acc-pv-body p b { display: block; color: #fff; font-size: .98rem; margin-bottom: 2px; }
 .acc-pv-go { white-space: nowrap; }
+.acc-pv-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-pv-adm { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
+/* the picture of the site, under the address bar; it opens the site */
+.acc-pv-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgba(0, 0, 0, .25); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.acc-pv-shot[hidden] { display: none; }
+.acc-pv-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .4s ease; opacity: 0; }
+.acc-pv-shot.has-media img { opacity: 1; }
+@media (hover: hover) { a.acc-pv-shot:hover img { transform: scale(1.03); } }
+a.acc-pv-shot::after { content: "↗"; position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(8, 12, 28, .6); color: #fff; font-weight: 800; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) { .acc-pv-shot img { transition: none; } }
 .acc-pv-wait { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px 12px; border-radius: 12px; font-size: .86rem; color: rgba(200, 210, 235, .75); background: rgba(255, 255, 255, .03); border: 1px dashed rgba(255, 255, 255, .14); }
 .acc-pv-wait i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k, #94A3B8); animation: gl-pulse 1.8s ease-in-out infinite; }
 @keyframes gl-pulse { 50% { opacity: .35; transform: scale(.8); } }
