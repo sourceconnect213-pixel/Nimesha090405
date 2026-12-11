@@ -154,14 +154,6 @@
     presenceLine().then(p => { const el = body().querySelector("#lc-pres"); if (el) { el.classList.toggle("online", p.on); el.querySelector("em").textContent = p.on ? "Developer Online" : "Developer දැන් Online නෑ, message එකක් දාන්න. ඉක්මනට reply කරනවා"; } });
     setTimeout(() => { const n = f.querySelector("#lc-name"); if (n) n.focus({ preventScroll: true }); }, 50);
   }
-  // the panel slides in from the right edge and back out (style.css: .lc / .lc-on); a reopen while it slides out turns it round
-  let hideT = 0;
-  function show() {
-    clearTimeout(hideT);
-    panel.hidden = false;
-    void panel.offsetWidth;   // the closed position is drawn first, so the slide runs
-    panel.classList.add("lc-on");
-  }
   function close() {
     isOpen = false; if (panel) hide();
     if (ctl) { ctl.destroy(); ctl = null; }

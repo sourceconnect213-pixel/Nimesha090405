@@ -363,7 +363,10 @@
   $$("[data-wa-link]").forEach(a => { a.href = window.hxWhatsAppLink(a.getAttribute("data-wa-link")); });
   $$("[data-email]").forEach(el => { el.textContent = C.email; if (el.tagName === "A") el.href = "mailto:" + C.email; });
   const call = String(C.callNumber || "").replace(/\D/g, "") || wa;   // Website → Contact in the admin panel
-  $$("[data-phone]").forEach(el => { el.textContent = C.phoneDisplay; if (el.tagName === "A") el.href = "tel:+" + call; });
+  // how the number is written: the admin's text, or made from the WhatsApp number (94771234567 → 077 123 4567)
+  C.phoneDisplay = String(C.phoneDisplay || "").trim() || (/^94\d{9}$/.test(wa) ? "0" + wa.slice(2, 4) + " " + wa.slice(4, 7) + " " + wa.slice(7) : "+" + wa);
+  // a "Call" button keeps its word; a place that shows the number shows the number
+  $$("[data-phone]").forEach(el => { if (/\d/.test(el.textContent) || !el.textContent.trim()) el.textContent = C.phoneDisplay; if (el.tagName === "A") el.href = "tel:+" + call; });
   $$("[data-phone-label]").forEach(el => { el.textContent = C.phoneDisplay; });
   const https = u => /^https:\/\//i.test(u || "") ? u : "";   // only https links from the admin panel are used
   $$("[data-facebook]").forEach(a => { if (https(C.facebook)) { a.href = C.facebook; (a.closest("li") || a).hidden = false; } });

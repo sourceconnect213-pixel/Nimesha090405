@@ -14,6 +14,7 @@ window.HEXORA = {
   callNumber: "",                       // number for the Call buttons (digits, with country code); empty: the WhatsApp number
   contactVersion: 2,                     // raise when the number above changes: replaces an older number saved from the admin panel
   email: "teamhexoramain@gmail.com",
+  emailVersion: 1,                       // raise when the email above changes: replaces an older email saved from the admin panel
   facebook: "",                          // add your Facebook page link (https://...)
   youtube: "",                           // add your YouTube channel link (https://...)
 

@@ -47,6 +47,7 @@
         }
         // a new phone number in config.js (contactVersion) replaces the older one saved from the admin panel
         if (built.contactVersion && conf.contactVersion !== built.contactVersion) ["whatsapp", "phoneDisplay", "contactVersion"].forEach(k => { conf[k] = built[k]; });
+        if (built.emailVersion && conf.emailVersion !== built.emailVersion) ["email", "emailVersion"].forEach(k => { conf[k] = built[k]; });
         // a new advance % in config.js (termsVersion) replaces the older one saved from the admin panel
         if (built.termsVersion && conf.termsVersion !== built.termsVersion) ["advancePercent", "termsVersion"].forEach(k => { conf[k] = built[k]; });
         // new wording for the option lists (labels / notes) in config.js (textVersion): prices saved from the admin panel stay
