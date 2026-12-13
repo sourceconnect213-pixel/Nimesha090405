@@ -156,9 +156,19 @@
   }
 
   /* ---------- the header: cart badge ---------- */
+  // when the count goes up, the badge gives a short pop (feedback: the item went in); "reduce motion": a soft fade instead
+  let lastN = null;
   function badge() {
-    const n = count();
-    document.querySelectorAll("[data-cart-count]").forEach(el => { el.textContent = n > 99 ? "99+" : String(n); el.hidden = !n; });
+    const n = count(), grew = lastN !== null && n > lastN;
+    lastN = n;
+    document.querySelectorAll("[data-cart-count]").forEach(el => {
+      el.textContent = n > 99 ? "99+" : String(n); el.hidden = !n;
+      if (grew && el.animate && el.offsetParent) {
+        const calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.animate(calm ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ transform: "scale(0.6)" }, { transform: "scale(1.15)", offset: 0.6 }, { transform: "scale(1)" }],
+          { duration: calm ? 200 : 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      }
+    });
   }
   root.addEventListener("hx:cart", badge);
   root.addEventListener("storage", e => { if (e.key === KEY) badge(); });   // another tab changed the cart

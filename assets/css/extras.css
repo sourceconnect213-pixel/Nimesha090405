@@ -250,3 +250,18 @@
   .pkv-box { transform: none; }
   .pkv-end { animation: none; }
 }
+
+/* ---------- expanding parts open and close smoothly instead of snapping (browsers with ::details-content; others open as before) ----------
+   a package card's "තව … සහ විස්තර", "මොනවද වෙනම ගෙවන්නේ", the video transcript, and the FAQ answers (which now also close smoothly) */
+@supports selector(::details-content) {
+  .pkc-more, .pk-fees, .pkv-tr, .faq details { interpolate-size: allow-keywords; }
+  .pkc-more::details-content, .pk-fees::details-content, .pkv-tr::details-content, .faq details::details-content {
+    block-size: 0; overflow: clip; opacity: 0;
+    transition: block-size .28s cubic-bezier(0.23, 1, 0.32, 1), opacity .2s cubic-bezier(0.23, 1, 0.32, 1), content-visibility .28s allow-discrete;
+  }
+  .pkc-more[open]::details-content, .pk-fees[open]::details-content, .pkv-tr[open]::details-content, .faq details[open]::details-content { block-size: auto; opacity: 1; }
+  .faq .ans { grid-template-rows: 1fr; transition: none; }   /* the height is animated above now, once */
+  @media (prefers-reduced-motion: reduce) {
+    .pkc-more::details-content, .pk-fees::details-content, .pkv-tr::details-content, .faq details::details-content { transition: opacity .2s ease, content-visibility .2s allow-discrete; }
+  }
+}

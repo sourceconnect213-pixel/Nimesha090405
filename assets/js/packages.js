@@ -190,6 +190,9 @@
       if (btn && table) btn.addEventListener("click", () => {
         const on = btn.getAttribute("aria-pressed") !== "true";
         btn.setAttribute("aria-pressed", String(on)); table.hidden = !on; grid.hidden = on;
+        // the view that comes in fades and rises a little, so the swap does not jump (reduce motion: fade only)
+        const shown = on ? table : grid;
+        if (shown.animate) shown.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
         btn.querySelector("span").textContent = on ? "Cards වලින් බලන්න" : "Table එකෙන් compare කරන්න";
       });
       // phones and tablets: the cards are a sideways swipe; dots under it show where you are (tap one to go there)
