@@ -14,7 +14,7 @@
     { id: "purple",  name: "Purple",  tone: "dark",  note: "Violet and pink",          sw: ["#0E0718", "#8B2CF0", "#F06BC0"], bar: "#0E0718" }
   ];
   // each mode's colours are in assets/css/themes/<id>.css (made by tools/themes/build.py); Dark needs none
-  var VER = "20261203a";
+  var VER = "20261213b";
   var me = document.currentScript, base = me && me.src ? me.src.replace(/js\/theme\.js.*$/, "css/themes/") : "assets/css/themes/";
   function sheet(id, done) {
     var old = document.getElementById("hx-theme-css");

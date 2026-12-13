@@ -507,6 +507,7 @@ html:where([data-theme="red"]) { scrollbar-color: #682B3B #0B0607; }
 :where(html[data-theme="red"]) .shop-chips a { border: 1px solid var(--pro-line2, #412C30); color: var(--pro-fg, #F3EDEF); }
 :where(html[data-theme="red"]) .shop-chips a[aria-current="true"] { background: var(--pro-acc, #ED0635); border-color: var(--pro-acc, #ED0635); color: #FFFFFF; }
 :where(html[data-theme="red"]) .shop-empty { border: 1px dashed var(--pro-line2, #412C30); color: var(--pro-mute, #BAA5A9); }
+:where(html[data-theme="red"]) .shop-empty-h { color: var(--pro-fg, #F3EDEF); }
 :where(html[data-theme="red"]) .pd-cat { color: var(--pro-acc-ink, #FC94A9); }
 :where(html[data-theme="red"]) .pd-badge { background: rgba(249, 115, 22, 0.15); }
 :where(html[data-theme="red"]) .pd-price { background: var(--pro-s1, #150F11); border: 1px solid var(--pro-line, #2D2224); }

@@ -179,7 +179,7 @@
     if (location.hash === "#done") { const d = readDone(); if (d) return done(d); }
     const t = X.cart.totals();
     if (!t.lines.length) {
-      root.innerHTML = '<div class="wrap shop-main"><div class="shop-empty"><b>Cart එක හිස්.</b><br>ඔයාට ඕන services, packages cart එකට දාලා එකපාර order කරන්න.<br><a class="btn btn-primary" href="shop.html">Shop එකට යන්න</a></div></div>';
+      root.innerHTML = '<div class="wrap shop-main"><div class="shop-empty"><h1 class="shop-empty-h">Cart එක හිස්.</h1><br>ඔයාට ඕන services, packages cart එකට දාලා එකපාර order කරන්න.<br><a class="btn btn-primary" href="shop.html">Shop එකට යන්න</a></div></div>';
       return;
     }
     const me = FB && FB.user();

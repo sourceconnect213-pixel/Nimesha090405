@@ -19,7 +19,7 @@
    ========================================================================== */
 
 window.HX_SERVICES = {
-  textv: 3,   // raise when the wording of categories / commonFaq / home changes: replaces an older copy saved from the admin panel
+  textv: 4,   // raise when the wording of categories / commonFaq / home changes: replaces an older copy saved from the admin panel
   categories: {
     dev: {
       label: "Development",
@@ -69,7 +69,7 @@ window.HX_SERVICES = {
     faq: [
       { q: "Project එකක් ඉවර කරන්න කොච්චර කල් යනවද?", a: "වැඩේ අනුව වෙනස් වෙනවා. Logo එකකට දවස් 3ක් විතර, reel එකකට දවස් 1 – 2ක්. Landing page එකකට දවස් 3 – 5ක්, WordPress site එකකට සති 3 – 4ක්. Basic Android app එකකට දවස් 5 – 7ක්, Firebase app එකකට සති 3 – 5ක්. ලොකු systems වලට මාස 2 – 3ක් විතර යනවා. හැම package එකකම කාලය ලියලා තියෙනවා." },
       { q: "පටන් ගන්න මට මොකද ඕන?", a: "ඔයාගේ idea එක විතරක් ඇති. මොකක්ද ඕන, කවුද පාවිච්චි කරන්නේ කියලා කියන්න. ඔයාට අල්ලපු apps, logos, videos තියෙනවා නම් ඒවත් එවන්න. ඉතුරු design, technical වැඩ ඔක්කොම අපි බලාගන්නම්." },
-      { q: "Play Store / App Store එකට දාන්න පුළුවන්ද?", a: "ඔව්. ඒක වෙනම service එකක්. Store listing එක, screenshots ඔක්කොම හදලා ඔයාගේ developer account එකෙන්ම publish කරනවා. එතකොට app එක තියෙන්නේ ඔයාගේ නමින්. Google එකට එක පාරක් USD 25ක්, Apple එකට අවුරුද්දකට USD 99ක් ගෙවන්න වෙනවා (ඒ ගාස්තු ඔයාගේ). අපේ app packages Android වලට." },
+      { q: "Play Store / App Store එකට දාන්න පුළුවන්ද?", a: "ඔව්. ඒක වෙනම service එකක්. Store listing එක, screenshots ඔක්කොම හදලා ඔයාගේ developer account එකෙන්ම publish කරනවා. එතකොට app එක තියෙන්නේ ඔයාගේ නමින්. Google එකට එක පාරක් රු. 8,300ක් විතර, Apple එකට අවුරුද්දකට රු. 32,800ක් විතර ගෙවන්න වෙනවා (ඒ ගාස්තු ඔයාගේ). අපේ app packages Android වලට." },
       { q: "Package price එකට hosting / domain / Firebase fees include ද?", a: "නෑ. Package එකේ මිල හදන වැඩේට විතරයි. Hosting, domain, Firebase වගේ database ගාස්තු, email, PayHere ගාස්තු, Google, Apple developer accounts ඕන වුණොත් ඒවා ඔයාගේ accounts වලින්ම ගෙවන්න වෙනවා. Basic, Standard apps සහ Basic, Standard websites වලට server එකක්වත් ඕන නෑ." },
       { q: "Source code එක මට ලැබෙනවද?", a: "ඔව්. අන්තිම payment එක කළාම source code එක සම්පූර්ණයෙන්ම, project එකේ logins ඔක්කොමත් එක්ක ඔයාට දෙනවා." },
       { q: "Launch කළාට පස්සේ මොකද වෙන්නේ?", a: "Launch එකෙන් පස්සේ දවස් 30ක් අපි හදපු දේවල වැරදි free එකේ හදලා දෙනවා. ඊට පස්සෙත් updates, backups, පොඩි වෙනස්කම් අපි බලාගන්න ඕන නම් මාසික plan එකක් ගන්න පුළුවන් (LKR 5,500 ඉඳන්). Hosting ගාස්තු ඒකට අමතරව." },
@@ -82,7 +82,7 @@ window.HX_SERVICES = {
   list: [
     /* ---------------- Development ---------------- */
     {
-      slug: "mobile-apps", cat: "dev", name: "Mobile Apps", anim: "phone", pkgv: 5,   // pkgv: this text goes with the approved package list (config.js packagesVersion); an older saved copy is replaced
+      slug: "mobile-apps", cat: "dev", name: "Mobile Apps", anim: "phone", pkgv: 6,   // pkgv: this text goes with the approved package list (config.js packagesVersion); an older saved copy is replaced
       icon: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
       short: "Android apps · LKR 14,000 ඉඳන්",
       summary: "ඔයාගේ business එකට Android app එකක්. Packages 5ක් LKR 14,000 ඉඳන්. iPhone එකටත් ඕන නම්, නැත්නම් ලොකු project එකක් නම් වෙනම quote එකක් දෙනවා.",
@@ -101,16 +101,16 @@ window.HX_SERVICES = {
       faq: [
         { q: "App එකක් හදන්න කොච්චර කල් යනවද?", a: "Basic app එකකට දවස් 5 – 7ක්, Standard එකකට සති 2 – 3ක්, Firebase app එකකට සති 3 – 5ක්, Business app එකකට සති 6 – 9ක්, Premium එකකට සති 10 – 14ක් විතර. ඔයාගෙන් ඕන text, photos, accounts වෙලාවට ලැබුණොත් මේ කාලෙට ඉවර කරන්න පුළුවන්." },
         { q: "Screen එකක් කියන්නේ මොකක්ද?", a: "App එකේ තියෙන එක එක page එකක්. උදාහරණයක් විදියට Login, Home, Cart, Profile කියන්නේ screens 4ක්. හැම package එකකම screens කීයක් තියෙනවද කියලා ලියලා තියෙනවා (3, 5, 8, 12, 20). ඊට වැඩිය ඕන නම් ඒකට වෙනම මිලක් කියනවා." },
-        { q: "iPhone (iOS) app එකක් හදන්න පුළුවන්ද?", a: "පුළුවන්, ඒත් packages 5 Android වලට විතරයි. iPhone එකටත් ඕන නම් Custom App Development package එකෙන් (LKR 299,000 ඉඳන්) ඔයාගේ වැඩේට ගැළපෙන quote එකක් දෙනවා. Apple developer account එකට අවුරුද්දකට USD 99ක් ඔයා ගෙවන්න ඕන." },
-        { q: "Price එකට hosting / Firebase / Play Store fees include ද?", a: "නෑ. Package එකේ මිල app එක හදන වැඩේට විතරයි. Firebase, hosting, domain, PayHere ගාස්තු, Google developer account එක (එක පාරක් USD 25) ඔයාගේ accounts වලින්. Basic, Standard apps වලට server එකක්වත් ඕන නෑ." },
-        { q: "Play Store එකට දාන්න පුළුවන්ද?", a: "ඔව්. ඒක වෙනම service එකක්. Store listing එක, screenshots ඔක්කොම හදලා ඔයාගේ developer account එකෙන්ම publish කරනවා. App එක තියෙන්නේ ඔයාගේ නමින්. Google එකට එක පාරක් USD 25ක් ගෙවන්න වෙනවා." },
+        { q: "iPhone (iOS) app එකක් හදන්න පුළුවන්ද?", a: "පුළුවන්, ඒත් packages 5 Android වලට විතරයි. iPhone එකටත් ඕන නම් Custom App Development package එකෙන් (LKR 299,000 ඉඳන්) ඔයාගේ වැඩේට ගැළපෙන quote එකක් දෙනවා. Apple developer account එකට අවුරුද්දකට රු. 32,800ක් විතර ඔයා ගෙවන්න ඕන." },
+        { q: "Price එකට hosting / Firebase / Play Store fees include ද?", a: "නෑ. Package එකේ මිල app එක හදන වැඩේට විතරයි. Firebase, hosting, domain, PayHere ගාස්තු, Google developer account එක (එක පාරක් රු. 8,300ක් විතර) ඔයාගේ accounts වලින්. Basic, Standard apps වලට server එකක්වත් ඕන නෑ." },
+        { q: "Play Store එකට දාන්න පුළුවන්ද?", a: "ඔව්. ඒක වෙනම service එකක්. Store listing එක, screenshots ඔක්කොම හදලා ඔයාගේ developer account එකෙන්ම publish කරනවා. App එක තියෙන්නේ ඔයාගේ නමින්. Google එකට එක පාරක් රු. 8,300ක් විතර ගෙවන්න වෙනවා." },
         { q: "Quote එකක් ගන්න මොනවද කියන්න ඕන?", a: "ඔයාගේ business එක මොකක්ද, කවුද app එක පාවිච්චි කරන්නේ (customers, staff, admin), app එකේ මොන screens ඕනද, මොනවද save කරන්න ඕන (products, orders වගේ), photos upload කරන්න ඕනද, payments, notifications ඕනද, කවදට ඕනද කියලා form එකේ ලියන්න. තේරෙන්නේ නැති දේවල් අපි call එකෙන් අහගන්නම්." },
         { q: "Package එකේ නැති feature එකක් ඕන නම්?", a: "ඒකට වෙනම මිලක් ලියලා එවනවා, ඔයා OK කළොත් විතරයි කරන්නේ. Package එකේ දැනටමත් තියෙන දෙයකට ආයෙත් ගණන් ගන්නේ නෑ. ඔයාට ඕන දේ package එකට වඩා ගොඩක් ලොකු නම්, ගැළපෙන package එක අපිම කියනවා." },
         { q: "Urgent ඕන නම්?", a: "App packages වලට urgent ගාස්තුවක් auto එකතු වෙන්නේ නෑ. ඉක්මනට ඕන නම් form එකේ Speed එක Urgent කරන්න. කරන්න පුළුවන්ද කියලා බලලා, මිලක් වෙනස් වෙනවා නම් call එකෙන් කියනවා." }
       ]
     },
     {
-      slug: "websites", cat: "dev", name: "Websites", anim: "browser", pkgv: 6,   // pkgv: this text goes with the approved website package list
+      slug: "websites", cat: "dev", name: "Websites", anim: "browser", pkgv: 7,   // pkgv: this text goes with the approved website package list
       icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
       short: "Landing page, business site, online shop · LKR 10,000 ඉඳන්",
       summary: "එක page එකේ landing site එකක ඉඳන් WordPress site, online shop දක්වා. Packages LKR 10,000 ඉඳන්. Phone එකේ ලස්සනට පේනවා, Google එකේ හොයාගන්නත් පුළුවන්.",
@@ -128,13 +128,13 @@ window.HX_SERVICES = {
       prices: [],
       faq: [
         { q: "Website එකක් හදන්න කොච්චර කල් යනවද?", a: "Landing page එකකට දවස් 3 – 5ක්, Standard site එකකට දවස් 10 – 15ක්, WordPress site එකකට සති 3 – 4ක්, online shop එකකට සති 5 – 7ක් විතර. ඔයාගේ text, photos වෙලාවට ලැබුණොත් මේ කාලෙට ඉවර කරනවා." },
-        { q: "Domain එක සහ hosting එක ගණන් වලට include ද?", a: "Setup කරන එක අපි කරනවා. ගාස්තු ඔයාගේ. Domain එකකට අවුරුද්දකට ගෙවන්න ඕන (.com.lk එකක් LKR 1,000 විතර). Landing, Business sites free hosting එකක දාන්න පුළුවන්. WordPress site එකකට, shop එකකට hosting plan එකක් ඕන (අවුරුද්දකට USD 39 විතර ඉඳන්). ජීවිත කාලෙටම free hosting කියලා එකක් නෑ." },
+        { q: "Domain එක සහ hosting එක ගණන් වලට include ද?", a: "Setup කරන එක අපි කරනවා. ගාස්තු ඔයාගේ. Domain එකකට අවුරුද්දකට ගෙවන්න ඕන (.com.lk එකක් LKR 1,000 විතර). Landing, Business sites free hosting එකක දාන්න පුළුවන්. WordPress site එකකට, shop එකකට hosting plan එකක් ඕන (අවුරුද්දකට රු. 12,900 විතර ඉඳන්). ජීවිත කාලෙටම free hosting කියලා එකක් නෑ." },
         { q: "Pages වැඩි ඕන නම්? Online payments ඕන නම්?", a: "Package එකේ තියෙන ගාණට වඩා pages, products ඕන නම් ඒකට වෙනම මිලක් කියනවා, නැත්නම් ඊළඟ package එක ගන්න පුළුවන්. Card payments (PayHere), cart, customer accounts තියෙන්නේ E-commerce package එකේ. Staff login, dashboards වගේ දේවල් ඕන නම් Business Systems බලන්න." },
         { q: "Site එක හදලා ඉවර වුණාට පස්සේ කවුද බලාගන්නේ?", a: "මුල් දවස් 30 වැරදි ආවොත් අපි free හදනවා. ඊට පස්සෙත් updates, security, පොඩි content වෙනස්කම් අපි බලාගන්න ඕන නම් මාසික plan එකක් ගන්න පුළුවන් (Maintenance & Hosting බලන්න)." }
       ]
     },
     {
-      slug: "business-systems", cat: "dev", name: "Business Systems", anim: "dashboard", pkgv: 6,
+      slug: "business-systems", cat: "dev", name: "Business Systems", anim: "dashboard", pkgv: 7,
       icon: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
       short: "Class, stock, appointment systems",
       summary: "Staff ලට login වෙලා වැඩ කරන්න පුළුවන් web system එකක්. Class records, stock, appointments, customer requests වගේ දේවල් එක තැනකින් බලාගන්න. ලොකු portals වලට වෙනම quote එකක්.",
@@ -147,7 +147,7 @@ window.HX_SERVICES = {
         "ඔයාගේ business එකේ එක වැඩක් (class records, appointments, stock, requests වගේ)",
         "Computer, tablet, phone ඕන එකක වැඩ කරනවා",
         "පාවිච්චි කරන විදිය කියලා දෙනවා, revisions 3ක්, දවස් 30ක් free bug fixes",
-        "Database, hosting ගාස්තු ඔයාගේ accounts වලින් (මාසයකට USD 25 විතර ඉඳන්)"
+        "Database, hosting ගාස්තු ඔයාගේ accounts වලින් (මාසයකට රු. 8,300 විතර ඉඳන්)"
       ],
       prices: [],
       faq: [
@@ -184,7 +184,7 @@ window.HX_SERVICES = {
       ]
     },
     {
-      slug: "ai-features", cat: "dev", name: "AI Features & Automation", anim: "chat", pkgv: 7,   // pkgv: this text goes with the approved AI package list
+      slug: "ai-features", cat: "dev", name: "AI Features & Automation", anim: "chat", pkgv: 8,   // pkgv: this text goes with the approved AI package list
       icon: '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
       short: "Website chatbot, AI assistant, automation",
       summary: "Customers අහන ප්‍රශ්න වලට උත්තර දෙන website chatbot එකක ඉඳන්, ඔයාගේ documents කියවලා උත්තර දෙන assistant, දිනපතා කරන වැඩ auto කරන automation දක්වා. Packages 5ක් LKR 40,000 ඉඳන්.",
@@ -202,7 +202,7 @@ window.HX_SERVICES = {
       prices: [],
       faq: [
         { q: "Chatbot එක හැම ප්‍රශ්නයකටම හරියටම උත්තර දෙනවද?", a: "හැම වෙලේම නෑ. AI සමහර වෙලාවට වැරදෙනවා. Basic chatbot එක උත්තර දෙන්නේ ඔයා දෙන ප්‍රශ්න උත්තර 30 ඇතුළෙන් විතරයි. ඒ ඇතුළේ නැති ප්‍රශ්නයක් ආවොත් ඔයාගේ number එක දෙනවා. Knowledge assistant එක ඔයාගේ documents වලින් උත්තර හොයලා, ඒක ගත්තේ මොන document එකෙන්ද කියලත් පෙන්නනවා. Documents වල නැත්නම් දන්නේ නෑ කියලා කියනවා. ඒත් 100%ක් හරි කියලා අපිට පොරොන්දු වෙන්න බෑ." },
-        { q: "AI API costs කීයද? Package එකේ include ද?", a: "නෑ. Package එකේ මිල හදලා දෙන වැඩේට විතරයි. AI එක පාවිච්චි කරන ගාණට ඔයාගේ OpenAI account එකෙන් ගෙවන්න වෙනවා. උත්තරයකට USD 0.01ක් විතර, ඒ කියන්නේ රුපියල් 3 – 4ක් විතර යනවා. වැඩ පටන් ගන්න කලින් ඔයාගේ පාවිච්චියට මාසෙකට කීයක් යයිද කියලා estimate එකක් දෙනවා." },
+        { q: "AI API costs කීයද? Package එකේ include ද?", a: "නෑ. Package එකේ මිල හදලා දෙන වැඩේට විතරයි. AI එක පාවිච්චි කරන ගාණට ඔයාගේ OpenAI account එකෙන් ගෙවන්න වෙනවා. උත්තරයකට රුපියල් 3 – 4ක් විතර යනවා. වැඩ පටන් ගන්න කලින් ඔයාගේ පාවිච්චියට මාසෙකට කීයක් යයිද කියලා estimate එකක් දෙනවා." },
         { q: "Package එකක් එකකට උඩ එක ඔක්කොම include ද?", a: "නෑ. හැම package එකක්ම වෙන වෙනම වැඩකට හදලා තියෙන්නේ. උදාහරණයක් විදියට, Business Assistant එකේ documents කියවන කොටස නෑ. දෙකම ඕන නම් දෙකටම එකට මිලක් කියනවා. දැනටමත් තියෙන දෙයකට ආයෙත් ගණන් ගන්නේ නෑ." },
         { q: "AI එකට මගේ data / database එකට access දෙන්න ආරක්ෂිතද?", a: "ඔව්. AI එකට බලන්න පුළුවන් ඔයා අවසර දෙන data විතරයි. Data වෙනස් කරන්න කලින්, ඒ වැඩේට අවසර තියෙන කෙනෙක් ඒක බලලා OK කරන්න ඕන. කවුද මොකද කළේ කියලා record එකකුත් තියාගන්නවා. කවුරුහරි chat එකෙන් උපක්‍රමයක් කරලා වැඩි access ගන්න හැදුවත් ඒක වෙන්නේ නෑ." },
         { q: "WhatsApp chatbot එකක් / voice AI එකක් ගන්න පුළුවන්ද?", a: "මේ packages වල නෑ. WhatsApp එකට business verification එකක් ඕන, SMS, call වලට වෙනම ගාස්තු යනවා. ඕන නම් Custom AI Solutions එකෙන් ඔයාගේ වැඩේට ගැළපෙන quote එකක් දෙනවා." }

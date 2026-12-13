@@ -51,24 +51,24 @@ window.HEXORA = {
   packagesFixedLkr: true,
   // home page banner under the top section (Website → Images in the admin panel). image: wide picture, imageM: phone picture (optional)
   banner: { show: false, image: "", imageM: "", link: "", alt: "" },
-  packagesVersion: 9,   // 9: 65% advance in the terms. 7: wording only (no internal codes / dashes), prices unchanged. 6: the approved terms (30-day support = 1 month, 50% advance) come with the list too
+  packagesVersion: 10,   // 10: other companies' fees written in rupees (no USD).   // 9: 65% advance in the terms. 7: wording only (no internal codes / dashes), prices unchanged. 6: the approved terms (30-day support = 1 month, 50% advance) come with the list too
   packageBaseRate: 369,                  // only used to show "≈ USD" next to LKR prices
   packageNote: "මේ මිල අපි හදන වැඩේට විතරයි. Hosting, domain, database, email, payment ගාස්තු, Google, Apple developer accounts, paid plugins ඕන වුණොත් ඒවා ඔයාගේ accounts වලින් වෙනම ගෙවන්න වෙනවා.",
   packageTerms: ["65% advance", "දවස් 30ක් free bug fixes (අපි හදපු දේවලට)", "අන්තිම payment එකෙන් පස්සේ source code එක ඔයාට"],
   /* What the customer pays third parties (never Hexora's price). Shown under the package list and on the Mobile Apps page. */
   packageFees: [
-    { t: "Google Play developer account", d: "Google එකට එක පාරක් USD 25ක්, ඔයාගේ නමින්. App එක store එකට දාලා දෙන එක අපේ වෙනම service එකක්." },
-    { t: "Apple Developer Program", d: "Apple එකට අවුරුද්දකට USD 99ක්. iPhone app එකක් Custom package එකෙන් ගත්තොත් විතරයි ඕන වෙන්නේ." },
+    { t: "Google Play developer account", d: "Google එකට එක පාරක් රු. 8,300ක් විතර, ඔයාගේ නමින්. App එක store එකට දාලා දෙන එක අපේ වෙනම service එකක්." },
+    { t: "Apple Developer Program", d: "Apple එකට අවුරුද්දකට රු. 32,800ක් විතර. iPhone app එකක් Custom package එකෙන් ගත්තොත් විතරයි ඕන වෙන්නේ." },
     { t: "Firebase (Firebase, Business, Premium apps)", d: "පොඩි app එකකට Firebase free plan එක ඇති: data 1 GB, දවසකට reads 50,000ක්, writes 20,000ක්. Photos upload කරන්න (Business, Premium) Blaze plan එක on කරන්න ඕන. පොඩි පාවිච්චියකට bill එක 0 වෙන්නත් පුළුවන්, ඒත් පොරොන්දු වෙන්න බෑ. Firebase project එක තියෙන්නේ ඔයාගේ Google account එකේ." },
     { t: "PayHere (Premium app)", d: "PayHere ගාස්තු: Lite plan එක මාසික ගාස්තුවක් නැතුව 3.30%, Plus මාසෙකට LKR 3,990යි 2.99%යි, Premium මාසෙකට LKR 9,990යි 2.69%යි (payhere.lk/fees බලන්න). PayHere account එක ඔයාගේ නමින්." },
     { t: "Domain, hosting, server", d: "Basic, Standard, Firebase apps වලට server, domain, hosting කිසිවක් ඕන නෑ. Business, Premium apps වල admin panel එක Firebase free hosting එකේ දාන්න පුළුවන්. .com domain එකක් ඕන නම් ඒක වෙනම." },
     { t: "SMS, OTP, වෙනත් services", d: "SMS OTP වගේ ගෙවන්න ඕන services වල ගාස්තු ඒ company එකට වෙනම." }
   ],
   packageFeesWeb: [
-    { t: "Domain", d: ".com.lk එකක් අවුරුද්දකට LKR 1,000ක්, .lk එකක් LKR 5,000ක් (LK Domain Registry). .com එකක් USD 11ක් විතර (Cloudflare). Domain එක ඔයාගේ නමින්, අවුරුද්දෙන් අවුරුද්දට renew කරන්න ඕන." },
+    { t: "Domain", d: ".com.lk එකක් අවුරුද්දකට LKR 1,000ක්, .lk එකක් LKR 5,000ක් (LK Domain Registry). .com එකක් රු. 3,600ක් විතර (Cloudflare). Domain එක ඔයාගේ නමින්, අවුරුද්දෙන් අවුරුද්දට renew කරන්න ඕන." },
     { t: "Free hosting (Landing, Business websites)", d: "Cloudflare Pages වගේ free hosting එකක් ඇති, රුපියලක්වත් යන්නේ නෑ. Server, database ඕන නෑ." },
-    { t: "WordPress hosting (Professional, E-commerce)", d: "WordPress වලට WordPress hosting plan එකක් ඕන, free hosting එකක දාන්න බෑ. උදාහරණයක් විදියට Namecheap EasyWP Starter පළවෙනි අවුරුද්දට USD 38.88යි, ඊට පස්සේ USD 68.88යි. Shop එකකට Turbo plan එක USD 61.88යි, ඊට පස්සේ USD 114.88යි. WordPress, WooCommerce නම් free." },
-    { t: "Database, hosting (Web System, Custom Portal)", d: "Database එකට (Supabase) මාසෙකට USD 25ක් විතර ඉඳන්, පාවිච්චිය වැඩි වුණොත් ටිකක් වැඩි වෙන්න පුළුවන්. Hosting free, නැත්නම් මාසෙකට USD 20ක්. Emails මාසෙකට 3,000ක් දක්වා free." },
+    { t: "WordPress hosting (Professional, E-commerce)", d: "WordPress වලට WordPress hosting plan එකක් ඕන, free hosting එකක දාන්න බෑ. උදාහරණයක් විදියට Namecheap EasyWP Starter පළවෙනි අවුරුද්දට රු. 12,900ක් විතරයි, ඊට පස්සේ රු. 22,800ක් විතරයි. Shop එකකට Turbo plan එක රු. 20,500ක් විතරයි, ඊට පස්සේ රු. 38,000ක් විතරයි. WordPress, WooCommerce නම් free." },
+    { t: "Database, hosting (Web System, Custom Portal)", d: "Database එකට (Supabase) මාසෙකට රු. 8,300ක් විතර ඉඳන්, පාවිච්චිය වැඩි වුණොත් ටිකක් වැඩි වෙන්න පුළුවන්. Hosting free, නැත්නම් මාසෙකට රු. 6,600ක් විතර. Emails මාසෙකට 3,000ක් දක්වා free." },
     { t: "PayHere (E-commerce)", d: "PayHere ගාස්තු: Lite plan එක මාසික ගාස්තුවක් නැතුව 3.30%, Plus මාසෙකට LKR 3,990යි 2.99%යි, Premium මාසෙකට LKR 9,990යි 2.69%යි. PayHere account එක approve කරන්නේ PayHere එකෙන්." },
     { t: "Email, SMS, paid plugins", d: "Business email, SMS, paid themes, plugins, paid photos ඕන වුණොත් ඒ company එකට වෙනම." }
   ],
@@ -77,14 +77,14 @@ window.HEXORA = {
     { t: "Photos, PDF uploads (Blaze plan)", d: "Photos, PDF upload කරන්න Firebase Blaze plan එක on කරන්නම ඕන, free සීමාව ඇතුළේ වුණත්. Bill එක යන්නේ files කීයක් තියෙනවද, කී පාරක් download වෙනවද කියන එක අනුව. Budget alert එකක් දැම්මට bill එක නතර වෙන්නේ නෑ, message එකක් විතරයි එන්නේ." },
     { t: "Server functions (Professional)", d: "Server එකේ වැඩ කරන functions වලටත් Blaze plan එක ඕන. Free සීමාවක් තියෙනවා, ඊට වැඩි වුණොත් ගාස්තු යනවා." },
     { t: "Admin panel hosting", d: "Admin panel එක Firebase free hosting එකේ දාන්න පුළුවන් (10 GB, දවසකට 360 MB විතර). ඔයාගේම domain එකක් ඕන නම් ඒක වෙනම. Server එකක් ඕන නෑ." },
-    { t: "Supabase (Custom)", d: "Custom backend එකකට Supabase තෝරගත්තොත් මාසෙකට USD 25ක් විතර (රු. 9,200ක් වගේ) ඉඳන්. Firebase, Supabase, server අතරින් එකක් ඇති, තුනම ඕන නෑ." },
+    { t: "Supabase (Custom)", d: "Custom backend එකකට Supabase තෝරගත්තොත් මාසෙකට රු. 8,300ක් විතර ඉඳන්. Firebase, Supabase, server අතරින් එකක් ඇති, තුනම ඕන නෑ." },
     { t: "SMS, OTP, email, වෙනත් services", d: "Quote එකේ ලියලා තියෙනවා නම් විතරයි. ඒ ගාස්තු ඒ company එකට ඔයාගේ account එකෙන්." }
   ],
   packageFeesAI: [
-    { t: "AI පාවිච්චියට යන ගාස්තුව (හැම package එකකම)", d: "AI එක පාවිච්චි කරන ගාණට ඔයාගේ OpenAI account එකෙන් ගෙවන්න ඕන. උත්තරයකට USD 0.01ක් විතර, post draft එකකට USD 0.005ක් විතර, agent එක එක පාරක් වැඩ කරන්න USD 0.04ක් විතර. මේ estimate විතරයි, ඇත්ත bill එක පාවිච්චිය අනුව." },
-    { t: "Documents හොයන එක (Knowledge Base)", d: "Documents හොයන calls 1,000කට USD 2.50ක් විතර. Documents තියාගන්න 1 GB දක්වා free, ඊට පස්සේ GB එකකට දවසකට USD 0.10යි." },
-    { t: "Automation service (Workflow Automation, AI Agent)", d: "Make: free plan එකක් තියෙනවා, Core plan එක මාසෙකට USD 12ක් විතර. n8n: මාසෙකට €20ක් විතර (වැඩ 2,500ක්), Pro €50ක් විතර (වැඩ 10,000ක්). Plan එක ඔයාගේ නමින්." },
-    { t: "Server, database (Chatbot, Business Assistant, Custom)", d: "Chatbot එක run වෙන පොඩි server එක free, නැත්නම් මාසෙකට USD 5ක් විතර. දැනට තියෙන Firebase, Supabase ගාස්තු ඔයාගේ." },
+    { t: "AI පාවිච්චියට යන ගාස්තුව (හැම package එකකම)", d: "AI එක පාවිච්චි කරන ගාණට ඔයාගේ OpenAI account එකෙන් ගෙවන්න ඕන. උත්තරයකට රු. 3ක් විතර, post draft එකකට රු. 2ක් විතර, agent එක එක පාරක් වැඩ කරන්න රු. 13ක් විතර. මේ estimate විතරයි, ඇත්ත bill එක පාවිච්චිය අනුව." },
+    { t: "Documents හොයන එක (Knowledge Base)", d: "Documents හොයන calls 1,000කට රු. 830ක් විතර. Documents තියාගන්න 1 GB දක්වා free, ඊට පස්සේ GB එකකට දවසකට රු. 33ක් විතරයි." },
+    { t: "Automation service (Workflow Automation, AI Agent)", d: "Make: free plan එකක් තියෙනවා, Core plan එක මාසෙකට රු. 4,000ක් විතර. n8n: මාසෙකට රු. 7,100ක් විතර (වැඩ 2,500ක්), Pro රු. 17,900ක් විතර (වැඩ 10,000ක්). Plan එක ඔයාගේ නමින්." },
+    { t: "Server, database (Chatbot, Business Assistant, Custom)", d: "Chatbot එක run වෙන පොඩි server එක free, නැත්නම් මාසෙකට රු. 1,700ක් විතර. දැනට තියෙන Firebase, Supabase ගාස්තු ඔයාගේ." },
     { t: "Email, SMS, WhatsApp", d: "ඒ company එකට වෙනම ගෙවන්න ඕන. WhatsApp එකට business verification එකකුත් ඕන." },
     { t: "දිගටම බලාගන්න එක", d: "දවස් 30 free support එකෙන් පස්සේ AI එක බලාගන්න, අලුත් ප්‍රශ්න එකතු කරන්න ඕන නම් වෙනම මාසික plan එකක්." }
   ],
@@ -145,22 +145,22 @@ window.HEXORA = {
       blurb: "WordPress වලින් හදන pages 8ක website එකක්. අපිට කතා නොකර ඔයාටම text, photos වෙනස් කරන්න පුළුවන්. Services 15ක්, gallery එකේ photos 20ක්, blog එකක් සහ posts 5ක්, contact form එක. Google Analytics එකත් set කරලා, පාවිච්චි කරන විදිය කියලා දෙනවා.",
       includes: ["Phone එකේත් ලස්සනට පේන pages 8ක් දක්වා (ඔයාගේ brand එකට)", "ඔයාටම text, photos වෙනස් කරන්න WordPress admin එක", "Services 15ක්, gallery එකේ photos 20ක් දක්වා", "Blog එකක්, ඔයා දෙන posts 5ක් එක්ක", "Contact form, WhatsApp, Facebook, Google Maps", "Google එකට ගැළපෙන්න SEO, Google Search Console, Analytics (ඔයාගේ accounts)", "ඉක්මනට load වෙන්න, SSL, basic security, hosting setup", "පාවිච්චි කරන විදිය කියලා දෙනවා (විනාඩි 45)", "Revisions 2ක්, දවස් 30ක් free bug fixes", "Site එකේ සම්පූර්ණ copy එක ඔයාට"],
       excludes: ["Online shop, payments, bookings", "Customers, staff ලට login portals, විශේෂ dashboards", "භාෂා කීපයක්, පරණ site එකකින් ගොඩක් content ගෙනියන එක", "Paid themes, plugins, SEO campaigns, දිනපතා content දාන එක"],
-      infra: "WordPress වලට WordPress hosting plan එකක් ඕන, free hosting එකක දාන්න බෑ. උදාහරණයක් විදියට Namecheap EasyWP පළවෙනි අවුරුද්දට USD 38.88යි, ඊට පස්සේ USD 68.88යි. Domain, paid themes, plugins වෙනම." },
+      infra: "WordPress වලට WordPress hosting plan එකක් ඕන, free hosting එකක දාන්න බෑ. උදාහරණයක් විදියට Namecheap EasyWP පළවෙනි අවුරුද්දට රු. 12,900ක් විතරයි, ඊට පස්සේ රු. 22,800ක් විතරයි. Domain, paid themes, plugins වෙනම." },
     "web-ecommerce": { cat: "web", label: "E-commerce Website", badge: "Online shop එකට", lkr: 169000, weeks: 6, time: "සති 5 – 7", platform: "WordPress online shop", screens: "Pages 8 · products 25 · categories 5", revisions: 2,
       blurb: "WordPress වලින් online shop එකක්. Products 25ක්, categories 5ක්, cart එක, checkout එක, customers ලට account එකක්. PayHere එකෙන් card payments, cash on delivery, bank transfer ගන්න පුළුවන්. Stock, delivery ගාස්තු (ප්‍රදේශ 3ක්), coupons එක්ක.",
       includes: ["Pages 8ක් දක්වා, shop එක, product pages, cart, checkout, customer account pages", "Products 25ක් (ඔයා දෙන photos, විස්තර, මිල), categories 5ක්", "Products list එක, search, filter", "Cart, checkout, customers ලට account එකක්", "PayHere card payments (test කරලා)", "Cash on delivery, bank transfer", "Stock, delivery ගාස්තු (ප්‍රදේශ 3ක් + pickup), coupons", "Orders, products manage කරන admin එක, order emails", "SEO, SSL, security, backups setup", "පැයක training එකක්, revisions 2ක්, දවස් 30ක් free bug fixes"],
       excludes: ["Sellers කීපයක්, branches කීපයක්, POS, ERP", "මාසික subscriptions, සංකීර්ණ product variations, courier connections, currencies කීපයක්", "විශේෂ checkout එකක්, විශේෂ plugins, mobile app එකක්", "Products 25ට වඩා දාන එක, paid plugins, maintenance"],
-      infra: "Shop එකකට ගැළපෙන hosting plan එකක් ඕන (උදා: EasyWP Turbo USD 61.88, ඊට පස්සේ USD 114.88). Domain, business email, PayHere ගාස්තු (3.30% ඉඳන්), paid plugins වෙනම. PayHere account එක approve කරන්නේ PayHere එකෙන්." },
+      infra: "Shop එකකට ගැළපෙන hosting plan එකක් ඕන (උදා: EasyWP Turbo රු. 20,500ක් විතර, ඊට පස්සේ රු. 38,000ක් විතර). Domain, business email, PayHere ගාස්තු (3.30% ඉඳන්), paid plugins වෙනම. PayHere account එක approve කරන්නේ PayHere එකෙන්." },
     "web-advanced": { cat: "web", label: "Advanced Business Web System", badge: "Business වලට හොඳයි", lkr: 279000, weeks: 10, time: "සති 8 – 12", platform: "Web system", screens: "Pages 15 · access වර්ග 3 · data කොටස් 3", revisions: 3,
       blurb: "ඔයාගේ business එකේ වැඩ කරන්න web system එකක්. Pages 15ක්, Admin, Staff, Viewer කියලා වෙන වෙනම access, data කොටස් 3ක්, class records, appointments, stock වගේ ඔයාගේ එක වැඩක්. Reports 2ක්, Excel එකට download කරන්න, files upload කරන්න එක තැනක්.",
       includes: ["Phone එකේත් වැඩ කරන pages 15ක් දක්වා", "Email, password එකෙන් login, password reset", "Access වර්ග 3: Admin, Staff, Viewer", "Data කොටස් 3ක්", "ඔයාගේ business එකේ එක වැඩක් (status එක්ක, උදා: Pending → Done)", "Dashboard, reports 2ක්, Excel එකට download කරන්න", "Photos, documents upload කරන්න එක තැනක්", "System එකෙන් emails යවන්න setup කරලා", "Data ආරක්ෂාව, backups, online දාන එක", "පැයක training එකක්, revisions 3ක්, දවස් 30ක් free bug fixes"],
       excludes: ["POS, ERP, accounting, payroll, branches කීපයක්", "Online payments, SMS OTP, AI, mobile apps", "සංකීර්ණ scheduling, ගොඩක් systems එක්ක සම්බන්ධ කිරීම්, පරණ data ගොඩක් ගෙනියන එක", "24 පැයම support, maintenance"],
-      infra: "Database එකට (Supabase) මාසෙකට USD 25ක් විතර (රු. 9,200ක් වගේ) ඔයාගේ account එකෙන්. Website එකේ hosting එක free. Emails මාසෙකට 3,000ක් දක්වා free. Domain වෙනම." },
+      infra: "Database එකට (Supabase) මාසෙකට රු. 8,300ක් විතර ඔයාගේ account එකෙන්. Website එකේ hosting එක free. Emails මාසෙකට 3,000ක් දක්වා free. Domain වෙනම." },
     "web-custom": { cat: "web", label: "Custom Web Portal / Enterprise Web App", lkr: 399000, from: true, weeks: 0, time: "Project එක අනුව", platform: "Web portal (quote එකට)", screens: "ඔයාගේ වැඩේ අනුව", revisions: 0,
       blurb: "ලොකු business එකකට හදන web portal එකක්: students, customers, employees ලට portals, branches කීපයක් තියෙන systems, ඔයාගේම වැඩ ක්‍රම. මොනවද හදන්නේ කියලා අපි දෙන්නා එකඟ වෙන proposal එකේ ලියලා දෙනවා.",
       includes: ["ඔයාටම design කරපු web portal එකක් (උදා: pages 20ක් විතර)", "Access වර්ග, data කොටස් (උදා: 4ක් බැගින්)", "ඔයාගේ business එකේ වැඩ 1 – 2ක්", "Admin dashboard, reports, search, Excel export", "Files upload, වෙනත් systems එක්ක සම්බන්ධ කිරීම, emails", "Data ආරක්ෂාව, security test කරන එක, online දාන එක", "Training, revisions (quote එකේ ලියලා)", "දවස් 30ක් free bug fixes, source code එක, database එක ඔයාට"],
       excludes: ["LKR 399,000 කියන්නේ පටන් ගන්න මිල. මුළු මිල proposal එකෙන්", "Companies කීපයකට එකම system එක, live chat, ලොකු AI, mobile apps වෙනම", "Hosting, cloud, email, SMS, maintenance වෙනම"],
-      infra: "ඔයාගේ system එක අනුව වෙනස් වෙනවා (database එකට මාසෙකට USD 25ක් විතර, hosting එකට USD 20ක් විතර වගේ). එක පාරක් ගෙවන ඒවා, මාසෙන් මාසෙට ගෙවන ඒවා, අවුරුද්දකට ගෙවන ඒවා quote එකේ වෙන වෙනම ලියලා දෙනවා." },
+      infra: "ඔයාගේ system එක අනුව වෙනස් වෙනවා (database එකට මාසෙකට රු. 8,300ක් විතර, hosting එකට රු. 6,600ක් විතර වගේ). එක පාරක් ගෙවන ඒවා, මාසෙන් මාසෙට ගෙවන ඒවා, අවුරුද්දකට ගෙවන ඒවා quote එකේ වෙන වෙනම ලියලා දෙනවා." },
 
     /* ---------- Backend & Admin Panel packages BACKEND-01 – 05 (approved 2026-11-10, fixed LKR development prices) ----------
        Every package wires the backend / admin into ONE existing app or site of the customer (a new app / site is a separate package). */
@@ -195,17 +195,17 @@ window.HEXORA = {
       blurb: "ඔයාගේ website එකට chatbot එකක්. ඔයා දෙන ප්‍රශ්න උත්තර 30 ඇතුළෙන් customers ලට උත්තර දෙනවා, ඔයාගේ brand colours වලින්. උත්තරය දන්නේ නැත්නම් බොරු නොකියා ඔයාගේ WhatsApp, phone number එක දෙනවා.",
       includes: ["Phone එකේත් computer එකේත් වැඩ කරන chat box එකක්, ඔයාගේ colours, logo එක්ක", "ඔයා දෙන ප්‍රශ්න උත්තර 30ක් දක්වා", "භාෂාවක්: සිංහල හරි English හරි", "AI key එක ආරක්ෂිතව server එකේ (කාටවත් හොයාගන්න බෑ)", "දන්නේ නැති ප්‍රශ්නයකට ඔයාගේ contact එක දෙනවා", "කවුරුහරි spam කරලා bill එක වැඩි කරන්න බැරි වෙන්න සීමා", "Site එකට දාලා, test කරලා, setup documents", "Revision 1ක්, දවස් 30ක් free bug fixes, code එක ඔයාට"],
       excludes: ["මිනිහෙක්ට chat එක මාරු කරන එක, CRM, chats save කරන එක", "PDF, documents කියවන එක, website එක කියවන එක", "WhatsApp, Facebook, Instagram, voice AI, payments", "සීමාවක් නැති ප්‍රශ්න, භාෂා, revisions"],
-      infra: "AI එක පාවිච්චි කරන ගාණට ගෙවන්න ඕන (ඔයාගේ OpenAI account එකෙන්). Chatbot එක run වෙන server එක free, නැත්නම් මාසෙකට USD 5ක් විතර. ඔයාගේ site එකේ hosting එක දැන් තියෙන විදියටම." },
+      infra: "AI එක පාවිච්චි කරන ගාණට ගෙවන්න ඕන (ඔයාගේ OpenAI account එකෙන්). Chatbot එක run වෙන server එක free, නැත්නම් මාසෙකට රු. 1,700ක් විතර. ඔයාගේ site එකේ hosting එක දැන් තියෙන විදියටම." },
     "ai-knowledge": { cat: "ai", label: "AI Knowledge Base Assistant", badge: "ගොඩක් අය තෝරන්නේ", lkr: 100000, weeks: 4, time: "සති 3 – 5", platform: "ඔයාගේ දැනට තියෙන website එකට", screens: "Files 12 · පිටු 150 · 30 MB", revisions: 2,
       blurb: "ඔයාගේ price lists, brochures, policies වගේ documents (PDF, Word) කියවලා customers ලාගේ ප්‍රශ්න වලට උත්තර දෙන assistant එකක්. උත්තරය ගත්තේ මොන document එකෙන්ද කියලත් පෙන්නනවා. Documents වල නැති දෙයක් නම් දන්නේ නෑ කියලා කියනවා.",
       includes: ["ඔයාගේ site එකේ chat box එකක් (phone එකේත් වැඩ)", "Files 12ක් දක්වා, පිටු 150ක් දක්වා, 30 MB දක්වා (තුනම)", "Documents හදලා, upload කරලා, හරියට හොයාගන්නවද කියලා test කරනවා", "ඔයාගේ documents වලින්ම උත්තර හොයනවා", "උත්තරය ගත්තේ මොන file එකෙන්ද කියලා පෙන්නනවා", "භාෂාවක්. දන්නේ නැත්නම් දන්නේ නෑ කියලා කියනවා", "කලින් ඇහුව දේ මතක තියාගෙන කතා කරනවා, AI key ආරක්ෂිතව", "Documents වල වැරදි හදන්න එක පාරක්, revisions 2ක්", "ප්‍රශ්න 20ක් විතර දාලා test කරනවා, දවස් 30ක් free bug fixes"],
       excludes: ["Scan කරපු photos වගේ PDFs, අතින් ලියපු documents, සංකීර්ණ charts", "Google Drive එකෙන් auto update වෙන එක, සීමාවක් නැති uploads", "ඔයාටම documents upload කරන admin එකක්, WhatsApp, භාෂා කීපයක්, voice", "100%ක් හරි උත්තර දෙනවා කියලා පොරොන්දුවක් නෑ"],
-      infra: "AI පාවිච්චියට, documents හොයන එකට (calls 1,000කට USD 2.50ක් විතර), documents තියාගන්න (1 GB දක්වා free) ගාස්තු ඔයාගේ OpenAI account එකෙන්." },
+      infra: "AI පාවිච්චියට, documents හොයන එකට (calls 1,000කට රු. 830ක් විතර), documents තියාගන්න (1 GB දක්වා free) ගාස්තු ඔයාගේ OpenAI account එකෙන්." },
     "ai-automation": { cat: "ai", label: "AI Content & Workflow Automation", lkr: 160000, weeks: 5, time: "සති 4 – 6", platform: "Make, n8n වගේ service එකක", screens: "වැඩ 1 · විදි 2 · templates 3", revisions: 2,
       blurb: "ඔයා දිනපතා කරන එක වැඩක් auto කරනවා. උදාහරණයක් විදියට, Google Sheet එකට අලුත් පේළියක් එකතු කළාම AI එක post එකක් draft කරනවා, ඔයා ඒක බලලා OK කළාම විතරක් යවනවා. ඒ එක වැඩේ විදි 2ක් (scenarios 2) හදනවා, වෙනම වැඩ 2ක් නෙවෙයි.",
       includes: ["AI එකෙන් text ලියවන වැඩක් (ඔයාගේ brand එකේ විදියට)", "ඒ වැඩේ විදි 2ක් දක්වා", "Templates 3ක් දක්වා (captions, product විස්තර, promo text)", "එක තැනකින් data ගන්නවා (උදා: Google Sheets), එක තැනකට දානවා (උදා: Google Docs)", "Auto පටන් ගන්න විදියක්: වෙලාවට, නැත්නම් යමක් වුණාම", "යවන්න කලින් ඔයාගේ OK එක ඉල්ලනවා", "එකම දේ දෙපාරක් යන්නේ නෑ, වැරදුණොත් ආයෙත් try කරනවා, record එකක් තියාගන්නවා", "Login ආරක්ෂිතව, bill එක වැඩි වුණොත් alert එකක්", "Items 30ක් විතර test කරනවා, revisions 2ක්, පැයක training එකක්", "Workflow එකේ copy එක ඔයාට, දවස් 30ක් free bug fixes"],
       excludes: ["Facebook, YouTube, WhatsApp වලට auto post කරන එක, එකපාර ගොඩක් අයට messages", "AI photos, videos, CRM, voice", "Admin dashboard එකක්, 24 පැයම බලාගන්න එක, මාසෙන් මාසෙට content හදන එක", "තවත් accounts, වැඩ එකතු කරන්න වෙනම මිලක්"],
-      infra: "Make වගේ automation service එකක plan එක (free plan එකක් තියෙනවා, නැත්නම් මාසෙකට USD 12ක් විතර), AI ගාස්තු ඔයාගේ accounts වලින්. Server, domain ඕන නෑ." },
+      infra: "Make වගේ automation service එකක plan එක (free plan එකක් තියෙනවා, නැත්නම් මාසෙකට රු. 4,000ක් විතර), AI ගාස්තු ඔයාගේ accounts වලින්. Server, domain ඕන නෑ." },
     "ai-assistant": { cat: "ai", label: "Advanced AI Business Assistant", badge: "Business වලට හොඳයි", lkr: 300000, weeks: 8.5, time: "සති 7 – 10", platform: "දැනට තියෙන site / dashboard + database", screens: "Data වර්ග 2 · බලන tools 2 · වෙනස් කරන tool 1", revisions: 3,
       blurb: "ඔයාගේ database එකේ data ගැන සාමාන්‍ය භාෂාවෙන් අහන්න පුළුවන් AI assistant එකක්. උදාහරණයක් විදියට \"මේ මාසේ ඉතුරු වෙලා තියෙන orders පෙන්නන්න\". ඔයා OK කළාට පස්සේ data වෙනස් කරන එක වැඩකුත් කරන්න පුළුවන්.",
       includes: ["ඔයාගේ site එකට හරි dashboard එකට හරි AI assistant එකක්", "ඔයාගේ Firebase, නැත්නම් Supabase database එකට සම්බන්ධ කරලා", "Google Sheets එකක් කියවන්නත් පුළුවන් (ඕන නම්)", "ඔයා අවසර දෙන data වර්ග 2ක් දක්වා බලන්න පුළුවන්", "Data වෙනස් කරන එක වැඩක්, අවසර තියෙන කෙනෙක් OK කළාට පස්සේ විතරයි", "Admin, Staff කියලා වෙන වෙනම access, ඕන data විතරක් බලනවා", "ඔයාට ඕන විදියේ summary එකක්, report එකක්", "AI එක රවට්ටලා වැඩි access ගන්න බැරි වෙන්න ආරක්ෂාව", "කවුද OK කළේ කියලා record එකක්, සීමා, monitoring", "Testing, revisions 3ක්, documents, දවස් 30ක් free bug fixes"],
@@ -215,7 +215,7 @@ window.HEXORA = {
       blurb: "පියවර කීපයක් තියෙන වැඩ තනියම කරන AI agent එකක්. උදාහරණයක් විදියට: අලුත් order එකක් ආවම ඒක check කරලා, customer ට email එකක් draft කරලා, staff කෙනෙක් OK කළාම යවලා, order status එක update කරනවා. වැඩ 2ක්, වෙනත් systems 2ක් එක්ක. Data වෙනස් කරන හැම වෙලාවකම මිනිහෙක්ගේ OK එක ඕන.",
       includes: ["එකඟ වුණු වැඩ විතරක් කරන AI agent එකක්", "පියවර කීපයක් තියෙන වැඩ 2ක් දක්වා (එක business වැඩකට)", "වෙනත් systems 2ක් එක්ක සම්බන්ධ කරලා (උදා: database එක, email)", "Tools 5ක්: data බලන ඒවා 3ක්, වෙනස් කරන ඒවා 2ක්", "Data වෙනස් කරන හැම වෙලාවකම මිනිහෙක් බලලා OK කරන්න ඕන", "Auto පටන් ගන්න විදි 2ක් දක්වා (වෙලාවට, නැත්නම් යමක් වුණාම)", "මඟදී නතර වුණොත් ආයෙත් try කරනවා, එකම දේ දෙපාරක් කරන්නේ නෑ, වැරදුණොත් alert එකක්", "මොකද වුණේ කියලා records, status එක බලන්න තැනක්", "Scenarios 50ක් විතර test කරනවා", "Documents, training, revisions 3ක්, source එක, දවස් 30ක් free bug fixes"],
       excludes: ["සීමාවක් නැති agents, internet එකේ ඕන දේ හොයන එක, තනියම සල්ලි ගනුදෙනු", "ඕන විදියට data වෙනස් කරන එක, එකපාර ගොඩක් අයට messages, auto refunds", "Documents කියවන එක (Knowledge Base එකත් එක්ක එකට මිලක් කියනවා)", "24 පැයම බලාගන්න එක, SLA, ලොකු company security"],
-      infra: "n8n වගේ automation service එකක plan එක (මාසෙකට €20ක් විතර ඉඳන්), AI ගාස්තු, database, email, SMS ඔයාගේ accounts වලින්. මේ ගාස්තු අපේ මිලට ඇතුළත් නෑ." },
+      infra: "n8n වගේ automation service එකක plan එක (මාසෙකට රු. 7,100ක් විතර ඉඳන්), AI ගාස්තු, database, email, SMS ඔයාගේ accounts වලින්. මේ ගාස්තු අපේ මිලට ඇතුළත් නෑ." },
     "ai-custom": { cat: "ai", label: "Custom AI Solutions / Enterprise AI Systems", lkr: 800000, from: true, weeks: 0, time: "Project එක අනුව", platform: "ඔයාගේ business එකට (quote එකට)", screens: "ඔයාගේ වැඩේ අනුව", revisions: 0,
       blurb: "ඔයාගේ business එකටම හදන AI system එකක්: staff ලට company documents හොයාගන්න AI එකක්, customer support AI එකක්, CRM, ERP systems එක්ක වැඩ කරන automation. Project එක බලලා quote එකක් දෙනවා.",
       includes: ["ඔයාගේ business එකට ගැළපෙන AI system එකක් design කරනවා", "Agents, auto වැඩ, වෙනත් systems එක්ක සම්බන්ධ කිරීම් (quote එකේ ලියලා)", "Staff ලට පාවිච්චි කරන්න තැනක්, dashboard එකක් (ඕන නම්)", "Documents කියවන එක (ඕන නම්)", "Login, access වර්ග, data වෙන් කරලා තියාගන්න එක, මිනිහෙක්ගේ OK එක, records", "Logs, alerts, bill එකට සීමා", "Security test, AI එක test කරන එක, documents, training", "දවස් 30ක් free bug fixes, source එක"],
@@ -306,8 +306,8 @@ window.HEXORA = {
 
   /* ---------- Launch extras ---------- */
   extras: {
-    playstore: { label: "Google Play එකේ publish කරන්න", note: "Google එකට එක පාරක් USD 25ක් වෙනම", usd: 15, for: ["app", "both"] },
-    appstore:  { label: "App Store එකේ publish කරන්න",   note: "Apple එකට අවුරුද්දකට USD 99ක් වෙනම", usd: 30, for: ["app", "both"] },
+    playstore: { label: "Google Play එකේ publish කරන්න", note: "Google එකට එක පාරක් රු. 8,300ක් විතර වෙනම", usd: 15, for: ["app", "both"] },
+    appstore:  { label: "App Store එකේ publish කරන්න",   note: "Apple එකට අවුරුද්දකට රු. 32,800ක් විතර වෙනම", usd: 30, for: ["app", "both"] },
     hosting:   { label: "Domain & Hosting setup",          note: "Domain, hosting ගාස්තු වෙනම",         usd: 25, for: ["web", "both"] },
     training:  { label: "Training & User guide",           note: "ඔයාගේ team එකට පාවිච්චි කරන විදිය කියලා දෙනවා",   usd: 15, for: ["app", "web", "both"] }
   },

@@ -117,6 +117,7 @@
 .shop-chips a[aria-current="true"] { background: var(--pro-acc, #2F6BFF); border-color: var(--pro-acc, #2F6BFF); color: #fff; }
 .shop-empty { padding: 40px 20px; text-align: center; border-radius: 16px; border: 1px dashed var(--pro-line2, #2B3142); color: var(--pro-mute, #A4AABB); }
 .shop-empty .btn { margin-top: 14px; }
+.shop-empty-h { margin: 0; font: inherit; font-weight: 700; color: var(--pro-fg, #ECEEF4); }   /* the empty cart's title is the page heading (h1), it looks as before */
 
 /* ---------- product.html ---------- */
 .pd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(18px, 3vw, 36px); align-items: start; }

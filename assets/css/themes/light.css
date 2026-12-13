@@ -521,6 +521,7 @@ html:where([data-theme="light"]) { scrollbar-color: #979FCA #F0F1F7; }
 :where(html[data-theme="light"]) .shop-chips a { border: 1px solid var(--pro-line2, #BFC5D5); color: var(--pro-fg, #1B202E); }
 :where(html[data-theme="light"]) .shop-chips a[aria-current="true"] { background: var(--pro-acc, #0041E0); border-color: var(--pro-acc, #0041E0); color: #10131E; }
 :where(html[data-theme="light"]) .shop-empty { border: 1px dashed var(--pro-line2, #BFC5D5); color: var(--pro-mute, #50586C); }
+:where(html[data-theme="light"]) .shop-empty-h { color: var(--pro-fg, #1B202E); }
 :where(html[data-theme="light"]) .pd-cat { color: var(--pro-acc-ink, #334262); }
 :where(html[data-theme="light"]) .pd-badge { background: rgba(219, 93, 6, 0.15); color: #72573B; }
 :where(html[data-theme="light"]) .pd-price { background: var(--pro-s1, #E7E9EF); border: 1px solid var(--pro-line, #CFD3E0); }
