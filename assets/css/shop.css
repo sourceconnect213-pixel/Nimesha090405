@@ -56,7 +56,6 @@
 .sb-dots button { pointer-events: auto; position: relative; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 2px; border: 0; border-radius: 99px; background: none; cursor: pointer; }
 .sb-dots button::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .35); transition: width .3s, background .3s; }
 .sb-dots button[aria-current="true"]::before { width: 22px; background: #fff; }
-.sb-dots button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .sb-side { display: grid; gap: 14px; }
 .sb-mini { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px; border-radius: 18px; text-decoration: none; color: #fff; min-height: 130px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--t1) 55%, #0B0F1E), color-mix(in srgb, var(--t2) 40%, #0B0F1E)); border: 1px solid rgba(255, 255, 255, .08); transition: transform .2s; }
