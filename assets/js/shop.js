@@ -129,6 +129,10 @@
     }
     const c = X.catOf(p.cat) || { name: "", full: "", slug: "" }, adv = C.advancePercent || 50;
     document.title = p.name + " | Hexora";
+    // canonical: this product's own address (only for a product that exists; the no-id / unknown-id page gets none)
+    let canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+    canon.href = "https://hexoraworks.com/product.html?id=" + encodeURIComponent(p.id);
     const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", (p.name + ": " + (window.HXT ? HXT(p.blurb) : p.blurb)).slice(0, 160));
     const facts = [["කාලය", p.time], p.platform && ["කොහෙටද", p.platform], p.screens && ["Package එකේ", p.screens], p.revisions && ["Revisions", String(p.revisions)], p.kind === "cr" && p.unit && ["මිල", money(p.price) + " / " + p.unit]].filter(Boolean);
     const payNote = p.from ? "මේ පටන් ගන්න මිල. ඔයාට ඕන දේවල් අහලා අවසාන මිල quote එකක් විදියට එවනවා."
