@@ -91,7 +91,7 @@ html[data-theme="light"] .lc-scrim { background: rgba(20, 28, 60, .28); }
 html[data-tone="light"] .lp-word, html[data-tone="light"] .lp-tag { filter: invert(1) hue-rotate(180deg); }
 /* text on the strong accent buttons stays white */
 html[data-theme="light"] :is(.btn-primary, .hx-cta, .sp-badge, .badge-accent) { color: #FFFFFF !important; }
-html[data-theme="light"] { --cyan: #0072A3; }
+html[data-theme="light"] { --cyan: #00638F; --pro-faint: #5B6276; }
 html[data-theme="light"] .pkc-badge { color: #FFFFFF !important; }
 html[data-theme="light"] .sp-price b { color: #B4500A; }
 html[data-theme="light"] :is(.btn-wa, .hx-wa, .wa-float) { color: #FFFFFF !important; }

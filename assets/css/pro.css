@@ -7,7 +7,7 @@
 :root {
   --pro-bg: #08090D; --pro-s1: #0E1016; --pro-s2: #141721; --pro-s3: #1A1E2A;
   --pro-line: #1F2330; --pro-line2: #2B3142;
-  --pro-fg: #ECEEF4; --pro-mute: #A4AABB; --pro-faint: #7D8497;
+  --pro-fg: #ECEEF4; --pro-mute: #A4AABB; --pro-faint: #949BAE;
   --pro-acc: #2F6BFF; --pro-acc-h: #4A80FF; --pro-acc-soft: rgba(47, 107, 255, .12); --pro-acc-ink: #8CB2FF;
   --pro-ok: #3BC98B;
   /* the shared tokens, flattened */
