@@ -34,7 +34,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CLAIMS = "hx_claims_v1";
   const STAGES = FB.stages, stageOf = k => STAGES.find(s => s.key === k) || STAGES[0];
-  const wa = text => (window.hxWhatsAppLink ? window.hxWhatsAppLink(text) : "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(text));
+  const wa = text => (window.hxWhatsAppLink ? window.hxWhatsAppLink(text) : "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(window.HXT ? HXT(text) : text));
   const fmtDay = d => { if (!d) return ""; const x = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + "T00:00:00" : d); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
   let mode = "login", projects = null, profile = null, poll = null, draft = {};
 
@@ -100,7 +100,7 @@
               '<div class="field"><label for="a-pin2">PIN එක ආයෙත් ගහන්න <span class="hint">(confirm)</span></label><input class="input acc-pin" id="a-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
               '<label class="acc-agree"><input type="checkbox" id="a-agree"> <span>මම <a href="terms.html" target="_blank" rel="noopener">Terms</a> සහ <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> කියවලා එකඟයි.</span></label>'
             : '<div class="field"><label for="a-phone">Phone number <span class="hint">(WhatsApp)</span></label><input class="input" id="a-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" value="' + esc(draft.raw || "") + '"></div>' +
-              '<div class="field"><label for="a-pin">PIN <span class="hint">(digits 6)</span></label><input class="input acc-pin" id="a-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></div>') +
+              '<div class="field"><label for="a-pin">PIN <span class="hint">(6 digits)</span></label><input class="input acc-pin" id="a-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></div>') +
           '<p class="acc-msg" id="acc-msg" role="alert"></p>' +
           '<button class="btn btn-primary btn-block btn-lg" type="submit">' + (up ? "Account එක හදන්න" : "ඉදිරියට") + "</button>" +
         "</form>" +
@@ -413,7 +413,7 @@
         '<form id="name-form" class="acc-form"><div class="field"><label for="s-name">නම</label><input class="input" id="s-name" type="text" maxlength="100" value="' + esc(name) + '"></div>' +
         '<button class="btn" type="submit">නම save කරන්න</button></form></section>' +
       (me.google ? "" : '<section class="acc-card"><h2>PIN එක මාරු කරන්න</h2>' +
-        '<form id="pin-form" class="acc-form"><div class="field"><label for="s-pin">අලුත් PIN (digits 6)</label><input class="input acc-pin" id="s-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
+        '<form id="pin-form" class="acc-form"><div class="field"><label for="s-pin">අලුත් PIN (6 digits)</label><input class="input acc-pin" id="s-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
         '<div class="field"><label for="s-pin2">ආයෙත් ගහන්න</label><input class="input acc-pin" id="s-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
         '<button class="btn" type="submit">PIN එක මාරු කරන්න</button></form></section>') +
       '<p class="acc-msg" id="acc-msg" role="status"></p>' +

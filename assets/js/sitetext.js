@@ -15,7 +15,7 @@
   const texts = window.HX_TEXTS && typeof window.HX_TEXTS === "object" ? window.HX_TEXTS : {};
   let editing = false;
   try { editing = /[?&]hxedit=1(&|$)/.test(location.search) && window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { editing = false; }
-  if (!editing && !Object.keys(texts).length) return;
+  if (!editing && (!Object.keys(texts).length || document.documentElement.getAttribute("data-lang") === "en")) return;   // English: lang.js has the words
 
   // never touched: code, form boxes, the chat widget's own parts, and anything marked data-no-edit
   const SKIP = "script,style,noscript,svg,canvas,textarea,input,.numpad,.lc,.toast,.loader,[data-no-edit],[contenteditable]";

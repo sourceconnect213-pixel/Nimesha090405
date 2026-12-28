@@ -226,7 +226,12 @@
       }), { rootMargin: "200px" });
       spots.forEach(s => io.observe(s));
     });
-    if (document.readyState === "complete") begin(); else window.addEventListener("load", begin, { once: true });
+    // starting WebGL stops the page for a moment: do it after the entrance has played and while nobody is scrolling
+    let lastScroll = 0; window.addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+    const quiet = () => (performance.now() - lastScroll < 400 ? setTimeout(quiet, 250) : begin());
+    const after = () => setTimeout(quiet, spots.some(s => s.closest("[data-enter]")) ? 2300 : 0);
+    const loaded = () => (document.documentElement.classList.contains("hx-wait") ? window.addEventListener("hx:go", after, { once: true }) : after());
+    if (document.readyState === "complete") loaded(); else window.addEventListener("load", loaded, { once: true });
   }
 
   /* ---------- hero video ---------- */
@@ -359,7 +364,7 @@
 
   /* ---------- contact details from config ---------- */
   const wa = (C.whatsapp || "").replace(/\D/g, "");
-  window.hxWhatsAppLink = text => "https://wa.me/" + wa + (text ? "?text=" + encodeURIComponent(text) : "");
+  window.hxWhatsAppLink = text => "https://wa.me/" + wa + (text ? "?text=" + encodeURIComponent(window.HXT ? HXT(text) : text) : "");
   $$("[data-wa-link]").forEach(a => { a.href = window.hxWhatsAppLink(a.getAttribute("data-wa-link")); });
   $$("[data-email]").forEach(el => { el.textContent = C.email; if (el.tagName === "A") el.href = "mailto:" + C.email; });
   const call = String(C.callNumber || "").replace(/\D/g, "") || wa;   // Website → Contact in the admin panel

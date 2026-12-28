@@ -20,7 +20,7 @@
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
     card: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>'
   };
-  const wa = text => (window.hxWhatsAppLink ? window.hxWhatsAppLink(text) : "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(text));
+  const wa = text => (window.hxWhatsAppLink ? window.hxWhatsAppLink(text) : "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(window.HXT ? HXT(text) : text));
   const sortBy = (list, how) => how === "low" ? list.slice().sort((a, b) => a.price - b.price) : how === "high" ? list.slice().sort((a, b) => b.price - a.price) : list;
   const toast = text => {
     let t = $(".shop-toast");
@@ -129,7 +129,7 @@
     }
     const c = X.catOf(p.cat) || { name: "", full: "", slug: "" }, adv = C.advancePercent || 50;
     document.title = p.name + " | Hexora";
-    const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", (p.name + ": " + p.blurb).slice(0, 160));
+    const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", (p.name + ": " + (window.HXT ? HXT(p.blurb) : p.blurb)).slice(0, 160));
     const facts = [["කාලය", p.time], p.platform && ["කොහෙටද", p.platform], p.screens && ["Package එකේ", p.screens], p.revisions && ["Revisions", String(p.revisions)], p.kind === "cr" && p.unit && ["මිල", money(p.price) + " / " + p.unit]].filter(Boolean);
     const payNote = p.from ? "මේ පටන් ගන්න මිල. ඔයාට ඕන දේවල් අහලා අවසාන මිල quote එකක් විදියට එවනවා."
       : p.monthly ? "මාසික plan එකක්. Order එක confirm වුණාම පළවෙනි මාසෙට ගෙවන්න." : "Order එක confirm වුණාම " + adv + "% advance එකක් (" + money(P.smartRound(p.price * adv / 100, C)) + "), ඉතුරු ටික වැඩේ බාර දෙද්දී.";

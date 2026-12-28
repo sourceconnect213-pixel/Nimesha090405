@@ -25,8 +25,9 @@
      Visible for at least 0.7 s counted from the start of the page load, and gone as soon as the page has loaded, never later than
      1.8 s. It must not wait for Firebase or any other script (the page content is already in the HTML). */
   const loader = $(".loader");
+  if (window.HXGo && (!loader || root.classList.contains("no-loader"))) window.HXGo();   // no splash: the entrance starts now
   if (loader) {
-    const finish = () => { loader.classList.add("done"); try { sessionStorage.setItem("hx_seen", "1"); } catch (e) { /* storage blocked */ } };
+    const finish = () => { loader.classList.add("done"); if (window.HXGo) window.HXGo(); try { sessionStorage.setItem("hx_seen", "1"); } catch (e) { /* storage blocked */ } };
     const hide = () => setTimeout(finish, Math.max(0, 700 - performance.now()));
     if (document.readyState === "complete") hide(); else window.addEventListener("load", hide, { once: true });
     setTimeout(finish, Math.max(0, 1800 - performance.now()));

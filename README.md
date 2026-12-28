@@ -177,6 +177,19 @@ What made the difference, each measured on its own:
 - **Icons** are SVG line icons, not emoji (logged-in hint, refresh, package star, admin chat buttons).
 - Sinhala text is never letter-spaced (labels, steps, breadcrumbs, estimate bar).
 
+## Sinhala / English (`assets/js/lang.js`, `assets/js/lang-en.js`)
+
+- The **සිං | EN** switch in the header turns the whole public site into English. The choice is remembered (`localStorage` `hx_lang`); a link can open the site in one language with `?lang=en` or `?lang=si`. The admin panel stays in Sinhala.
+- The pages and scripts are written in Sinhala only. In English mode `lang.js` loads `lang-en.js` and swaps every text, placeholder, label, page title, WhatsApp and e-mail message as it appears. Sinhala visitors never download the English file.
+- **A new or changed Sinhala text needs a line in `lang-en.js`**, or it stays in Sinhala. Numbers are written `#`, so a price change needs nothing. This is also true for new texts, packages and notices added in the admin panel (Pages-tab edits of existing texts show in Sinhala mode only).
+- To find what is missing: open a page with `?lang=en` and run `HXLang.missing()` in the browser console.
+- Text a person typed (chat messages) is marked `data-as-written` and never changed. FAQ voice answers and package videos are Sinhala audio; the video transcript is shown in English.
+
+### What happens when the home page opens
+
+- The hero waits (`hx-wait` in `build.css`) until the launch screen ends, so its entrance is seen instead of playing behind it. `nav.js` calls `HXGo` at that moment.
+- `story.js`, `build.js` and `hmark.js` load directly, not after the saved content. The 3D H starts about 2.3 s later, when nobody is scrolling, because starting it blocks the page for a moment.
+
 ## Browsers and devices that were actually run
 - **Chromium** (Blink): every page on 19 device / screen profiles (iPhone SE/13/14 Pro Max, Pixel 7, Galaxy S8/S9+/A55, iPad Mini/Pro, Galaxy Tab, laptops, 1080p, 1440p, 320 px, phones in landscape): no sideways scroll, no console errors, no CSP violations, no element stuck invisible, every control at least 44 px on touch.
 - **3D**: drawn and checked in Chromium and real WebKit (screenshots), the fallback checked in Firefox without WebGL, "reduce motion" draws one still frame.

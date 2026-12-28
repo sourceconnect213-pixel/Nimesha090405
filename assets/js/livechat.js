@@ -18,7 +18,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
   };
   const A = HC.api(FB.fs, FB.db, "guest");
-  const wa = "https://wa.me/" + String(C.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi Hexora! මට project එකක් ගැන කතා කරන්න ඕන.");
+  const wa = "https://wa.me/" + String(C.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(window.HXT ? HXT("Hi Hexora! මට project එකක් ගැන කතා කරන්න ඕන.") : "Hi Hexora! මට project එකක් ගැන කතා කරන්න ඕන.");
   let guest = store.get(KEY);   // { id, name, phone }
   let panel = null, ctl = null, isOpen = false, dot = null;
 
@@ -182,7 +182,7 @@
     try {
       await create(who.name, phone, "(Request " + (who.ref || "") + " ගැන chat)");
       showChat();
-      await A.send(guest.id, null, "c", { kind: "text", text: "Hi! මම දැන් project request එකක් එව්වා. Ref: " + (who.ref || "") });
+      await A.send(guest.id, null, "c", { kind: "text", text: (window.HXT || String)("Hi! මම දැන් project request එකක් එව්වා. Ref: " + (who.ref || "")) });
     } catch (e) { isOpen = false; open(); }
   }
   window.HXLive = { open: open, start: start };

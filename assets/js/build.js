@@ -68,7 +68,7 @@
   const go = bs.querySelector(".bs-go"), lis = Array.from(bs.querySelectorAll(".bs-steps li"));
   function draw(k, swap) {
     const t = T[k]; kind = k; lastN = -1;
-    show.innerHTML = '<span class="bs-glow"></span><div class="bs-say">' + Array.from(t.say.split(/(\s+)/)).map(w => /\s/.test(w) ? w : "<u>" + w + "</u>").join("") + "</div>" +
+    show.innerHTML = '<span class="bs-glow"></span><div class="bs-say">' + Array.from((window.HXT ? HXT(t.say) : t.say).split(/(\s+)/)).map(w => /\s/.test(w) ? w : "<u>" + w + "</u>").join("") + "</div>" +
       '<div class="bs-dev k-' + k + '"><div class="bs-frame"><div class="bs-layer bs-wire">' + t.html + '</div><div class="bs-layer bs-done">' + t.html + '</div><span class="bs-scan"></span></div>' +
       t.tags.map((g, i) => '<div class="bs-tag t' + (i + 1) + '"><i></i><span>' + g[0] + "<small>" + g[1] + "</small></span></div>").join("") + '</div><span class="bs-ex">උදාහරණයක්</span>';
     marks = Array.from(show.querySelectorAll(".bs-say u"));

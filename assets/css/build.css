@@ -34,6 +34,11 @@
 @keyframes ob-pen { 0% { stroke-dashoffset: 1; } 38%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
 .lx-story.ob-rest .ob *, .lx-story.ob-rest .ob svg { animation-play-state: paused; }
 
+/* the entrance is held until the splash has lifted (lang.js, nav.js) */
+.hx-wait .lx-story[data-enter] :is(.ob, .lx-copy > *, .lx-obj, .lx-bar) { animation-play-state: paused !important; }
+/* room for the shop part while it is being drawn: what is below does not jump */
+[data-shop="home"]:empty { min-height: 2600px; }
+
 /* ---------- 2. the build scene ---------- */
 .bs { position: relative; --p: 1; --type: 1; --wire: 1; --fill: 1; --live: 1; }
 .bs.is-pinned { height: 340vh; height: 340svh; }

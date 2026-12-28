@@ -15,6 +15,8 @@
   const F = window.HX_FIREBASE || {};
   const KEY = "hx_content_v1", FRESH = 10 * 60000, WAIT = 1500;
   let started = false;
+  const srcOf = src => base + src + (ver && src.indexOf("?") < 0 ? "?v=" + ver : "");
+  scripts.forEach(src => { const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = srcOf(src); document.head.appendChild(l); });   // they download while the saved content is on its way
 
   function readCache() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function writeCache(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage blocked */ } }
@@ -83,7 +85,7 @@
     apply(c);
     scripts.forEach(src => {
       const s = document.createElement("script");
-      s.src = base + src + (ver && src.indexOf("?") < 0 ? "?v=" + ver : ""); s.async = false;   // run in the listed order
+      s.src = srcOf(src); s.async = false;   // run in the listed order
       document.body.appendChild(s);
     });
   }

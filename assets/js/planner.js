@@ -549,7 +549,7 @@
     $("#ref-id").textContent = ref;
     $("#summary-text").textContent = msg;
     $("#send-wa").href = window.hxWhatsAppLink(msg);
-    const plain = msg.replace(/\*/g, "");
+    const plain = (window.HXT ? HXT(msg) : msg).replace(/\*/g, "");
     $("#send-email").href = "mailto:" + C.email + "?subject=" + encodeURIComponent("New project request – " + ref) + "&body=" + encodeURIComponent(plain);
     $("#copy-btn").onclick = () => copy(plain);
     $$("[data-ref]").forEach(el => { el.textContent = ref; });

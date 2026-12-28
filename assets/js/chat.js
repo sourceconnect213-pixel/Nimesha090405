@@ -162,7 +162,7 @@
       let body;
       if (m.kind === "image" && IMG.indexOf(m.mime) !== -1 && B64.test(m.data || "")) body = '<img class="chat-img" alt="Photo" src="data:' + m.mime + ";base64," + m.data + '">';
       else if (m.kind === "audio" && AUD.indexOf(m.mime) !== -1 && B64.test(m.data || "")) body = voiceHtml(m);
-      else if (m.kind === "text") body = "<p>" + esc(m.text) + "</p>";
+      else if (m.kind === "text") body = "<p data-as-written>" + esc(m.text) + "</p>";
       else body = '<p class="chat-bad">(මේ message එක පෙන්නන්න බෑ)</p>';
       const mine = m.from === me;
       return '<div class="chat-m ' + (mine ? "me" : "them") + '" data-id="' + esc(m.id) + '" data-t="' + esc(m.createdAt) + '">' + body +

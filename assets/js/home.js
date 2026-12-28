@@ -36,7 +36,7 @@
       qb.querySelector(".q-rows div:nth-child(2) dt").textContent = "Advance (" + adv + "%)";
       qb.querySelector(".q-adv").textContent = P.formatLKR(Math.round(lkr * adv / 100));
       qb.querySelector(".q-rev").textContent = p.revisions || "—";
-      qb.querySelector(".q-inc").innerHTML = (p.includes || []).slice(0, 3).map(x => "<li>" + esc(x.split(/[,(]/)[0].trim()) + "</li>").join("");
+      qb.querySelector(".q-inc").innerHTML = (p.includes || []).slice(0, 3).map(x => "<li>" + esc((window.HXT ? HXT(x) : x).split(/[,(]/)[0].trim()) + "</li>").join("");
     };
     let qi = 0; put(keys[0]);
     if (keys.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {

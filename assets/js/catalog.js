@@ -135,7 +135,7 @@
 
   /* ---------- small pieces of HTML shared by the shop pages ---------- */
   const money = n => P.formatLKR(n);
-  const priceHtml = p => (p.from ? '<small>ඉඳන්</small> ' : "") + "<b>" + money(p.price) + "</b>" + (p.monthly ? "<small> / මාසයට</small>" : p.kind === "cr" && p.unit ? "<small> / " + esc(p.unit) + "</small>" : "");
+  const priceHtml = p => (p.from ? '<small>පටන් ගන්නේ</small> ' : "") + "<b>" + money(p.price) + "</b>" + (p.monthly ? "<small> / මාසයට</small>" : p.kind === "cr" && p.unit ? "<small> / " + esc(p.unit) + "</small>" : "");
   // the picture of a product: its category's picture (or, without one, the category colours with the service icon) and the name
   function tile(p, big) {
     const c = catOf(p.cat) || { tint: ["#2563EB", "#7C3AED"], icon: "", name: "" }, pic = img(p.cat, !big);
