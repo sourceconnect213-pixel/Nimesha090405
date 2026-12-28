@@ -132,3 +132,5 @@ html[data-tone="light"] .lg button[aria-pressed="true"] { background: #1B202E; c
 .auth-hint { display: block; }
 .auth-hint a { display: inline; min-height: 0; padding-inline: 0; }
 html[data-tone="light"] .lx-bar-q, html[data-tone="light"] .lx-bar small { color: #565B6C; }
+/* many pages are drawn by script: keep the footer below the screen while they load, so nothing jumps */
+body:not(.admin) main { min-height: 100vh; }
