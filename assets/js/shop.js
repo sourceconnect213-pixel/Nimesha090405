@@ -89,7 +89,9 @@
     let x0 = null; sb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     sb.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
     clearInterval(slideTimer);
-    if (n > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) slideTimer = setInterval(() => { if (!hold && !document.hidden) go(i + 1); }, 5000);
+    // "reduce motion" is read at each step, so turning it on (or off) in the system settings takes effect without a reload
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    if (n > 1) slideTimer = setInterval(() => { if (!hold && !document.hidden && !still.matches) go(i + 1); }, 5000);
   }
 
   /* ================= shop.html: search / category ================= */

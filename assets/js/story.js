@@ -8,7 +8,8 @@
    Both only read the scroll position and write CSS custom properties / classes, in one rAF per frame. */
 (function () {
   "use strict";
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = reduceMQ.matches;   // updated below when the setting changes while the page is open
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);           // 0 before a, 1 after b
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -95,6 +96,9 @@
   const queue = () => { if (!raf) raf = requestAnimationFrame(frame); };
   setPin();
   if (pinMQ.addEventListener) pinMQ.addEventListener("change", () => { setPin(); queue(); });
+  // "reduce motion" turned on: the story lets go and every part is simply there; turned off: it pins again
+  const onMotion = () => { reduce = reduceMQ.matches; setPin(); lit = -1; if (reduce) words.forEach(w => w.classList.add("is-on")); queue(); };
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onMotion); else if (reduceMQ.addListener) reduceMQ.addListener(onMotion);
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   queue();
