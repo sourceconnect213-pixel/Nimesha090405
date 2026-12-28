@@ -8,6 +8,7 @@
   const root = document.getElementById("svc-root");
   if (!root || !C || !P || !S) return;
   const $ = (s, r = document) => r.querySelector(s);
+  const SITE = "https://hexoraworks.com";
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -235,6 +236,14 @@
   if (cur && window.HXSecTabs) window.HXSecTabs.init(root);
 
   document.title = (cur ? cur.name : "Services") + " | Hexora";
+  // canonical: one service → its own ?s= address; the plain hub → service.html. An unknown ?s= gets none: it may be a
+  // service added in the admin panel whose saved copy has not arrived yet, so it is not declared a copy of the hub.
+  // Always the https site, also when the page was opened over http or another host name.
+  if (cur || !slug) {
+    let canon = $('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+    canon.href = SITE + "/service.html" + (cur ? "?s=" + encodeURIComponent(cur.slug) : "");
+  }
   const meta = $('meta[name="description"]');
   if (meta && cur) meta.setAttribute("content", cur.name + ": " + cur.summary);
   if (cur) {
@@ -242,12 +251,11 @@
     const setMeta = (sel, v) => { const m = $(sel); if (m) m.setAttribute("content", v); };
     setMeta('meta[property="og:title"]', cur.name + " | Hexora");
     setMeta('meta[property="og:description"]', cur.summary);
-    setMeta('meta[property="og:url"]', location.origin + location.pathname + "?s=" + encodeURIComponent(cur.slug));
-    const canon = $('link[rel="canonical"]'); if (canon) canon.setAttribute("href", location.origin + location.pathname + "?s=" + encodeURIComponent(cur.slug));
+    setMeta('meta[property="og:url"]', SITE + "/service.html?s=" + encodeURIComponent(cur.slug));
     // structured data: this service and the fixed-price packages it lists (LKR)
     try {
       const pk = showPk(cur) ? Object.entries(P.packagesOf(C, pkCat(cur), cur.pkgKeys)) : [];
-      const ld = { "@context": "https://schema.org", "@type": "Service", name: cur.name, description: cur.summary, provider: { "@type": "Organization", name: "Hexora" }, areaServed: "LK", url: location.origin + location.pathname + "?s=" + cur.slug };
+      const ld = { "@context": "https://schema.org", "@type": "Service", name: cur.name, description: cur.summary, provider: { "@type": "Organization", name: "Hexora" }, areaServed: "LK", url: SITE + "/service.html?s=" + encodeURIComponent(cur.slug) };
       if (pk.length) ld.offers = pk.map(([k, p]) => ({ "@type": "Offer", name: p.label, price: String(p.lkr), priceCurrency: "LKR", url: location.origin + "/start-project.html?package=" + k, description: (p.from ? "Starting price, final by quotation. " : "") + (p.monthly ? "Per month. " : "") + "Development / service fee only; hosting, cloud usage and third-party fees are separate." }));
       const tag = document.createElement("script"); tag.type = "application/ld+json"; tag.textContent = JSON.stringify(ld); document.head.appendChild(tag);
     } catch (e) { /* structured data is optional */ }
