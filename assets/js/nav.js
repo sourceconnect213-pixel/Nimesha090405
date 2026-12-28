@@ -184,9 +184,10 @@
     fillServices();
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fillServices);
     window.addEventListener("hx:ready", fillServices);   // the copy saved from the admin panel
-    svcBtn.addEventListener("click", () => setSvc(svcBtn.getAttribute("aria-expanded") !== "true"));
     const li = svcBtn.parentElement;
     const hoverable = window.matchMedia("(hover: hover) and (min-width: 901px)");
+    // with a mouse the menu is already open from pointing at it: the click keeps it open (it used to close it); keys and touch toggle
+    svcBtn.addEventListener("click", e => setSvc((hoverable.matches && e.detail > 0) || svcBtn.getAttribute("aria-expanded") !== "true"));
     let t = 0;
     li.addEventListener("mouseenter", () => { if (hoverable.matches) { clearTimeout(t); setSvc(true); } });
     li.addEventListener("mouseleave", () => { if (hoverable.matches) t = setTimeout(() => setSvc(false), 160); });

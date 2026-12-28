@@ -4,7 +4,7 @@
    estimate settles beside it. Phones, tablets, short windows and "reduce motion": the same parts, no pin.
    ===================================================================================================== */
 :root {
-  --lx-fg: #F3F3F3; --lx-mute: rgba(243, 243, 243, .68); --lx-faint: rgba(243, 243, 243, .5);
+  --lx-fg: #F3F3F3; --lx-mute: rgba(243, 243, 243, .68); --lx-faint: rgba(243, 243, 243, .6);
   --lx-glass: rgba(255, 255, 255, .055); --lx-glass-2: rgba(255, 255, 255, .085); --lx-glass-3: rgba(255, 255, 255, .12);
   --lx-edge: rgba(255, 255, 255, .11); --lx-edge-2: rgba(255, 255, 255, .18); --lx-ice: #9FE6FF;
   --lx-blur: blur(22px) saturate(160%);
@@ -55,10 +55,17 @@
 .lx-prog { display: none; }
 
 /* computer: the stage is pinned while the section scrolls by */
-.lx-story.is-pinned { height: 270vh; }
+.lx-story.is-pinned { height: 230vh; }
 .lx-story.is-pinned .lx-stage { position: sticky; top: var(--hh, 76px); height: calc(100vh - var(--hh, 76px)); min-height: 560px; }
-.lx-story.is-pinned .lx-obj { position: absolute; left: 50%; top: 45%; width: min(64vh, 560px); transform: translate(calc(-50% + var(--ox, 20vw)), -50%) scale(var(--sc, .92)); will-change: transform; }
-.lx-story.is-pinned .lx-copy { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-56% - (1 - var(--a-copy, 1)) * 40px)); opacity: var(--a-copy, 1); }
+.lx-story.is-pinned .lx-obj { position: absolute; left: 50%; top: calc(45% - var(--lift, 0px) / 2); width: min(64vh, 560px); transform: translate(calc(-50% + var(--ox, 20vw)), -50%) scale(var(--sc, .92)); will-change: transform; }
+.lx-story.is-pinned .lx-h1 { font-size: min(6vw, 5.4rem, 9.2vh) !important; }
+.lx-story.is-pinned .lx-copy { position: absolute; left: 0; right: 0; top: calc(50% - 46px - var(--lift, 0px) / 2); transform: translateY(calc(-50% - (1 - var(--a-copy, 1)) * 40px)); opacity: var(--a-copy, 1); }
+/* short laptop windows: everything still fits between the header and the glass bar */
+@media (max-height: 780px) {
+  .lx-story.is-pinned .lx-h1 { font-size: min(5.4vw, 7.2vh) !important; }
+  .lx-story.is-pinned .lx-copy { gap: 14px; } .lx-story.is-pinned .lx-copy .lead { max-width: 54ch; font-size: 1rem; line-height: 1.55; }
+  .lx-story.is-pinned .lx-obj { width: min(58vh, 520px); }
+}
 .lx-story.is-pinned.copy-off .lx-copy { visibility: hidden; }
 .lx-story.is-pinned .lx-specs li { position: absolute; width: min(260px, 22vw); opacity: var(--o); transform: translateY(var(--y)); }
 .lx-story.is-pinned .sp1 { --o: var(--a-s1, 0); --y: var(--y-s1, 24px); left: max(var(--gutter), calc(50% - 560px)); top: 18%; }

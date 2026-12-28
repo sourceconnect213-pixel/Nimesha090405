@@ -250,7 +250,7 @@
 
     $("#est-usd").textContent = e.usdText;
     $("#est-weeks").textContent = e.time;
-    tweenText($("#est-adv"), prev ? prev.advance : null, e.advance, rnd);
+    tweenText($("#est-adv"), prev ? prev.advance : null, e.advance, v => P.formatLKR(Math.round(v)));   // exact, as on the home page and in the cart
     if (e.maintenance != null) $("#est-maint").textContent = P.formatLKR(e.maintenance) + " / මාසයට";
     $("#est-lines").innerHTML = e.lines.map(l => "<li><span>" + esc(l.label) + "</span><b>" + P.formatLKR(l.lkr) + "</b></li>").join("");
     bar.textContent = P.formatLKR(e.lo) + (e.hi != null ? " +" : "");

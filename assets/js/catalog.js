@@ -129,7 +129,7 @@
     const ls = lines(), adv = C.advancePercent || 50;
     const once = ls.filter(l => !l.p.monthly).reduce((s, l) => s + l.p.price * l.qty, 0);
     const monthly = ls.filter(l => l.p.monthly).reduce((s, l) => s + l.p.price * l.qty, 0);
-    const advance = once ? P.smartRound(once * adv / 100, C) : 0;
+    const advance = once ? Math.round(once * adv / 100) : 0;
     return { lines: ls, once: once, monthly: monthly, advance: advance, advancePercent: adv, dueNow: advance + monthly, later: once - advance, items: ls.reduce((n, l) => n + l.qty, 0) };
   }
 

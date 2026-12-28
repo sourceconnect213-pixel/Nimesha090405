@@ -72,7 +72,7 @@
       usdHigh: Math.round(usd * (cfg.rangeSpread || 1.25)),
       lowLKR: lowLKR,
       highLKR: highLKR,
-      advanceLKR: roundLKR(lowLKR * (cfg.advancePercent || 50) / 100, step),
+      advanceLKR: Math.round(lowLKR * (cfg.advancePercent || 50) / 100),   // the exact %, the same amount on every page
       maintenanceLKR: roundLKR(size.maintenanceUsd * rate, step),
       weeksLow: wLow,
       weeksHigh: wHigh,
@@ -138,7 +138,7 @@
       totalLKR: total,
       // a monthly service fee is prepaid in full each month; a one-time project pays the advance %
       advancePercent: p.monthly ? 100 : (cfg.advancePercent || 50),
-      advanceLKR: p.monthly ? total : smartRound(total * (cfg.advancePercent || 50) / 100, cfg),
+      advanceLKR: p.monthly ? total : Math.round(total * (cfg.advancePercent || 50) / 100),
       weeksLow: wLow,
       weeksHigh: Math.max(wLow + 1, Math.round(weeks * 1.3)),
       lines: lines.map(l => ({ label: l.label, lkr: packageLKR(cfg, l.base, rate) }))
@@ -177,7 +177,7 @@
     return {
       usd: Math.round(usd),
       totalLKR: totalLKR,
-      advanceLKR: smartRound(totalLKR * (cfg.advancePercent || 50) / 100, cfg),
+      advanceLKR: Math.round(totalLKR * (cfg.advancePercent || 50) / 100),
       daysLow: dLow,
       daysHigh: Math.max(dLow + 1, Math.ceil(days * 1.3)),
       units: units,

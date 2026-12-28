@@ -37,7 +37,7 @@ h2.display { font-size: clamp(1.5rem, 2.8vw, 2.2rem) !important; line-height: 1.
 .btn { border-radius: var(--rad-m) !important; box-shadow: none !important; font-weight: 700 !important; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease !important; }
 .btn-primary, .hx-cta { background: var(--pro-acc) !important; background-image: none !important; color: #fff !important; border: 1px solid var(--pro-acc) !important; }
 .btn:not(.btn-primary):not(.btn-wa) { background: transparent !important; border: 1px solid var(--pro-line2) !important; color: var(--pro-fg) !important; }
-.btn-wa { background: #16A34A !important; border: 1px solid #16A34A !important; }
+.btn-wa { background: #15803D !important; border: 1px solid #15803D !important; }
 @media (hover: hover) {
   .btn-primary:hover, .hx-cta:hover { background: var(--pro-acc-h) !important; border-color: var(--pro-acc-h) !important; transform: none !important; }
   .btn:not(.btn-primary):not(.btn-wa):hover { background: var(--pro-s2) !important; border-color: #3A4154 !important; transform: none !important; }
@@ -169,7 +169,7 @@ h2.display { font-size: clamp(1.5rem, 2.8vw, 2.2rem) !important; line-height: 1.
 
 /* ---- package cards: flat, the popular one marked by a border and a small label ---- */
 .pkc.hot { background: var(--pro-s1) !important; border: 1px solid var(--pro-acc) !important; box-shadow: none !important; }
-.pkc-badge { background: var(--pro-acc) !important; box-shadow: none !important; border-radius: 6px !important; font-weight: 700 !important; font-size: .74rem !important; padding: 4px 10px !important; top: -11px !important; }
+.pkc-badge { background: #245CE6 !important; box-shadow: none !important; border-radius: 6px !important; font-weight: 700 !important; font-size: .74rem !important; padding: 4px 10px !important; top: -11px !important; }
 .pkc-price b { font-weight: 700 !important; }
 .pkc-meta li { border-radius: 6px !important; background: var(--pro-s2) !important; border-color: var(--pro-line) !important; color: var(--pro-mute) !important; font-weight: 600 !important; }
 .pkc-inc svg { background: none !important; padding: 2px !important; stroke: var(--pro-ok) !important; }

@@ -456,6 +456,7 @@ html:where([data-theme="purple"]) { scrollbar-color: #562E71 #09050C; }
 :where(html[data-theme="purple"]) .mk-logo.l1 { background: #2A0F36; }
 :where(html[data-theme="purple"]) .mk-logo.l2 { color: #2A0F36; }
 :where(html[data-theme="purple"]) .mk-logo.l3 { background: #FFFFFF; color: #2A0F36; }
+:where(html[data-theme="purple"]) .pkc-badge { background: #9335E3 !important; }
 :where(html[data-theme="purple"]) .pk-switch button[aria-selected="true"] .pk-ic { color: #FFFFFF; }
 :where(html[data-theme="purple"]) .sx-bar::before { background: rgba(11, 8, 13, 0.92) !important; }
 :where(html[data-theme="purple"]) .input:focus { box-shadow: 0 0 0 3px rgba(166, 67, 250, 0.2) !important; }
@@ -616,7 +617,7 @@ html:where([data-theme="purple"])::before { background:
 }
 
 /* ---- story.css ---- */
-:root:where([data-theme="purple"]) { --lx-mute: rgba(243, 243, 243, 0.68); --lx-faint: rgba(243, 243, 243, 0.5); --lx-glass: rgba(255, 255, 255, 0.055); --lx-glass-2: rgba(255, 255, 255, 0.085); --lx-glass-3: rgba(255, 255, 255, 0.12); --lx-edge: rgba(255, 255, 255, 0.11); --lx-edge-2: rgba(255, 255, 255, 0.18); --lx-ice: #F7A7F0; --lx-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 50px -28px rgba(0, 0, 0, 0.85); }
+:root:where([data-theme="purple"]) { --lx-mute: rgba(243, 243, 243, 0.68); --lx-faint: rgba(243, 243, 243, 0.6); --lx-glass: rgba(255, 255, 255, 0.055); --lx-glass-2: rgba(255, 255, 255, 0.085); --lx-glass-3: rgba(255, 255, 255, 0.12); --lx-edge: rgba(255, 255, 255, 0.11); --lx-edge-2: rgba(255, 255, 255, 0.18); --lx-ice: #F7A7F0; --lx-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 50px -28px rgba(0, 0, 0, 0.85); }
 :where(html[data-theme="purple"]) .lx-specs li, :where(html[data-theme="purple"]) .lx-quote .q-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)) !important; }
 :where(html[data-theme="purple"]) .lx-light .l1 { background: radial-gradient(circle, rgba(252, 187, 237, 0.4), transparent 62%); }
 :where(html[data-theme="purple"]) .lx-light .l2 { background: radial-gradient(circle, rgba(166, 67, 250, 0.35), transparent 62%); }
