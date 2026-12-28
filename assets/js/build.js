@@ -46,7 +46,7 @@
       html: '<div class="m m-app"><div class="hd m-row m-sp" data-b style="--i:0"><b>ඔයාගේ Bakery</b><svg viewBox="0 0 24 24" width="1.6em" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4h2l2.400 11h10l2-8H6"/><circle cx="9" cy="20" r="1.500"/><circle cx="16" cy="20" r="1.500"/></svg></div>' +
         '<div class="bn m-row m-sp" data-b style="--i:1"><div><b>උණු උණු පාන්</b>හවස 4ට ready</div>' + loaf + "</div>" +
         '<div class="m-gr">' + it(bun, "Bun", "රු. 80", 2) + it(cake, "Cake", "රු. 450", 3) + it(loaf, "පාන්", "රු. 160", 4) + it(roll, "කිඹුලා", "රු. 100", 5) + "</div>" +
-        '<div class="bt" data-b style="--i:6">Order කරන්න</div></div>' },
+        '<div class="bt" data-b style="--i:6"><span>Order කරන්න</span></div></div>' },
     web: { say: "Google එකෙන් හොයාගන්න පුළුවන් website එකක් ඕන", cta: "Website packages බලන්න", href: "packages.html#web",
       tags: [["Site එක live", "ඔයාගේ domain එකෙන්"], ["අලුත් message එකක්", "“Cake එකක් order කරන්න ඕන”"], ["Phone එකටත් හරියටම", "හැම screen එකකටම"]],
       html: '<div class="m m-web">' + bar + '<div class="nv m-row m-sp" data-b style="--i:0"><b>ඔයාගේ Bakery</b><div class="m-row"><span>Menu</span><span>අපි ගැන</span><span>Contact</span></div></div>' +

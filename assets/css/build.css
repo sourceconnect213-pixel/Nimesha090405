@@ -84,6 +84,7 @@
 /* the plan: the same layout, only its outlines, block after block */
 .bs-wire * { color: transparent !important; background: none !important; border-color: transparent !important; box-shadow: none !important; }
 .bs-wire svg { visibility: hidden; }
+.bs-wire * { visibility: hidden; } .bs-wire [data-b] { visibility: visible; }   /* the dashed boxes show; the words inside them (already transparent) are hidden */
 .bs-wire [data-b] { border: 1.5px dashed #A9C4FF !important; opacity: calc(var(--wire) * 7 - var(--i)); transform: scale(calc(.8 + .2 * clamp(0, var(--wire) * 7 - var(--i), 1))); }
 /* the example products */
 .m { position: absolute; inset: 0; display: flex; flex-direction: column; } .m * { box-sizing: border-box; } .m b { font-weight: 800; }
