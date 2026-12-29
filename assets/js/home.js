@@ -39,8 +39,9 @@
       qb.querySelector(".q-inc").innerHTML = (p.includes || []).slice(0, 3).map(x => "<li>" + esc((window.HXT ? HXT(x) : x).split(/[,(]/)[0].trim()) + "</li>").join("");
     };
     let qi = 0; put(keys[0]);
-    if (keys.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
-      if (document.hidden) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");   // read at each turn: the setting can change while the page is open
+    if (keys.length > 1) setInterval(() => {
+      if (document.hidden || still.matches) return;
       qb.classList.add("swap");
       setTimeout(() => { qi = (qi + 1) % keys.length; put(keys[qi]); qb.classList.remove("swap"); }, 260);
     }, 4000);

@@ -7,7 +7,8 @@
       the finished product is simply there. The products are examples and say so. */
 (function () {
   "use strict";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = reduceMQ.matches;   // updated at the end when the setting changes while the page is open
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
 
   /* ---------- 1. round the H ---------- */
@@ -24,7 +25,7 @@
     if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
       const step = () => { x += (tx - x) * .09; y += (ty - y) * .09; ring.style.setProperty("--px", x.toFixed(3)); ring.style.setProperty("--py", y.toFixed(3)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .004 ? requestAnimationFrame(step) : 0; };
-      story.addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+      story.addEventListener("pointermove", e => { if (reduce) { tx = ty = 0; } else { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; } if (!raf) raf = requestAnimationFrame(step); }, { passive: true });   // "reduce motion" turned on later: they settle back
     }
     // out of sight: the small loops rest
     if ("IntersectionObserver" in window) new IntersectionObserver(es => story.classList.toggle("ob-rest", !es[0].isIntersecting)).observe(ring);
@@ -105,4 +106,7 @@
   setPin(); draw("app");
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", () => { setPin(); near = true; queue(); });
+  // "reduce motion" turned on: the scene lets go and shows the finished product; turned off: it pins again
+  const onMotion = () => { reduce = reduceMQ.matches; setPin(); near = true; queue(); };
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", onMotion); else if (reduceMQ.addListener) reduceMQ.addListener(onMotion);
 })();
